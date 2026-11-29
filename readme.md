@@ -201,9 +201,11 @@ Y dentro de esas 9.903, antes de limpiar: 213 premiadas en las dos categorías g
 
 | | |
 |---|---|
-| **ReccoBeats** | Mide energía, valencia, acústica, bailabilidad, habla, volumen e instrumentalidad del audio que sube el usuario. Es una API gratuita: la app le manda tramos de 30 segundos y no guarda nada |
+| **ReccoBeats** | Mide energía, valencia, acústica, bailabilidad, habla, volumen e instrumentalidad del audio que sube el usuario. Es una API gratuita: la app le manda tramos de 30 segundos |
 | **Essentia.js** | Mide el tempo y el modo, **en el navegador** |
 | **Groq** (modelo GPT-OSS 120B) | Escribe la lectura del resultado a partir de los números de la canción. No recibe el título ni el artista. Las instrucciones están en [`prompts/lectura_ia.md`](prompts/lectura_ia.md) |
+| **Claude Haiku** (Anthropic) | The Engineer, el asistente con el que se conversa sobre el resultado. Recibe los números de la canción, nunca el audio. Las instrucciones están arriba de todo en `diseno/prototipos/prototipo_conjunto/api/asistente.js` |
+| **Resend** | El código de 6 números que llega al mail al crear la cuenta (`api/codigo.js`). Todavía no está configurado: sin dominio propio solo puede mandar al mail de la cuenta de Resend |
 | **Apple Music** (vista previa pública) | Los 30 segundos que suenan al tocar un punto del mapa |
 
 **Qué tan bien mide.** El modelo se entrenó con los valores de Spotify. La medición propia se calibra contra esos valores: primero con 10 canciones (octubre) y, desde el 16/11/2026, con 31. Los resultados están más abajo, en "El modelo de la app".
