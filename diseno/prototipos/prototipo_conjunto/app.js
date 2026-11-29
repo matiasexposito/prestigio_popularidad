@@ -608,38 +608,22 @@
   /* Cómo se arman los puntos, explicado con los rasgos de ESTA canción.
      Para cada rasgo se compara el valor de la canción con el promedio de la base y se dice,
      en palabras, por qué eso la acerca o la aleja del perfil que se está mirando. */
-  // Para cada rasgo: cómo se dice "tener más" y "tener menos" de eso
-  const COMPARA = {
-    energy:           ['Tener más energía', 'Tener menos energía'],
-    valence:          ['Sonar más alegre', 'Sonar más triste'],
-    acousticness:     ['Ser más acústica', 'Ser menos acústica'],
-    duration_ms:      ['Durar más', 'Durar menos'],
-    danceability:     ['Ser más bailable', 'Ser menos bailable'],
-    loudness:         ['Sonar más fuerte', 'Sonar más suave'],
-    speechiness:      ['Tener más palabra hablada', 'Tener menos palabra hablada'],
-    tempo:            ['Ser más rápida', 'Ser más lenta'],
-    mode:             ['Estar en modo mayor', 'Estar en modo menor'],
-    instrumentalness: ['Tener menos voz', 'Tener voz'],
-  };
   function explicarPuntos(eje, r, p) {
     const esPres = eje === 'prestigio';
-    const grupo = esPres ? 'las nominadas al Grammy' : 'las canciones que entran al Hot 100';
-    const total = Math.round((esPres ? p.pres : p.pop).v);
+    const grupo = esPres ? 'las nominadas' : 'los hits del Hot 100';
     const lista = aportes(eje, r)
       .filter(x => Math.abs(x.pts) >= 1 && !sinInteres(x.k, r))
       .sort((x, y) => Math.abs(y.pts) - Math.abs(x.pts)).slice(0, 3);
     const renglones = lista.map(({ k, pts }) => {
       const i = R.indexOf(k), prom = M.media[i], mas = r[k] > prom;
       const comparado = k === 'mode'
-        ? `está en modo ${r[k] >= 0.5 ? 'mayor' : 'menor'}`
-        : `es ${valorCorto(k, r[k])}, ${mas ? 'más' : 'menos'} que el promedio (${valorCorto(k, prom)})`;
-      const lado = COMPARA[k][(k === 'mode' ? r[k] >= 0.5 : mas) ? 0 : 1];
-      const n = Math.abs(Math.round(pts));
-      // Lo que se dice sale del modelo: este rasgo, en esta canción, la acerca o la aleja del perfil
-      return `<li><b>${signo(pts)}</b><span><strong>${La(k)}</strong> ${comparado}. ${lado} te ${pts > 0 ? 'acerca a' : 'aleja de'} ${grupo}: te ${pts > 0 ? 'suma' : 'resta'} ${n} ${n === 1 ? 'punto' : 'puntos'}.</span></li>`;
+        ? `modo ${r[k] >= 0.5 ? 'mayor' : 'menor'}`
+        : `${valorCorto(k, r[k])} (promedio ${valorCorto(k, prom)})`;
+      // Lo que se dice sale del modelo: este rasgo, en esta canción, la acerca o la aleja del perfil.
+      // Versión corta (30/11/2026): el número de la izquierda ya dice cuánto suma o resta.
+      return `<li><b>${signo(pts)}</b><span><strong>${La(k)}</strong> ${comparado}: te ${pts > 0 ? 'acerca a' : 'aleja de'} ${grupo}.</span></li>`;
     }).join('');
-    return `<p>Tu ${eje} es <strong>${total}</strong>. Cada rasgo de tu canción se compara con el de una canción promedio: si te acerca a ${grupo}, suma puntos; si te aleja, resta.</p>
-      ${renglones ? `<ul class="porques">${renglones}</ul>` : '<p>Ningún rasgo mueve más de un punto: tu canción está cerca del promedio en casi todo.</p>'}`;
+    return renglones ? `<ul class="porques">${renglones}</ul>` : '<p>Ningún rasgo mueve más de un punto: tu canción está cerca del promedio en casi todo.</p>';
   }
 
   /* ================= 7 · Simulador ================= */

@@ -633,6 +633,12 @@ Cambios sobre la versión conjunta (`prototipo_conjunto/`), después de la devol
 
 **Por qué las cuentas se guardan en el navegador.** La alternativa era tener cuentas reales, con un código por mail y una base de datos. Elegimos el navegador porque alcanza para mostrar la herramienta, no suma servicios ni guarda datos personales en un servidor. El costo es que desde otra computadora no aparece el historial.
 
+## 30 de noviembre de 2026 — La lectura y el porqué, en un solo recuadro
+
+En "Qué suma y qué resta" la lectura y "Por qué te da este número" eran dos recuadros, y la columna derecha necesitaba scroll. Quedan en uno solo y más corto: la lectura arriba y los tres rasgos que más pesan en una línea cada uno ("Duración 4:56 (promedio 3:41): te acerca a las nominadas"), con los puntos a la izquierda. Se saca la frase que explicaba cómo se compara cada rasgo, que repetía lo que dice la pantalla. Ya no hace falta scroll.
+
+Además, el menú desplegable abierto quedaba atravesado por la línea de color de la barra: ahora la tapa. Y en esa pantalla el menú perdía su estilo; se corrigió.
+
 ## 29 de noviembre de 2026 — Menús en dos, resultado más limpio y código por mail
 
 **Menú en dos desplegables.** En las pantallas de la canción el menú tenía once opciones en una fila, y era una de las críticas de la entrega 4. Ahora son dos: **Menú** (inicio, resultado, qué suma y qué resta, simular, The Engineer, otra canción, historial) y **El origen** (historia, cómo lo hicimos, nosotros). Solo puede estar abierto uno, para que no tapen la pantalla. En las pantallas de antes de analizar una canción hay pocas opciones, así que siguen a la vista. En el celular, donde antes no había menú, ahora aparecen los dos.

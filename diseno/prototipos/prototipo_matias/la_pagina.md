@@ -72,7 +72,7 @@ Diez columnas, una por cada rasgo del sonido, como los controles de una consola 
 
 En cada columna: el nombre del rasgo arriba con su valor, una barra vertical en el medio, y abajo cuántos puntos aporta. **La barra sube llena si ese rasgo te suma, y baja rayada si te resta.** El color es el del puntaje que estás mirando: azul para el prestigio, ámbar para la popularidad.
 
-Al costado, arriba, **la lectura**: una o dos oraciones, escritas por una IA, que dicen a qué perfil se parece más tu canción. Debajo, por qué da cada número y **el conflicto**: el rasgo que te suma en un puntaje y te resta en el otro. Solo se marca si mueve 5 puntos o más en los dos; pasa en la mitad de las canciones, más o menos. Si no hay, la pantalla nombra el rasgo que más pesa.
+Al costado, arriba, un solo recuadro, **"Por qué te da este número"**: primero una o dos oraciones, escritas por una IA, que dicen a qué perfil se parece más tu canción, y después los tres rasgos que más pesan, cada uno en una línea con sus puntos. Debajo, **el conflicto**: el rasgo que te suma en un puntaje y te resta en el otro. Solo se marca si mueve 5 puntos o más en los dos; pasa en la mitad de las canciones, más o menos. Si no hay, la pantalla nombra el rasgo que más pesa.
 
 Abajo, dos botones iguales: **Probar un cambio**, que lleva al simulador, y **Pedirle una idea a The Engineer**, con un ícono de una persona y una chispa.
 

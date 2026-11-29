@@ -433,9 +433,9 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.015em; }
   transition: opacity .22s, transform .3s var(--salida), visibility .22s; }
 .menu-derecha .menu-lista { left: auto; right: 0; }
 .menu-desp.abierto .menu-lista { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
-.barra-nav .menu-lista a { display: block; padding: 10px 12px; border-radius: var(--radio-chico); border-bottom: 0; font-size: 14px; color: var(--texto); white-space: nowrap; transition: background .2s, color .2s; }
-.barra-nav .menu-lista a:hover { background: var(--panel); color: var(--tinta); }
-.barra-nav .menu-lista a.activo { background: var(--borde-2); color: var(--tinta); font-weight: 500; }
+.menus .menu-lista a { display: block; text-decoration: none; padding: 10px 12px; border-radius: var(--radio-chico); border-bottom: 0; font-size: 14px; color: var(--texto); white-space: nowrap; transition: background .2s, color .2s; }
+.menus .menu-lista a:hover { background: var(--panel); color: var(--tinta); }
+.menus .menu-lista a.activo { background: var(--borde-2); color: var(--tinta); font-weight: 500; }
 .leyenda-cabeza .menus { margin-left: 8px; }
 @media (max-width: 720px) {
   .barra-nav.barra-menus { display: flex; }
@@ -477,3 +477,11 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.015em; }
 
 /* Las páginas del trabajo: si quedan impares, la última ocupa todo el ancho */
 .docs-grid > .doc:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ============ 30/11/2026 ============ */
+/* El menú abierto tapa la línea de color de la barra (la línea es un ::after que se pintaba encima) */
+.menu-desp { z-index: 2; }
+/* "Qué suma y qué resta": la lectura y el porqué en un solo recuadro, más corto */
+.caja-lectura #lectura { margin-bottom: 12px; }
+.caja-lectura .porques { padding-top: 12px; border-top: 1px solid var(--ambar-medio); }
+.caja-lectura .porques li { font-size: 13px; line-height: 1.4; }
