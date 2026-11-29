@@ -68,6 +68,35 @@
     addEventListener('hashchange', videos);
   }
 
+  /* ---------- Menús desplegables (29/11/2026) ----------
+     En las pantallas de la canción, el menú de arriba se divide en dos: "Menú" (la app) y
+     "El origen" (Historia, Cómo lo hicimos, Nosotros). Solo puede estar abierto uno: abrir uno
+     cierra el otro. Se cierran al elegir una opción, al tocar afuera, con Escape o al cambiar de pantalla. */
+  const cerrarMenus = (salvo) => {
+    document.querySelectorAll('.menu-desp.abierto').forEach(m => {
+      if (m === salvo) return;
+      m.classList.remove('abierto');
+      m.querySelector('.menu-boton').setAttribute('aria-expanded', 'false');
+    });
+  };
+  document.addEventListener('click', e => {
+    const boton = e.target.closest('.menu-boton');
+    if (boton) {
+      const m = boton.closest('.menu-desp'), abrir = !m.classList.contains('abierto');
+      cerrarMenus(m);
+      m.classList.toggle('abierto', abrir);
+      boton.setAttribute('aria-expanded', String(abrir));
+      return;
+    }
+    if (!e.target.closest('.menu-lista') || e.target.closest('.menu-lista a')) cerrarMenus();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const abierto = document.querySelector('.menu-desp.abierto');
+    if (abierto) { cerrarMenus(); abierto.querySelector('.menu-boton').focus(); }
+  });
+  addEventListener('hashchange', () => cerrarMenus());
+
   // Un solo audio de fondo a la vez: los videos van sin sonido, así que no hay nada más que cuidar.
   // Si el navegador pide "reducir movimiento", loco.js y videos.js ya no animan.
 })();

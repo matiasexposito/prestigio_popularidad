@@ -633,6 +633,24 @@ Cambios sobre la versión conjunta (`prototipo_conjunto/`), después de la devol
 
 **Por qué las cuentas se guardan en el navegador.** La alternativa era tener cuentas reales, con un código por mail y una base de datos. Elegimos el navegador porque alcanza para mostrar la herramienta, no suma servicios ni guarda datos personales en un servidor. El costo es que desde otra computadora no aparece el historial.
 
+## 29 de noviembre de 2026 — Menús en dos, resultado más limpio y código por mail
+
+**Menú en dos desplegables.** En las pantallas de la canción el menú tenía once opciones en una fila, y era una de las críticas de la entrega 4. Ahora son dos: **Menú** (inicio, resultado, qué suma y qué resta, simular, The Engineer, otra canción, historial) y **El origen** (historia, cómo lo hicimos, nosotros). Solo puede estar abierto uno, para que no tapen la pantalla. En las pantallas de antes de analizar una canción hay pocas opciones, así que siguen a la vista. En el celular, donde antes no había menú, ahora aparecen los dos.
+
+**La lectura pasa a "Qué suma y qué resta".** El resultado tenía demasiadas cosas en la columna de la derecha. Queda solo la canción, los dos puntajes, el botón para ver qué suma y qué resta y el historial, repartidos en el alto de la pantalla. La lectura escrita por la IA sigue existiendo, arriba de la pantalla siguiente, que es la que explica el resultado. El enlace a The Engineer que estaba dentro de la lectura se va: está en el menú y en el botón de la pantalla siguiente.
+
+**Pedirle una idea a The Engineer, como botón.** Era un enlace subrayado; ahora es un botón igual al de "Probar un cambio", con un ícono de una persona y una chispa.
+
+**Código por mail al crear la cuenta.** Con Resend: llega un código de 6 números que vence en 10 minutos. El servidor no guarda nada; le devuelve al navegador una firma hecha con el mail, el código y el vencimiento, que solo el servidor puede fabricar, y con eso comprueba el código. Si Resend no está configurado, la cuenta se crea sin código, como antes.
+
+**Historial.** Los datos de la cuenta quedan en el nombre, el mail, la fecha de creación y cuántas canciones hay. El ingreso anterior y la cantidad de ingresos se sacan.
+
+**Historia.** La línea de tiempo suma las cuatro entregas (15 de septiembre, 6 de octubre, 2 de noviembre y 17 de noviembre), la devolución de la entrega 4 y lo que hicimos con ella. El título pasa a "más de tres meses": el proyecto va de agosto a fines de noviembre.
+
+**Cómo lo hicimos.** Suma, en palabras simples, la regresión lineal que traduce la medición de ReccoBeats a la de Spotify y qué recibe The Engineer. Se corrige "tu archivo no sale de tu computadora" en esa tarjeta: los tramos de 30 segundos se mandan a ReccoBeats.
+
+**Portada.** Sale "Universidad de San Andrés · 2026" de abajo a la derecha.
+
 ## 28 de noviembre de 2026 — Explicar la matemática y lo que recibe la IA
 
 La devolución de la entrega 4 marcó dos cosas que no pudimos explicar: los métodos matemáticos (qué entra, cómo se ajusta y qué sale) y qué información recibe la IA que sugiere cambios. Decidimos explicarlas en los dos racionales y, en el caso de la IA, también en la app.

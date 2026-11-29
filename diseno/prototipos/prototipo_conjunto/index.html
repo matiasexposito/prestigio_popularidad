@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="estilos.css?v=20261117c">
 <link rel="stylesheet" href="videos.css?v=e5">
-<link rel="stylesheet" href="entrega.css?v=20261128a">
+<link rel="stylesheet" href="entrega.css?v=20261129b">
 </head>
 <body>
 
@@ -28,7 +28,6 @@
   </div>
 
   <!-- Historia, Cómo lo hicimos y Nosotros aparecen en el menú recién después de la portada -->
-  <p class="portada-credito">Universidad de San Andrés · 2026</p>
 </section>
 
 
@@ -109,8 +108,10 @@
       <div class="centrado">
         <h2 class="titular-md modo-crear">Creá tu cuenta</h2>
         <h2 class="titular-md modo-entrar">Entrá a tu cuenta</h2>
+        <h2 class="titular-md modo-codigo">Revisá tu mail</h2>
         <p class="bajada modo-crear">Dos datos y listo. Tu cuenta guarda las canciones que analizás.</p>
         <p class="bajada modo-entrar">Con tu email volvés a tu historial de canciones.</p>
+        <p class="bajada modo-codigo" id="codigo-aviso"></p>
       </div>
 
       <form class="tarjeta formulario" id="form-cuenta" novalidate>
@@ -121,17 +122,26 @@
           </label>
           <p class="campo-error" id="error-nombre" role="alert" hidden></p>
         </div>
-        <div>
+        <div class="campo-email">
           <label class="campo">
             <span>Email</span>
             <input type="email" name="email" required placeholder="nombre@gmail.com" autocomplete="email" aria-describedby="error-email">
           </label>
           <p class="campo-error" id="error-email" role="alert" hidden></p>
         </div>
-        <button type="submit" class="boton boton-negro boton-bloque modo-crear">Crear cuenta</button>
+        <div class="modo-codigo">
+          <label class="campo">
+            <span>Código de 6 números</span>
+            <input type="text" name="codigo" class="campo-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-describedby="error-codigo">
+          </label>
+          <p class="campo-error" id="error-codigo" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="boton boton-negro boton-bloque modo-crear" id="boton-crear">Crear cuenta</button>
+        <button type="submit" class="boton boton-negro boton-bloque modo-codigo" id="boton-verificar">Verificar y crear la cuenta</button>
         <button type="submit" class="boton boton-negro boton-bloque modo-entrar">Entrar</button>
         <p class="centrado chico modo-crear">¿Ya tenés cuenta? <button type="button" class="enlace-boton" id="ir-entrar">Entrar</button></p>
         <p class="centrado chico modo-entrar">¿Primera vez? <button type="button" class="enlace-boton" id="ir-crear">Crear una cuenta</button></p>
+        <p class="centrado chico modo-codigo"><button type="button" class="enlace-boton" id="reenviar-codigo">Reenviar el código</button> · <button type="button" class="enlace-boton" id="cambiar-mail">Cambiar el email</button></p>
       </form>
 
       <p class="nota-pie">Tu cuenta y tu historial se guardan en este navegador. No te pedimos tu género ni a qué te dedicás. El análisis mide solo cómo suena la canción, así que esos datos no cambiarían el resultado.</p>
@@ -198,15 +208,7 @@
 <section class="pantalla" data-ruta="resultado">
   <header class="barra">
     <div class="barra-marca"><a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a><span class="barra-titulo" id="titulo-cancion"></span></div>
-    <nav class="barra-nav">
-      <a class="enlace-tenue" href="#portada">Inicio</a>
-      <a class="activo" href="#resultado">Resultado</a>
-      <a href="#desglose">Qué suma y qué resta</a>
-      <a href="#simulador">Simular</a>
-      <a href="#asistente">The Engineer</a>
-      <a class="enlace-tenue" href="#subir">Otra canción</a>
-      <a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a>
-    </nav>
+    <nav class="barra-nav barra-menus"><div class="menus"><div class="menu-desp"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-app-resultado">Menú<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-app-resultado"><a href="#portada">Inicio</a><a href="#resultado" class="activo" aria-current="page">Resultado</a><a href="#desglose">Qué suma y qué resta</a><a href="#simulador">Simular</a><a href="#asistente">The Engineer</a><a href="#subir">Otra canción</a><a href="#historial">Historial</a></div></div><div class="menu-desp menu-derecha"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-origen-resultado">El origen<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-origen-resultado"><a href="#historia">Historia</a><a href="#como">Cómo lo hicimos</a><a href="#nosotros">Nosotros</a></div></div></div></nav>
   </header>
 
   <div class="cuerpo mapa-manda">
@@ -234,16 +236,10 @@
 
       <div class="pila" id="tarjetas-puntaje"></div>
 
-      <div class="caja caja-ambar">
-        <div class="caja-rotulo"><span class="punto-duo"></span>Lectura</div>
-        <p id="lectura"></p>
-        <p class="lectura-pie" id="lectura-pie" hidden></p>
-        <a class="enlace-engineer" href="#asistente">¿Y ahora qué hago con esto? Preguntale a The Engineer →</a>
+      <div class="resultado-accion">
+        <a class="boton boton-borde boton-bloque" href="#desglose">Ver qué suma y qué resta</a>
+        <p class="nota-pie">Es un parecido de sonido, no una predicción.</p>
       </div>
-
-      <a class="boton boton-borde boton-bloque" href="#desglose">Ver qué suma y qué resta</a>
-
-      <p class="nota-pie">Es un parecido de sonido, no una predicción.</p>
 
       <div class="mini-historial">
         <div class="mini-historial-cabeza"><span>Historial de canciones</span><a href="#historial">Ver todo →</a></div>
@@ -261,7 +257,7 @@
     <div class="leyenda-cabeza">
       <span><i class="marca-suma"></i>barra llena: suma</span>
       <span><i class="marca-resta"></i>barra rayada: resta</span>
-      <a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a>
+      <div class="menus"><div class="menu-desp"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-app-desglose">Menú<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-app-desglose"><a href="#portada">Inicio</a><a href="#resultado">Resultado</a><a href="#desglose" class="activo" aria-current="page">Qué suma y qué resta</a><a href="#simulador">Simular</a><a href="#asistente">The Engineer</a><a href="#subir">Otra canción</a><a href="#historial">Historial</a></div></div><div class="menu-desp menu-derecha"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-origen-desglose">El origen<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-origen-desglose"><a href="#historia">Historia</a><a href="#como">Cómo lo hicimos</a><a href="#nosotros">Nosotros</a></div></div></div>
     </div>
   </header>
 
@@ -282,6 +278,11 @@
     </div>
 
     <aside class="col-panel">
+      <div class="caja caja-ambar caja-lectura">
+        <div class="caja-rotulo"><span class="punto-duo"></span>Lectura</div>
+        <p id="lectura"></p>
+        <p class="lectura-pie" id="lectura-pie" hidden></p>
+      </div>
       <div class="caja caja-ambar caja-porques">
         <div class="caja-rotulo"><span class="punto-duo"></span>Por qué te da este número</div>
         <div id="conflicto-lectura"></div>
@@ -293,8 +294,10 @@
         <div class="pila pila-fila" id="conflicto-cifras"></div>
         <p class="chico tenue" id="conflicto-nota"></p>
       </div>
-      <a class="boton boton-borde boton-bloque" href="#simulador">Probar un cambio</a>
-      <a class="enlace-engineer" href="#asistente">Pedirle una idea a The Engineer →</a>
+      <div class="botones-desglose">
+        <a class="boton boton-borde boton-bloque boton-grande" href="#simulador">Probar un cambio</a>
+        <a class="boton boton-borde boton-bloque boton-grande boton-engineer" href="#asistente"><svg class="icono-ia" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="9" r="4.2"/><path d="M3.5 24c0-4.4 3.4-7.6 7.5-7.6s7.5 3.2 7.5 7.6"/><path class="chispa" d="M22 3.5l1.1 2.9 2.9 1.1-2.9 1.1L22 11.5l-1.1-2.9-2.9-1.1 2.9-1.1z"/></svg>Pedirle una idea a The Engineer</a>
+      </div>
     </aside>
   </div>
 </section>
@@ -304,7 +307,7 @@
 <section class="pantalla" data-ruta="simulador">
   <header class="barra">
     <div class="barra-marca"><a class="enlace-tenue" href="#desglose">← Volver al desglose</a><span class="barra-titulo">Simular cambios</span></div>
-    <nav class="barra-nav"><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a><button type="button" class="boton boton-borde boton-chico" id="reiniciar">Volver al original</button></nav>
+    <nav class="barra-nav barra-menus"><button type="button" class="boton boton-borde boton-chico" id="reiniciar">Volver al original</button><div class="menus"><div class="menu-desp"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-app-simulador">Menú<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-app-simulador"><a href="#portada">Inicio</a><a href="#resultado">Resultado</a><a href="#desglose">Qué suma y qué resta</a><a href="#simulador" class="activo" aria-current="page">Simular</a><a href="#asistente">The Engineer</a><a href="#subir">Otra canción</a><a href="#historial">Historial</a></div></div><div class="menu-desp menu-derecha"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-origen-simulador">El origen<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-origen-simulador"><a href="#historia">Historia</a><a href="#como">Cómo lo hicimos</a><a href="#nosotros">Nosotros</a></div></div></div></nav>
   </header>
 
   <div class="cuerpo tres-columnas">
@@ -342,15 +345,7 @@
 <section class="pantalla" data-ruta="asistente">
   <header class="barra">
     <div class="barra-marca"><a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a><span class="barra-titulo" id="titulo-asistente"></span></div>
-    <nav class="barra-nav">
-      <a class="enlace-tenue" href="#portada">Inicio</a>
-      <a href="#resultado">Resultado</a>
-      <a href="#desglose">Qué suma y qué resta</a>
-      <a href="#simulador">Simular</a>
-      <a class="activo" href="#asistente">The Engineer</a>
-      <a class="enlace-tenue" href="#subir">Otra canción</a>
-      <a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a>
-    </nav>
+    <nav class="barra-nav barra-menus"><div class="menus"><div class="menu-desp"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-app-asistente">Menú<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-app-asistente"><a href="#portada">Inicio</a><a href="#resultado">Resultado</a><a href="#desglose">Qué suma y qué resta</a><a href="#simulador">Simular</a><a href="#asistente" class="activo" aria-current="page">The Engineer</a><a href="#subir">Otra canción</a><a href="#historial">Historial</a></div></div><div class="menu-desp menu-derecha"><button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-origen-asistente">El origen<svg class="menu-flecha" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="menu-lista" id="menu-origen-asistente"><a href="#historia">Historia</a><a href="#como">Cómo lo hicimos</a><a href="#nosotros">Nosotros</a></div></div></div></nav>
   </header>
 
   <div class="cuerpo asistente-cuerpo">
@@ -451,7 +446,7 @@
     <div class="proyecto">
       <div class="proyecto-cabeza">
         <div class="rotulo-paso">Historia del proyecto</div>
-        <h2 class="proyecto-titulo">Una pregunta, tres meses y <span class="t-duo">23.279 canciones</span></h2>
+        <h2 class="proyecto-titulo">Una pregunta, más de tres meses y <span class="t-duo">23.279 canciones</span></h2>
         <p class="bajada">Empezamos preguntándonos si lo que premia el Grammy y lo que el público escucha de verdad suena distinto. Esto es lo que fuimos encontrando.</p>
       </div>
 
@@ -470,13 +465,16 @@
       <ol class="linea-tiempo">
         <li><time>18 ago</time><div><h3>Elegimos las fuentes</h3><p>Descartamos pedirle los datos a Spotify directamente y medir el éxito con reproducciones: usamos el Hot 100 de Billboard. Y tomamos nominadas, no solo ganadoras. Sumamos un grupo de control que no estaba en el plan.</p></div></li>
         <li><time>18–19 ago</time><div><h3>Primeros errores, anotados</h3><p>La columna de artista traía al productor, y el prestigio mezclaba categorías de género. Lo corregimos y empezamos a normalizar por época.</p></div></li>
-        <li><time>9–14 sep</time><div><h3>Prototipo de baja fidelidad</h3><p>Decidimos que el color codifique una sola cosa: <b class="t-azul">azul es prestigio</b>, <b class="t-ambar">ámbar es popularidad</b>. Descartamos las siluetas de artistas en la portada.</p></div></li>
+        <li><time>9–14 sep</time><div><h3>Los primeros bocetos</h3><p>Decidimos que el color codifique una sola cosa: <b class="t-azul">azul es prestigio</b>, <b class="t-ambar">ámbar es popularidad</b>. Descartamos las siluetas de artistas en la portada.</p></div></li>
+        <li class="entrega"><time>15 sep</time><div><span class="etiqueta-entrega">Entrega 1</span><h3>Hipótesis y contexto</h3><p>Presentamos las fuentes de datos, a quién le sirve la app, qué va a hacer y los referentes.</p></div></li>
+        <li class="entrega"><time>6 oct</time><div><span class="etiqueta-entrega">Entrega 2</span><h3>Prototipo de baja fidelidad</h3><p>El recorrido de la app en pantallas: dónde interviene la IA, qué encontramos en los datos y por qué el diseño responde a la hipótesis.</p></div></li>
         <li><time>13 oct</time><div><h3>El audio se mide en el navegador</h3><p>Elegimos Essentia.js en lugar de librosa para que tu archivo no salga de tu computadora.</p></div></li>
         <li><time>20–26 oct</time><div><h3>Cómo medimos cada eje</h3><p>La popularidad pasa a ser dos preguntas encadenadas: ¿entra al Hot 100? y, si entra, ¿hasta dónde llega? El prestigio se mide solo con Record y Song of the Year. Hallazgo: ganar no suena distinto de estar nominada.</p></div></li>
-        <li><time>2 nov</time><div><h3>El corte en el año 2000</h3><p>La herramienta trabaja solo con música desde el 2000. La letra y la comparación por género quedaron afuera, con su explicación.</p></div></li>
+        <li class="entrega"><time>2 nov</time><div><span class="etiqueta-entrega">Entrega 3</span><h3>La app, online y funcionando</h3><p>Primera versión publicada, con la medición real del audio y el racional. Ese día decidimos el corte: la herramienta trabaja solo con música desde el 2000, y la letra y la comparación por género quedan afuera, con su explicación.</p></div></li>
         <li><time>15 nov</time><div><h3>Limpieza de datos y la primera IA</h3><p>Sacamos las canciones rotas que se podían probar (el modelo pasó de 23.403 a 23.333). La lectura escrita por una IA empieza a funcionar. La letra, las redes y YouTube no entran a la herramienta, pero se explican y se pesan.</p></div></li>
         <li><time>16 nov</time><div><h3>Segunda limpieza y recalibración</h3><p>El modelo queda en 23.279 canciones y la medición del audio se recalibra con 31 canciones. El racional se publica en dos versiones: la corta para presentar y la completa como respaldo.</p></div></li>
-        <li class="hoy"><time>17 nov</time><div><h3>Entrega 4</h3><p>Presentación oral de diez minutos, con la app funcionando en vivo.</p></div></li>
+        <li class="entrega"><time>17 nov</time><div><span class="etiqueta-entrega">Entrega 4</span><h3>La presentación y la devolución</h3><p>Diez minutos con la app funcionando en vivo. La devolución nos marcó tres cosas: el menú era genérico, no explicamos bien la matemática y no quedaba claro qué recibe la IA.</p></div></li>
+        <li class="hoy"><time>24–29 nov</time><div><h3>Lo que hicimos con la devolución</h3><p>Menús ordenados por secciones. La matemática explicada paso a paso, con una canción real. Un panel que muestra todo lo que lee The Engineer. Y cuentas con historial de canciones.</p></div></li>
       </ol>
 
       <div class="franja-numeros">
@@ -524,7 +522,8 @@
         <article class="tarjeta paso-p">
           <span class="paso-n mono">02</span>
           <h3>La medición</h3>
-          <p>Diez rasgos del sonido, medidos con ReccoBeats y Essentia.js en tu navegador. Tu archivo no sale de tu computadora. Una canción subida se mide con menos precisión que una de la base, y el margen lo dice.</p>
+          <p>Diez rasgos del sonido. Essentia.js mide el tempo y el modo en tu navegador; ReccoBeats mide el resto, a partir de tramos de 30 segundos. Una canción subida se mide con menos precisión que una de la base, y el margen lo dice.</p>
+          <p class="explica-simple"><b>Cómo traducimos la medición.</b> ReccoBeats mide con otra regla que Spotify, como un termómetro en Fahrenheit y otro en Celsius. Medimos 31 canciones con los dos y trazamos la línea que mejor une las dos mediciones. Esa línea es una <b>regresión lineal</b>: con ella, cada número de ReccoBeats se convierte al de Spotify.</p>
         </article>
         <article class="tarjeta paso-p">
           <span class="paso-n mono">03</span>
@@ -535,6 +534,7 @@
           <span class="paso-n mono">04</span>
           <h3>La IA</h3>
           <p>Una IA escribe la lectura de tu resultado y solo puede hablar de los números que recibe. Otra, <b>The Engineer</b>, conversa con vos sobre qué hacer con ellos y propone ideas y letras: eso es creativo y la app no lo mide.</p>
+          <p class="explica-simple"><b>Qué recibe The Engineer.</b> Tus puntajes, las 10 medidas y qué suma y qué resta. Nunca el audio, el título ni tus datos. Si preguntás "¿y si bajo la energía?", la cuenta la hace el modelo y la IA solo la explica.</p>
         </article>
       </div>
 
@@ -608,9 +608,9 @@
 <script src="medicion.js?v=20261117c"></script>
 <script src="analisis_essentia.js?v=20261117c"></script>
 <script src="analisis_reccobeats.js?v=20261117c"></script>
-<script src="app.js?v=20261124c"></script>
+<script src="app.js?v=20261129b"></script>
 <script src="engineer.js?v=20261128a"></script>
-<script src="entrega.js?v=20261124a"></script>
+<script src="entrega.js?v=20261129a"></script>
 <script>window.LOCO = { titulos: 'h1, h2, .titular, .titular-md, .titulo-pantalla, .splash-logo, .proyecto-titulo', excluir: '[data-sin-loco], .chat *, .ficha *', shuffle: '.boton, .barra-nav a, .enlace-tenue, .selector button, .resultados li, a.logo, .enlace-engineer', marca: 'P&amp;P', bajada: 'Prestigio &amp; Popularidad' };</script>
 <script src="videos.js?v=20261124c"></script>
 <script src="loco.js?v=e5"></script>

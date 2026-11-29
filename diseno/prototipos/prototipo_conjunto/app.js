@@ -126,7 +126,7 @@
     p.hidden = false;
     inp.setAttribute('aria-invalid', 'true');
   }
-  ['nombre', 'email'].forEach(c => formCuenta[c].addEventListener('input', () => mostrarError(c)));
+  ['nombre', 'email', 'codigo'].forEach(c => formCuenta[c].addEventListener('input', () => mostrarError(c)));
   $('#error-email').addEventListener('click', e => {
     const b = e.target.closest('[data-usar]');
     if (!b) return;
@@ -138,7 +138,9 @@
   const entrando = () => pantallaCuenta.classList.contains('entrando');
   function modoCuenta(entrar) {
     pantallaCuenta.classList.toggle('entrando', entrar);
-    mostrarError('nombre'); mostrarError('email');
+    pantallaCuenta.classList.remove('verificando');
+    pendiente = null;
+    mostrarError('nombre'); mostrarError('email'); mostrarError('codigo');
     formCuenta.nombre.required = !entrar;
     (entrar ? formCuenta.email : formCuenta.nombre).focus({ preventScroll: true });
   }
@@ -160,8 +162,69 @@
     location.hash = '#subir';
   }
 
+  /* ----- Código por mail al crear la cuenta (29/11/2026) -----
+     api/codigo.js manda un código de 6 números con Resend y después lo comprueba.
+     Si el servidor todavía no tiene Resend configurado, la cuenta se crea sin código. */
+  let pendiente = null, esperaReenvio = 0;
+  const pedirAlServidor = async datos => {
+    try {
+      const r = await fetch('/api/codigo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+      const j = await r.json().catch(() => ({}));
+      return r.status === 429 ? { ok: false, motivo: 'limite' } : j;
+    } catch { return { ok: false, motivo: 'red' }; }
+  };
+  const ocupado = (boton, texto) => { boton.dataset.texto ??= boton.textContent; boton.disabled = !!texto; boton.textContent = texto || boton.dataset.texto; };
+
+  async function enviarCodigo(nombre, email, reenvio) {
+    const boton = reenvio ? $('#reenviar-codigo') : $('#boton-crear');
+    ocupado(boton, reenvio ? 'Reenviando…' : 'Mandando el código…');
+    const r = await pedirAlServidor({ accion: 'enviar', email, nombre });
+    ocupado(boton);
+    if (r.disponible === false) {          // sin Resend configurado: como antes
+      console.warn('[P&P] verificación por mail no configurada: la cuenta se crea sin código');
+      abrirSesion({ nombre, email }, true); formCuenta.reset(); sugerenciaVista = ''; return;
+    }
+    if (!r.ok) {
+      const t = r.motivo === 'limite' ? 'Pediste muchos códigos seguidos. Esperá unos minutos y probá de nuevo.'
+        : 'No pudimos mandarte el mail. Revisá que el email esté bien escrito o probá de nuevo en un rato.';
+      mostrarError(reenvio ? 'codigo' : 'email', t);
+      return;
+    }
+    pendiente = { nombre, email, token: r.token };
+    esperaReenvio = Date.now() + 30000;
+    $('#codigo-aviso').innerHTML = `Te mandamos un código ${reenvio ? 'nuevo ' : ''}de 6 números a <b>${esc(email)}</b>. Si no lo ves, fijate en el correo no deseado.`;
+    pantallaCuenta.classList.add('verificando');
+    formCuenta.codigo.value = '';
+    mostrarError('codigo');
+    formCuenta.codigo.focus({ preventScroll: true });
+  }
+
+  async function verificarCodigo() {
+    const codigo = formCuenta.codigo.value.replace(/[^0-9]/g, '');
+    if (codigo.length !== 6) { mostrarError('codigo', 'El código tiene 6 números.'); formCuenta.codigo.focus({ preventScroll: true }); return; }
+    const boton = $('#boton-verificar');
+    ocupado(boton, 'Verificando…');
+    const r = await pedirAlServidor({ accion: 'verificar', email: pendiente.email, codigo, token: pendiente.token });
+    ocupado(boton);
+    if (r.ok) { const { nombre, email } = pendiente; abrirSesion({ nombre, email }, true); formCuenta.reset(); sugerenciaVista = ''; return; }
+    mostrarError('codigo', r.motivo === 'vencido' ? 'El código venció. Tocá "Reenviar el código" y te mandamos otro.'
+      : r.motivo === 'limite' ? 'Probaste muchas veces. Esperá unos minutos.'
+      : r.motivo === 'red' ? 'No hay conexión. Probá de nuevo.'
+      : 'Ese código no es el que te mandamos. Revisalo y probá de nuevo.');
+    formCuenta.codigo.focus({ preventScroll: true });
+  }
+
+  $('#reenviar-codigo').addEventListener('click', () => {
+    if (!pendiente) return;
+    const falta = Math.ceil((esperaReenvio - Date.now()) / 1000);
+    if (falta > 0) { mostrarError('codigo', `Podés pedir otro código en ${falta} segundos.`); return; }
+    enviarCodigo(pendiente.nombre, pendiente.email, true);
+  });
+  $('#cambiar-mail').addEventListener('click', () => { modoCuenta(false); formCuenta.email.focus({ preventScroll: true }); });
+
   formCuenta.addEventListener('submit', e => {
     e.preventDefault();
+    if (pantallaCuenta.classList.contains('verificando') && pendiente) { verificarCodigo(); return; }
     mostrarError('nombre'); mostrarError('email');
     const nombre = formCuenta.nombre.value.trim();
     const r = revisarEmail(formCuenta.email.value);
@@ -189,7 +252,8 @@
         $('#entrar-con-este').addEventListener('click', () => { modoCuenta(true); });
         return;
       }
-      abrirSesion({ nombre, email: r.email }, true);
+      enviarCodigo(nombre, r.email, false);
+      return;
     }
     formCuenta.reset();
     sugerenciaVista = '';
@@ -307,8 +371,7 @@
     $('#historial-cuenta').innerHTML =
       `<p><b>${esc(u.nombre)}</b> · ${esc(u.email)}</p>
        <p>Cuenta creada el ${fechaLarga(u.creada)}</p>
-       <p>Ingreso anterior: ${u.ingresoAnterior ? fechaLarga(u.ingresoAnterior) : 'es tu primer ingreso'}</p>
-       <p>${u.ingresos} ${u.ingresos === 1 ? 'ingreso' : 'ingresos'} · ${h.length} ${h.length === 1 ? 'canción analizada' : 'canciones analizadas'}</p>`;
+       <p>${h.length} ${h.length === 1 ? 'canción analizada' : 'canciones analizadas'}</p>`;
     $('#lista-historial').innerHTML = itemsHistorial(true);
   };
 
@@ -457,16 +520,6 @@
     $('#tarjetas-puntaje').innerHTML =
       tarjetaPuntaje('Prestigio', p.pres) + tarjetaPuntaje('Popularidad', p.pop);
 
-    $('#lectura').innerHTML = `Estás en zona de <strong>${z.nombre.toLowerCase()}</strong>. ${z.txt}`;
-
-    // En el resultado va solo la frase. Los puntos de cada rasgo se explican en
-    // "Qué suma y qué resta", que es donde se entienden.
-    // La IA pone en palabras los mismos números; si no está, queda la lectura fija de arriba
-    const cajaLectura = $('#lectura').closest('.caja');
-    cajaLectura.classList.remove('con-ia');
-    $('#lectura-pie').textContent = '';
-    PP.lecturaIA?.(a, p, z, c, { caja: cajaLectura, parrafo: $('#lectura'), pie: $('#lectura-pie') });
-
     mapa($('#mapa-resultado'), { tu: { pop: p.pop.v, pres: p.pres.v }, etiquetas: 'cercanas', animar: MOVIMIENTO });
 
     // Mini historial: la canción abierta marcada, y la lista se acomoda para que se vea
@@ -486,8 +539,24 @@
     PINTAR.desglose();
   }));
 
+  // La lectura va en "Qué suma y qué resta" (29/11/2026): el resultado queda solo con los puntajes.
+  // Se pide una vez por canción: cambiar de eje vuelve a pintar la pantalla, pero no la lectura.
+  let lecturaDe = null;
+  function pintarLectura(a) {
+    if (lecturaDe === a) return;
+    lecturaDe = a;
+    const pd = PP.puntajesDe(a), z = zona(pd), c = conflicto(a.rasgos);
+    $('#lectura').innerHTML = `Estás en zona de <strong>${z.nombre.toLowerCase()}</strong>. ${z.txt}`;
+    // La IA pone en palabras los mismos números; si no está, queda la lectura fija de arriba
+    const caja = $('#lectura').closest('.caja');
+    caja.classList.remove('con-ia');
+    $('#lectura-pie').textContent = '';
+    PP.lecturaIA?.(a, pd, z, c, { caja, parrafo: $('#lectura'), pie: $('#lectura-pie') });
+  }
+
   PINTAR.desglose = () => {
     const a = S.analisis, r = a.rasgos, p = puntajes(r), c = conflicto(r);
+    pintarLectura(a);
     $('#titulo-desglose').textContent = `${a.titulo} — ${a.artista}`;
     $('#selector-valor').textContent = `${Math.round(p[S.eje === 'prestigio' ? 'pres' : 'pop'].v)}%`;
 

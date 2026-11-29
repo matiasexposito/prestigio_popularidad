@@ -32,6 +32,8 @@ Dos campos: cómo querés que te llamemos y tu email. Sirve para guardar tus can
 
 **El email se revisa.** Si le falta la @ o el dominio, la pantalla lo dice abajo del campo. Si el dominio parece mal tipeado (*gmial.com*), te sugiere el correcto. Si ya tenés cuenta, tocás "Entrar" y alcanza con el email.
 
+**Y se verifica.** Al crear la cuenta te llega al mail un código de 6 números, que vence en 10 minutos. Lo escribís y la cuenta queda creada. Si no te llegó, podés pedir otro o cambiar el email.
+
 La cuenta y el historial se guardan **en este navegador**: desde otra computadora no aparecen.
 
 No te pedimos el género ni a qué te dedicás, y está dicho en la pantalla: el análisis mide solo cómo suena la canción, así que esos datos no cambiarían el resultado.
@@ -58,7 +60,9 @@ La pantalla principal.
 
 **El margen.** Cada puntaje dice entre qué valores puede estar. Si la canción la subiste como archivo, el margen es más ancho, porque medir un audio es menos preciso que usar una canción de la base, y la pantalla lo avisa.
 
-**La lectura**, en un recuadro con los dos colores: una o dos oraciones, escritas por una IA, que dicen a qué perfil se parece más tu canción. Debajo, tres etiquetas con los rasgos que más pesan, cada una con el color de su puntaje.
+La columna de la derecha tiene solo cuatro cosas, repartidas en todo el alto: el nombre de la canción con su artista y su año, los dos puntajes, el botón "Ver qué suma y qué resta" y el historial.
+
+**El menú.** Arriba a la derecha hay dos menús que se despliegan: **Menú**, con las pantallas de la app, y **El origen**, con Historia, Cómo lo hicimos y Nosotros. Si abrís uno, se cierra el otro. Es igual en las cuatro pantallas de la canción.
 
 **El historial de canciones**, abajo a la derecha: una lista corta con todas las que analizaste, con sus dos puntajes. Tocás una y pasás a su resultado. Si subiste la misma canción más de una vez, cada una lleva su número de versión (v1, v2…), y cada una guarda los cambios que le hiciste en el simulador.
 
@@ -68,7 +72,9 @@ Diez columnas, una por cada rasgo del sonido, como los controles de una consola 
 
 En cada columna: el nombre del rasgo arriba con su valor, una barra vertical en el medio, y abajo cuántos puntos aporta. **La barra sube llena si ese rasgo te suma, y baja rayada si te resta.** El color es el del puntaje que estás mirando: azul para el prestigio, ámbar para la popularidad.
 
-Al costado, **el conflicto**: el rasgo que te suma en un puntaje y te resta en el otro. Solo se marca si mueve 5 puntos o más en los dos; pasa en la mitad de las canciones, más o menos. Si no hay, la pantalla nombra el rasgo que más pesa.
+Al costado, arriba, **la lectura**: una o dos oraciones, escritas por una IA, que dicen a qué perfil se parece más tu canción. Debajo, por qué da cada número y **el conflicto**: el rasgo que te suma en un puntaje y te resta en el otro. Solo se marca si mueve 5 puntos o más en los dos; pasa en la mitad de las canciones, más o menos. Si no hay, la pantalla nombra el rasgo que más pesa.
+
+Abajo, dos botones iguales: **Probar un cambio**, que lleva al simulador, y **Pedirle una idea a The Engineer**, con un ícono de una persona y una chispa.
 
 ### 7 · Simular cambios
 
@@ -84,7 +90,7 @@ Un asistente de IA con el que conversás sobre tu resultado: te lo explica, te a
 
 ### Historial
 
-La lista completa de las canciones que analizaste, de la más nueva a la más vieja, con sus puntajes y la fecha. Arriba a la derecha, los datos de tu cuenta: cuándo la creaste, cuándo entraste la vez anterior y cuántas veces entraste. Ahí también está el botón para salir de la cuenta.
+La lista completa de las canciones que analizaste, de la más nueva a la más vieja, con sus puntajes y la fecha. Arriba a la derecha, los datos de tu cuenta: tu nombre y tu mail, cuándo la creaste y cuántas canciones analizaste. Ahí también está el botón para salir de la cuenta.
 
 Se llega desde "Historial", en el menú de arriba de cualquier pantalla, cuando tenés la cuenta abierta.
 

@@ -413,3 +413,67 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.015em; }
   .asistente-cuerpo > .chat, .asistente-cuerpo > .panel-ia { grid-column: 1; grid-row: auto; }
   .panel-ia-grilla, .panel-ia-dos { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ============ 29/11/2026 · menús desplegables, resultado más aireado, Historia con entregas ============ */
+
+/* Menús: "Menú" (la app) y "El origen" (el proyecto). Uno abierto a la vez. */
+.barra:has(.menus) { position: relative; z-index: 30; }
+.menus { display: flex; align-items: center; gap: 10px; }
+.menu-desp { position: relative; }
+.menu-boton { display: inline-flex; align-items: center; gap: 7px; font: 500 13px var(--sans); color: var(--tinta); background: var(--fondo);
+  border: 1px solid var(--borde-fuerte); border-radius: 999px; padding: 7px 13px 7px 15px; cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s; }
+.menu-boton:hover { border-color: var(--tinta); }
+.menu-desp.abierto .menu-boton { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.menu-flecha { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--salida); }
+.menu-desp.abierto .menu-flecha { transform: rotate(180deg); }
+.menu-lista { position: absolute; top: calc(100% + 8px); left: 0; min-width: 230px; display: flex; flex-direction: column; padding: 6px;
+  background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: 0 14px 40px rgba(18, 17, 15, .12);
+  opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .22s, transform .3s var(--salida), visibility .22s; }
+.menu-derecha .menu-lista { left: auto; right: 0; }
+.menu-desp.abierto .menu-lista { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+.barra-nav .menu-lista a { display: block; padding: 10px 12px; border-radius: var(--radio-chico); border-bottom: 0; font-size: 14px; color: var(--texto); white-space: nowrap; transition: background .2s, color .2s; }
+.barra-nav .menu-lista a:hover { background: var(--panel); color: var(--tinta); }
+.barra-nav .menu-lista a.activo { background: var(--borde-2); color: var(--tinta); font-weight: 500; }
+.leyenda-cabeza .menus { margin-left: 8px; }
+@media (max-width: 720px) {
+  .barra-nav.barra-menus { display: flex; }
+  .barra-menus #reiniciar { display: none; }
+  .menu-boton { padding: 6px 11px 6px 13px; }
+  .barra-titulo { display: none; }
+}
+
+/* Resultado: sin la lectura; título, puntajes, botón e historial repartidos en el alto */
+.col-resultado { justify-content: space-between; gap: clamp(18px, 3.5vh, 40px); }
+.col-resultado .mini-historial { flex: 0 1 auto; max-height: 38vh; }
+.resultado-accion { display: flex; flex-direction: column; gap: 10px; }
+.resultado-accion .nota-pie { margin: 0; text-align: center; }
+
+/* Qué suma y qué resta: la lectura arriba y dos botones iguales */
+.caja-lectura { padding: 14px 16px; }
+.caja-lectura p { font-size: 14px; line-height: 1.5; margin: 0; }
+.caja-lectura .lectura-pie { margin-top: 8px; font-size: 12px; color: var(--tenue); }
+.botones-desglose { display: grid; gap: 10px; }
+.boton-grande { padding-top: 15px; padding-bottom: 15px; font-size: 15px; }
+.boton-engineer { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.icono-ia { width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.icono-ia .chispa { fill: var(--ambar); stroke: none; transition: fill .25s; }
+.boton-engineer:hover .icono-ia .chispa { fill: #f5c27a; }
+
+/* Historia: las entregas se distinguen en la línea de tiempo */
+.etiqueta-entrega { display: inline-block; margin-bottom: 10px; padding: 3px 9px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--tinta); border: 1px solid var(--tinta); border-radius: 999px; }
+.linea-tiempo .entrega time { color: var(--tinta); }
+
+/* Cómo lo hicimos: la explicación simple dentro de cada paso */
+.explica-simple { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borde-fuerte); font-size: 13.5px; color: var(--texto); }
+
+/* Cuenta: el paso del código por mail */
+[data-ruta="cuenta"]:not(.verificando) .modo-codigo { display: none; }
+[data-ruta="cuenta"].verificando .modo-crear, [data-ruta="cuenta"].verificando .modo-entrar, [data-ruta="cuenta"].verificando .campo-email { display: none; }
+.campo-codigo { font-family: var(--mono); font-size: 22px; letter-spacing: .35em; text-align: center; }
+#error-codigo { text-align: center; }
+
+/* Las páginas del trabajo: si quedan impares, la última ocupa todo el ancho */
+.docs-grid > .doc:last-child:nth-child(odd) { grid-column: 1 / -1; }
