@@ -618,3 +618,29 @@ Verificado el 17/11: en https://pyp-ashy.vercel.app la lectura y el asistente re
 ### Control: la copia y la carpeta de Diógenes
 
 Comparamos archivo por archivo la carpeta de Diógenes (`prototipo_matias/entrega-1/`), lo que él tiene publicado en su sitio y la copia publicada (`prototipo_conjunto/`). La carpeta de Diógenes y su sitio son idénticos. La copia se diferencia solo en los cinco archivos donde se hicieron los cambios del 17/11 (`index.html`, `app.js`, `lectura.js`, `entrega.js` y `entrega.css`) y en las páginas de documentos, que están regeneradas con el racional nuevo. El modelo, la medición, el mapa, las animaciones y The Engineer son los mismos.
+
+## 24 de noviembre de 2026 — Los dos mundos con video, cuentas e historial
+
+Cambios sobre la versión conjunta (`prototipo_conjunto/`), después de la devolución de la entrega 4. La carpeta de Diógenes no se tocó.
+
+- **Portada.** Salen los enlaces a Historia, Cómo lo hicimos y Nosotros: la portada queda solo con el nombre y los videos. Los videos pasan solos cada 4 segundos, sin flechas ni contador.
+- **Menú.** Historia, Cómo lo hicimos y Nosotros pasan a estar a la vista en el menú de todas las pantallas después de la portada, al final y separadas por una línea de las de la app. "Inicio" va primero. Reemplazan al enlace "Sobre P&P".
+- **Los dos mundos, rediseñada.** El título en una sola línea. Dos pilas de tarjetas: a la izquierda, dos videos hechos con Higgsfield (un teatro con una cantante sola para el prestigio, un estadio lleno para la popularidad); a la derecha, el texto de cada mundo. Tocar una tarjeta pasa ese mundo adelante en las dos pilas. Se va el dato del 3%. El botón "Continuar" queda abajo a la derecha.
+- **Ejemplos corregidos.** En "lo que escucha el público" figuraban *Uptown Funk* y *Despacito*, que estuvieron nominadas a Record of the Year. Van *Blinding Lights*, *Shape of You* y *One Dance*: las tres fueron hits y nunca estuvieron nominadas (verificado en la base).
+- **Cuentas.** El email se revisa: si le falta la @ o el dominio lo dice, y si el dominio parece mal tipeado sugiere el correcto. Se puede crear una cuenta o entrar con el email. Cada cuenta guarda cuándo se creó, el ingreso anterior y cuántas veces se entró.
+- **Historial.** Cada canción analizada queda guardada en la cuenta, con sus rasgos y los cambios que se le hicieron en el simulador (nunca el audio). En el resultado hay un historial chico, abajo a la derecha, para saltar entre canciones y entre versiones de la misma (v1, v2…). "Historial" en el menú lleva a la lista completa.
+- **El gráfico del resultado** tiene un título que explica qué es: "¿Tu canción suena más a premio o a hit?", y debajo cómo se lee.
+
+**Por qué las cuentas se guardan en el navegador.** La alternativa era tener cuentas reales, con un código por mail y una base de datos. Elegimos el navegador porque alcanza para mostrar la herramienta, no suma servicios ni guarda datos personales en un servidor. El costo es que desde otra computadora no aparece el historial.
+
+## 28 de noviembre de 2026 — Explicar la matemática y lo que recibe la IA
+
+La devolución de la entrega 4 marcó dos cosas que no pudimos explicar: los métodos matemáticos (qué entra, cómo se ajusta y qué sale) y qué información recibe la IA que sugiere cambios. Decidimos explicarlas en los dos racionales y, en el caso de la IA, también en la app.
+
+- **La matemática, en el racional completo.** Dos secciones nuevas: la 4.2, con la cadena entera del cálculo, función por función (qué entra en cada paso, qué función se aplica y qué sale), qué es una regresión logística y qué es una lineal, y cómo aprende el modelo los pesos; y la 4.3, con el cálculo completo de *Hello*, número por número, desde las 10 características hasta el 90 y el 97 que muestra la pantalla. Las viejas 4.2 y 4.3 pasan a ser 4.4 y 4.5.
+- **La matemática, en el racional corto.** El mismo ejemplo en siete pasos, con los números que más pesan.
+- **Lo que recibe la IA, en la app.** En la pantalla de The Engineer, un recuadro "Lo que lee la IA" abre un panel con todo lo que recibe sobre la canción, ordenado y en palabras, lo que no recibe, y el texto tal cual se le manda. Comprobamos que el texto del panel y el que arma el servidor son idénticos.
+- **Lo que recibe la IA, en los racionales.** Una tabla con cada dato que recibe, de qué paso del cálculo sale, y el texto completo para *Hello*.
+- **De paso:** si se recargaba la página estando en The Engineer, la pantalla quedaba vacía (pasaba desde que la app retoma la última canción). Corregido.
+
+Todos los números del ejemplo se sacaron del modelo de la app y se verificaron contra la pantalla: 90 de prestigio (margen 84 a 95) y 97 de popularidad (93 a 100). El mejor puesto real de *Hello*, el 1, se verificó en la base.

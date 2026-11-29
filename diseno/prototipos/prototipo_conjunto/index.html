@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="estilos.css?v=20261117c">
 <link rel="stylesheet" href="videos.css?v=e5">
-<link rel="stylesheet" href="entrega.css?v=e5">
+<link rel="stylesheet" href="entrega.css?v=20261128a">
 </head>
 <body>
 
@@ -27,11 +27,7 @@
     <a class="boton boton-negro boton-ancho" id="btn-ingresar" href="#bienvenida">Ingresar</a>
   </div>
 
-  <nav class="portada-pie" aria-label="Sobre el proyecto">
-    <a href="#historia">Historia</a>
-    <a href="#como">Cómo lo hicimos</a>
-    <a href="#nosotros">Nosotros</a>
-  </nav>
+  <!-- Historia, Cómo lo hicimos y Nosotros aparecen en el menú recién después de la portada -->
   <p class="portada-credito">Universidad de San Andrés · 2026</p>
 </section>
 
@@ -40,46 +36,59 @@
 <section class="pantalla" data-ruta="bienvenida">
   <header class="barra">
     <div class="barra-marca"><a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a><span class="barra-rotulo">Los dos mundos que medimos</span></div>
-    <nav class="barra-nav"><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#historia">Sobre P&amp;P</a><a class="enlace-tenue" href="#cuenta">Saltar →</a></nav>
+    <nav class="barra-nav"><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#cuenta">Saltar →</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a></nav>
   </header>
 
-  <div class="cuerpo cuerpo-centrado">
-    <div class="titular-doble">
+  <!-- Dos pilas de tarjetas: a la izquierda los videos, a la derecha el texto.
+       Tocar cualquier tarjeta pasa ese mundo adelante en las dos pilas (entrega.js). -->
+  <div class="cuerpo mundos-cuerpo" data-mundo="popularidad">
+    <div class="mundos-titulo">
       <h2 class="titular">Hay canciones que <span class="t-azul">ganan premios</span></h2>
       <h2 class="titular titular-italica">y canciones que <span class="t-ambar">llenan estadios</span></h2>
     </div>
 
-    <div class="dos-mundos">
-      <article class="tarjeta mundo mundo-azul">
-        <div class="mundo-rotulo"><span class="punto punto-azul"></span>Lo que premia la Academia</div>
-        <h3 class="titulo-tarjeta">Más largo, menos enérgico, más acústico</h3>
-        <p>Las nominadas a Record y Song of the Year duran 21 segundos más que los hits, y son una vez y media más acústicas.</p>
-        <ul class="ejemplos">
-          <li>Rolling in the Deep — Adele</li>
-          <li>Hello — Adele</li>
-          <li>Holocene — Bon Iver</li>
-        </ul>
-      </article>
+    <div class="mundos-grilla">
+      <div class="pila-cartas pila-videos" role="group" aria-label="Elegí uno de los dos mundos">
+        <button type="button" class="carta carta-video cv-azul" data-mundo="prestigio" aria-label="Ver el mundo del prestigio">
+          <video muted loop playsinline preload="metadata" poster="videos/fondo_prestigio.jpg"><source src="videos/fondo_prestigio.mp4" type="video/mp4"></video>
+          <span class="carta-video-rotulo"><span class="punto punto-azul"></span>Prestigio</span>
+        </button>
+        <button type="button" class="carta carta-video cv-ambar" data-mundo="popularidad" aria-label="Ver el mundo de la popularidad">
+          <video muted loop playsinline preload="metadata" poster="videos/fondo_popularidad.jpg"><source src="videos/fondo_popularidad.mp4" type="video/mp4"></video>
+          <span class="carta-video-rotulo"><span class="punto punto-ambar"></span>Popularidad</span>
+        </button>
+      </div>
 
-      <article class="tarjeta mundo mundo-ambar">
-        <div class="mundo-rotulo"><span class="punto punto-ambar"></span>Lo que escucha el público</div>
-        <h3 class="titulo-tarjeta">Más enérgico, más fuerte, más corto</h3>
-        <p>Lo que entra al Hot 100 es más intenso y mucho menos acústico. Y desde 2010 es más melancólico que lo premiado.</p>
-        <ul class="ejemplos">
-          <li>Despacito — Luis Fonsi &amp; Daddy Yankee</li>
-          <li>Uptown Funk — Mark Ronson</li>
-          <li>Blinding Lights — The Weeknd</li>
-        </ul>
-      </article>
+      <div class="pila-cartas pila-textos">
+        <article class="carta carta-texto ct-azul" data-mundo="prestigio">
+          <div class="carta-cabeza"><span>Prestigio</span><span class="mono">202 nominadas</span></div>
+          <p class="carta-sub">Lo que premia la Academia</p>
+          <h3 class="carta-titulo">Más largo, menos enérgico, más acústico</h3>
+          <p class="carta-texto-p">Las nominadas a Record y Song of the Year duran 21 segundos más que los hits, y son una vez y media más acústicas.</p>
+          <ul class="carta-ejemplos">
+            <li>Rolling in the Deep — Adele</li>
+            <li>Hello — Adele</li>
+            <li>Holocene — Bon Iver</li>
+          </ul>
+        </article>
+        <article class="carta carta-texto ct-ambar" data-mundo="popularidad">
+          <div class="carta-cabeza"><span>Popularidad</span><span class="mono">9.397 hits</span></div>
+          <p class="carta-sub">Lo que escucha el público</p>
+          <h3 class="carta-titulo">Más corto, más fuerte, más enérgico</h3>
+          <p class="carta-texto-p">Lo que entra al Hot 100 es más intenso y mucho menos acústico. Y desde 2010 es más melancólico que lo premiado.</p>
+          <ul class="carta-ejemplos">
+            <li>Blinding Lights — The Weeknd</li>
+            <li>Shape of You — Ed Sheeran</li>
+            <li>One Dance — Drake</li>
+          </ul>
+        </article>
+      </div>
     </div>
 
-    <div class="franja-dato">
-      <span class="cifra-grande">3%</span>
-      <p>logró las dos cosas. <span class="tenue">609 canciones de 23.279, desde el año 2000. La tuya va a caer en algún lugar entre esos dos mundos.</span></p>
+    <div class="mundos-pie">
+      <p class="pie-limites">No predecimos si vas a ganar un Grammy ni si te vas a hacer viral. No medimos la letra, ni el sello, ni quién sos. Solo cómo suena. <a href="#como">Cómo lo medimos y por qué</a>.</p>
       <a class="boton boton-negro" href="#cuenta">Continuar</a>
     </div>
-
-    <p class="pie-limites">No predecimos si vas a ganar un Grammy ni si te vas a hacer viral. No medimos la letra, ni el sello, ni quién sos. Solo cómo suena. <a href="#como">Cómo lo medimos y por qué</a>.</p>
   </div>
 </section>
 
@@ -92,30 +101,40 @@
 
   <header class="barra barra-limpia">
     <a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a>
-    <nav class="barra-nav"><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#bienvenida">← Volver</a></nav>
+    <nav class="barra-nav"><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#bienvenida">← Volver</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a></nav>
   </header>
 
   <div class="cuerpo cuerpo-centro-absoluto">
     <div class="columna-angosta">
       <div class="centrado">
-        <h2 class="titular-md">Creá tu cuenta</h2>
-        <p class="bajada">Dos datos y listo. Es solo para guardar tus análisis.</p>
+        <h2 class="titular-md modo-crear">Creá tu cuenta</h2>
+        <h2 class="titular-md modo-entrar">Entrá a tu cuenta</h2>
+        <p class="bajada modo-crear">Dos datos y listo. Tu cuenta guarda las canciones que analizás.</p>
+        <p class="bajada modo-entrar">Con tu email volvés a tu historial de canciones.</p>
       </div>
 
-      <form class="tarjeta formulario" id="form-cuenta">
-        <label class="campo">
-          <span>Cómo querés que te llamemos</span>
-          <input type="text" name="nombre" required placeholder="Tu nombre o nombre artístico" autocomplete="name">
-        </label>
-        <label class="campo">
-          <span>Email</span>
-          <input type="email" name="email" required placeholder="tu@correo.com" autocomplete="email">
-        </label>
-        <button type="submit" class="boton boton-negro boton-bloque">Crear cuenta</button>
-        <p class="centrado chico">¿Ya tenés cuenta? <a href="#subir" id="entrar-directo">Entrar</a></p>
+      <form class="tarjeta formulario" id="form-cuenta" novalidate>
+        <div class="modo-crear">
+          <label class="campo">
+            <span>Cómo querés que te llamemos</span>
+            <input type="text" name="nombre" required placeholder="Tu nombre o nombre artístico" autocomplete="name" aria-describedby="error-nombre">
+          </label>
+          <p class="campo-error" id="error-nombre" role="alert" hidden></p>
+        </div>
+        <div>
+          <label class="campo">
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="nombre@gmail.com" autocomplete="email" aria-describedby="error-email">
+          </label>
+          <p class="campo-error" id="error-email" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="boton boton-negro boton-bloque modo-crear">Crear cuenta</button>
+        <button type="submit" class="boton boton-negro boton-bloque modo-entrar">Entrar</button>
+        <p class="centrado chico modo-crear">¿Ya tenés cuenta? <button type="button" class="enlace-boton" id="ir-entrar">Entrar</button></p>
+        <p class="centrado chico modo-entrar">¿Primera vez? <button type="button" class="enlace-boton" id="ir-crear">Crear una cuenta</button></p>
       </form>
 
-      <p class="nota-pie">No te pedimos tu género ni a qué te dedicás. El análisis mide solo cómo suena la canción, así que esos datos no cambiarían el resultado.</p>
+      <p class="nota-pie">Tu cuenta y tu historial se guardan en este navegador. No te pedimos tu género ni a qué te dedicás. El análisis mide solo cómo suena la canción, así que esos datos no cambiarían el resultado.</p>
     </div>
   </div>
 </section>
@@ -125,7 +144,7 @@
 <section class="pantalla" data-ruta="subir">
   <header class="barra">
     <div class="barra-marca"><a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a><span class="barra-rotulo" id="saludo">Hola</span></div>
-    <nav class="barra-nav"><span class="mono chico tenue">23.279 canciones · 2000–2026</span><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#historia">Sobre P&amp;P</a></nav>
+    <nav class="barra-nav"><span class="mono chico tenue">23.279 canciones · 2000–2026</span><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a></nav>
   </header>
 
   <div class="cuerpo subir-cuerpo">
@@ -133,6 +152,7 @@
       <div class="rotulo-paso rotulo-pastilla"><span class="punto-duo"></span>Paso 1 de 3</div>
       <h2 class="titular">Subí tu <span class="t-duo">canción</span></h2>
       <p class="bajada">Puede ser un demo sin publicar. Medimos cómo suena y te decimos entre qué dos mundos cae.</p>
+      <p class="ultima-cancion chico" id="ultima-cancion" hidden></p>
 
       <ol class="pasos">
         <li><span class="paso-n mono">01</span><span>Medimos <b>10 rasgos del sonido</b> con ReccoBeats y Essentia</span></li>
@@ -179,20 +199,21 @@
   <header class="barra">
     <div class="barra-marca"><a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a><span class="barra-titulo" id="titulo-cancion"></span></div>
     <nav class="barra-nav">
+      <a class="enlace-tenue" href="#portada">Inicio</a>
       <a class="activo" href="#resultado">Resultado</a>
       <a href="#desglose">Qué suma y qué resta</a>
       <a href="#simulador">Simular</a>
       <a href="#asistente">The Engineer</a>
       <a class="enlace-tenue" href="#subir">Otra canción</a>
-      <a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#historia">Sobre P&amp;P</a>
+      <a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a>
     </nav>
   </header>
 
   <div class="cuerpo mapa-manda">
     <div class="mapa-caja mapa-grande">
       <div class="mapa-titulo">
-        <h3>Dónde cae tu canción</h3>
-        <p>Tu canción entre 100 canciones reales. Tocá un punto para escucharlo.</p>
+        <h3>¿Tu canción suena más a premio o a hit?</h3>
+        <p>Cada punto es una canción real. Cuanto más arriba, más se parece al sonido de las nominadas al Grammy; cuanto más a la derecha, más al de los hits del Hot 100. Tocá un punto para escucharlo.</p>
       </div>
       <svg id="mapa-resultado" class="mapa" viewBox="0 0 800 560" role="img" aria-label="Dónde cayó tu canción en el mapa"></svg>
       <div class="leyenda-mapa" aria-label="Qué significa cada color">
@@ -223,6 +244,11 @@
       <a class="boton boton-borde boton-bloque" href="#desglose">Ver qué suma y qué resta</a>
 
       <p class="nota-pie">Es un parecido de sonido, no una predicción.</p>
+
+      <div class="mini-historial">
+        <div class="mini-historial-cabeza"><span>Historial de canciones</span><a href="#historial">Ver todo →</a></div>
+        <ul class="lista-historial" id="mini-historial" aria-label="Tus canciones analizadas"></ul>
+      </div>
     </aside>
   </div>
 </section>
@@ -235,7 +261,7 @@
     <div class="leyenda-cabeza">
       <span><i class="marca-suma"></i>barra llena: suma</span>
       <span><i class="marca-resta"></i>barra rayada: resta</span>
-      <a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#historia">Sobre P&amp;P</a>
+      <a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a>
     </div>
   </header>
 
@@ -278,7 +304,7 @@
 <section class="pantalla" data-ruta="simulador">
   <header class="barra">
     <div class="barra-marca"><a class="enlace-tenue" href="#desglose">← Volver al desglose</a><span class="barra-titulo">Simular cambios</span></div>
-    <nav class="barra-nav"><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#historia">Sobre P&amp;P</a><button type="button" class="boton boton-borde boton-chico" id="reiniciar">Volver al original</button></nav>
+    <nav class="barra-nav"><a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a><button type="button" class="boton boton-borde boton-chico" id="reiniciar">Volver al original</button></nav>
   </header>
 
   <div class="cuerpo tres-columnas">
@@ -317,12 +343,13 @@
   <header class="barra">
     <div class="barra-marca"><a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a><span class="barra-titulo" id="titulo-asistente"></span></div>
     <nav class="barra-nav">
+      <a class="enlace-tenue" href="#portada">Inicio</a>
       <a href="#resultado">Resultado</a>
       <a href="#desglose">Qué suma y qué resta</a>
       <a href="#simulador">Simular</a>
       <a class="activo" href="#asistente">The Engineer</a>
       <a class="enlace-tenue" href="#subir">Otra canción</a>
-      <a class="enlace-tenue" href="#portada">Inicio</a><a class="enlace-tenue" href="#historia">Sobre P&amp;P</a>
+      <a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a><span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a>
     </nav>
   </header>
 
@@ -337,11 +364,28 @@
       <div class="pila" id="ctx-puntajes"></div>
       <ul class="ctx-lista" id="ctx-pesos"></ul>
 
+      <div class="lee-ia">
+        <div class="rotulo-seccion">Lo que lee la IA</div>
+        <p class="chico">Con cada mensaje recibe los números que calcula la app. Nunca el audio, el título ni el artista.</p>
+        <button type="button" class="boton boton-borde boton-chico" id="abrir-panel-ia" aria-controls="panel-ia">Ver todo lo que recibe</button>
+      </div>
+
       <div class="nota nota-ambar">
         <div class="rotulo-seccion">Qué es medido y qué es una idea</div>
         <p class="chico">Sobre tus puntajes habla solo de los números que mide la app. Las ideas y las letras que propone son creativas: la app no mide la letra ni dice si mejora o empeora tus puntajes.</p>
       </div>
     </aside>
+
+    <!-- Lo que lee la IA: se abre encima del chat (engineer.js) -->
+    <section class="panel-ia" id="panel-ia" role="dialog" aria-modal="false" aria-labelledby="panel-ia-titulo" hidden>
+      <div class="panel-ia-cabeza">
+        <h3 id="panel-ia-titulo">Lo que lee la IA</h3>
+        <button type="button" class="panel-ia-cerrar" id="cerrar-panel-ia" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="panel-ia-cuerpo" id="panel-ia-cuerpo"></div>
+    </section>
 
     <div class="chat">
       <div class="chat-cabeza"><i class="chat-icono"></i><strong>The Engineer</strong><span id="chat-estado" class="tenue chico">ya conoce tu análisis</span></div>
@@ -356,16 +400,50 @@
 </section>
 
 
+<!-- ============ HISTORIAL DE CANCIONES ============ -->
+<section class="pantalla" data-ruta="historial">
+  <header class="barra">
+    <div class="barra-marca"><a class="logo" href="#portada" aria-label="Volver a la portada">P&amp;P</a><span class="barra-rotulo">Tu cuenta</span></div>
+    <nav class="barra-nav">
+      <a class="enlace-tenue" href="#portada">Inicio</a>
+      <a class="enlace-tenue volver-app" href="#subir">Probar la app →</a>
+      <a class="activo enlace-historial" href="#historial" hidden>Historial</a>
+      <span class="nav-sep" aria-hidden="true"></span><a class="enlace-tenue" href="#historia">Historia</a><a class="enlace-tenue" href="#como">Cómo lo hicimos</a><a class="enlace-tenue" href="#nosotros">Nosotros</a>
+    </nav>
+  </header>
+
+  <div class="cuerpo cuerpo-scroll">
+    <div class="historial-cuerpo">
+      <div class="historial-cabeza">
+        <div>
+          <div class="rotulo-paso">Tu cuenta</div>
+          <h2 class="proyecto-titulo">Historial de canciones</h2>
+          <p class="bajada">Todas las canciones que analizaste, de la más nueva a la más vieja. Tocá una para volver a su resultado, con los cambios que le hiciste en el simulador.</p>
+        </div>
+        <div class="historial-cuenta">
+          <div id="historial-cuenta"></div>
+          <button type="button" class="boton boton-borde boton-chico" id="salir-cuenta">Salir de la cuenta</button>
+        </div>
+      </div>
+      <ul class="lista-historial historial-completo" id="lista-historial" aria-label="Tus canciones analizadas"></ul>
+      <div class="proyecto-pie"><a class="boton boton-negro" href="#subir">Analizar otra canción</a></div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ============ 9 · HISTORIA ============ -->
 <section class="pantalla" data-ruta="historia">
   <header class="barra">
     <div class="barra-marca"><a class="logo" href="#portada">P&amp;P</a><span class="barra-rotulo">Sobre el proyecto</span></div>
     <nav class="barra-nav">
       <a class="enlace-tenue" href="#portada">Inicio</a>
+      <a class="enlace-tenue volver-app" href="#subir">Probar la app →</a>
+      <a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a>
+      <span class="nav-sep" aria-hidden="true"></span>
       <a class="activo" href="#historia">Historia</a>
       <a href="#como">Cómo lo hicimos</a>
       <a href="#nosotros">Nosotros</a>
-      <a class="enlace-tenue volver-app" href="#subir">Probar la app →</a>
     </nav>
   </header>
 
@@ -420,10 +498,12 @@
     <div class="barra-marca"><a class="logo" href="#portada">P&amp;P</a><span class="barra-rotulo">Sobre el proyecto</span></div>
     <nav class="barra-nav">
       <a class="enlace-tenue" href="#portada">Inicio</a>
+      <a class="enlace-tenue volver-app" href="#subir">Probar la app →</a>
+      <a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a>
+      <span class="nav-sep" aria-hidden="true"></span>
       <a href="#historia">Historia</a>
       <a class="activo" href="#como">Cómo lo hicimos</a>
       <a href="#nosotros">Nosotros</a>
-      <a class="enlace-tenue volver-app" href="#subir">Probar la app →</a>
     </nav>
   </header>
 
@@ -484,10 +564,12 @@
     <div class="barra-marca"><a class="logo" href="#portada">P&amp;P</a><span class="barra-rotulo">Sobre el proyecto</span></div>
     <nav class="barra-nav">
       <a class="enlace-tenue" href="#portada">Inicio</a>
+      <a class="enlace-tenue volver-app" href="#subir">Probar la app →</a>
+      <a class="enlace-tenue enlace-historial" href="#historial" hidden>Historial</a>
+      <span class="nav-sep" aria-hidden="true"></span>
       <a href="#historia">Historia</a>
       <a href="#como">Cómo lo hicimos</a>
       <a class="activo" href="#nosotros">Nosotros</a>
-      <a class="enlace-tenue volver-app" href="#subir">Probar la app →</a>
     </nav>
   </header>
 
@@ -526,11 +608,11 @@
 <script src="medicion.js?v=20261117c"></script>
 <script src="analisis_essentia.js?v=20261117c"></script>
 <script src="analisis_reccobeats.js?v=20261117c"></script>
-<script src="app.js?v=20261117c"></script>
-<script src="engineer.js?v=e5"></script>
-<script src="entrega.js?v=e5"></script>
-<script>window.LOCO = { titulos: 'h1, h2, .titular, .titular-md, .titulo-pantalla, .splash-logo, .proyecto-titulo', excluir: '[data-sin-loco], .chat *, .ficha *', shuffle: '.boton, .barra-nav a, .enlace-tenue, .selector button, .resultados li, a.logo, .portada-pie a, .enlace-engineer', marca: 'P&amp;P', bajada: 'Prestigio &amp; Popularidad' };</script>
-<script src="videos.js?v=e5"></script>
+<script src="app.js?v=20261124c"></script>
+<script src="engineer.js?v=20261128a"></script>
+<script src="entrega.js?v=20261124a"></script>
+<script>window.LOCO = { titulos: 'h1, h2, .titular, .titular-md, .titulo-pantalla, .splash-logo, .proyecto-titulo', excluir: '[data-sin-loco], .chat *, .ficha *', shuffle: '.boton, .barra-nav a, .enlace-tenue, .selector button, .resultados li, a.logo, .enlace-engineer', marca: 'P&amp;P', bajada: 'Prestigio &amp; Popularidad' };</script>
+<script src="videos.js?v=20261124c"></script>
 <script src="loco.js?v=e5"></script>
 </body>
 </html>

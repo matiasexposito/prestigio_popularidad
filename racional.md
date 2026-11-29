@@ -82,7 +82,7 @@ Buscamos si hoy existe una herramienta que haga esto. Lo que encontramos:
 | **Premios Grammy** | El prestigio: qué canciones fueron nominadas y cuáles ganaron, de 1959 a 2026, en 14 categorías | Wikipedia, una página por categoría. Lo extrajimos nosotros con un programa propio | Nuestra copia es del 18 de agosto de 2026 | CC BY-SA 4.0 (uso libre con atribución) | Lo armamos nosotros porque ningún archivo público tenía las décadas viejas. Tuvo errores de extracción que corregimos |
 | **Características del sonido** | Las 10 medidas de cómo suena cada canción | Las calculó **Spotify** para su sistema de recomendaciones. Las recopiló Gildas Le Drogoff antes de que Spotify cerrara ese dato en noviembre de 2024 | No se actualiza más | **CC BY-NC 4.0: solo uso no comercial** | Spotify nunca publicó cómo las calcula. Pesa 4,1 GB y no está en el repositorio. Si el proyecto se vendiera, habría que reemplazarla |
 | **ReccoBeats** | Mide 7 características del audio que sube la persona | La empresa ReccoBeats, con un servicio en línea | Servicio en línea | Gratuito | Solo acepta un formato de audio; la app convierte el archivo antes de mandarlo |
-| **Essentia.js** | Mide el tempo y el modo del audio que sube la persona, sin salir de su computadora | Music Technology Group, Universitat Pompeu Fabra | Versión 0.1.3 | AGPL-3.0 (código abierto) | Acierta el tempo exacto en unas 3 de cada 4 canciones (sección 4.2) |
+| **Essentia.js** | Mide el tempo y el modo del audio que sube la persona, sin salir de su computadora | Music Technology Group, Universitat Pompeu Fabra | Versión 0.1.3 | AGPL-3.0 (código abierto) | Acierta el tempo exacto en unas 3 de cada 4 canciones (sección 4.4) |
 
 ### 3.2 Cómo se producen los dos rankings que usamos
 
@@ -156,7 +156,7 @@ Medido el 16 de noviembre de 2026.
 | Nominadas solo en categorías de género | 789 | No se usan para el prestigio (sección 3.7); sí para la popularidad |
 | Entraron al Hot 100 | **9.397** | Son el perfil de **popularidad** |
 | No entraron al Hot 100 | **13.882** | Contra ellas se compara la popularidad |
-| Lograron las dos cosas | 609 | Es el 3% que muestra la pantalla "Los dos mundos" |
+| Lograron las dos cosas | 609 | Es el 3% del total |
 
 *(Los grupos se superponen: una canción nominada que además entró al Hot 100 está en dos filas.)*
 
@@ -271,7 +271,7 @@ El diccionario completo, con las 21 columnas y sus valores medidos, está en `da
 
 - **Qué se compara.** Las 202 nominadas contra los 8.788 éxitos que nunca fueron nominados a nada.
 - **Por qué contra los éxitos y no contra las canciones comunes.** Lo probamos contra las canciones comunes y el modelo aprendía "suena a disco profesional" en lugar de "suena a Grammy".
-- **Con qué cuenta.** Una regresión logística: una fórmula que aprende cuánto empuja cada característica hacia un grupo o hacia el otro. Las dos partes pesan lo mismo, aunque una tenga 202 canciones y la otra 8.788.
+- **Con qué cuenta.** Una regresión logística: una fórmula que aprende cuánto empuja cada característica hacia un grupo o hacia el otro. Las dos partes pesan lo mismo, aunque una tenga 202 canciones y la otra 8.788. Cómo funciona, con todos los números de una canción real, está en las secciones 4.2 y 4.3.
 - **Por qué no entran las 789 nominadas solo por género.** Las nominadas a Mejor Interpretación de Metal tienen energía 0,94 y acústica casi cero: sumarlas mediría "suena a metal", no prestigio. Pero tampoco van del otro lado, porque 121 de ellas ganaron un Grammy. Quedan afuera de este eje.
 - **Por qué es sí o no, y no una escalera.** Quisimos armar escalones: nunca nominada, nominada en una categoría, nominada en las dos, ganadora. Medimos la acústica de cada escalón y dio 0,19 → 0,33 → 0,21 → 0,25. Sube, baja y vuelve a subir: los escalones no están ordenados. Con 70 ganadoras, distinguirlas sería inventar una precisión que los datos no tienen.
 
@@ -280,7 +280,7 @@ El diccionario completo, con las 21 columnas y sus valores medidos, está en `da
 **¿El sonido se parece al de las canciones que entran al Hot 100? Y si entra, ¿al de las que llegan alto?**
 
 1. **¿Entra?** Las 9.397 que entraron contra las 13.882 que no. Misma cuenta que en el prestigio.
-2. **¿Hasta dónde llega?** Se aprende **solo con las que entraron**, mirando su mejor puesto.
+2. **¿Hasta dónde llega?** Se aprende **solo con las que entraron**, mirando su mejor puesto. Esta cuenta es una regresión lineal, porque la respuesta no es sí o no sino un puesto.
 3. **El puntaje es la primera por la segunda.**
 
 **Cómo se convierte el puesto en puntaje.** En el ranking, el 1 es lo mejor; para un puntaje hace falta lo contrario. Además, los puestos no valen lo mismo:
@@ -306,7 +306,7 @@ La palabra sale del número, siempre con la misma regla: 75 o más, "muy parecid
 **El margen.** Al lado de cada puntaje dice, por ejemplo, "margen: 84 a 92". Tiene dos partes:
 
 - **El margen del modelo.** Sale de volver a entrenar el modelo 20 veces, cada vez con una muestra distinta de las mismas canciones, y ver cuánto cambia el puntaje. El del prestigio es más ancho porque se aprende de 202 canciones; el de la popularidad, de 9.397.
-- **El error de medir un archivo.** Si la canción se subió como archivo, el margen se ensancha a 12 puntos para cada lado. Sale de la prueba de la sección 4.2: en 7 de cada 10 canciones, el puntaje medido desde el audio quedó a menos de 12 puntos del puntaje con el dato de la base. Una canción elegida del buscador no lleva este agregado, porque no se mide: usa el dato de la base.
+- **El error de medir un archivo.** Si la canción se subió como archivo, el margen se ensancha a 12 puntos para cada lado. Sale de la prueba de la sección 4.4: en 7 de cada 10 canciones, el puntaje medido desde el audio quedó a menos de 12 puntos del puntaje con el dato de la base. Una canción elegida del buscador no lleva este agregado, porque no se mide: usa el dato de la base.
 
 **Qué suma y qué resta.** Para cada característica, la app calcula el puntaje con el valor real y lo vuelve a calcular como si esa característica fuera promedio. La diferencia son los puntos que esa característica aporta.
 
@@ -382,7 +382,165 @@ Una canción conocida           4. Popularidad: ¿se parece a las que       acer
                                6. Se calcula el margen
 ```
 
-### 4.2 Cómo se mide una canción nueva, y qué tan bien
+### 4.2 La cadena completa, función por función
+
+Cada paso del cálculo toma un tipo de número y lo convierte en otro. Esta es la cadena entera, de punta a punta:
+
+| Paso | Qué entra | Qué función se aplica | Qué sale |
+|---|---|---|---|
+| 1. Medir | El audio, o la canción de la base | Spotify (base) o ReccoBeats y Essentia (archivo) | 10 características, cada una en su unidad |
+| 2. Ajustar | Las 10 características | (valor − promedio de la base) ÷ desvío | 10 distancias al promedio, todas en la misma escala |
+| 3. Prestigio | Las 10 distancias | **Regresión logística**: cada distancia por su peso, todo sumado | Un puntaje crudo (que también se puede leer como probabilidad) |
+| 4a. ¿Entra al Hot 100? | Las 10 distancias | **Regresión logística**, con otros pesos | La probabilidad de entrar |
+| 4b. ¿Hasta dónde llega? | Las 10 distancias | **Regresión lineal**, con otros pesos | Un puesto, en una escala de 0 a 100 |
+| 4c. Popularidad | La probabilidad y el puesto | Se multiplican | Un puntaje crudo |
+| 5. Ubicar | Cada puntaje crudo | Se busca su lugar entre las 23.279 canciones | Un percentil de 0 a 100: el número que ve la persona |
+| 6. Margen | Los mismos datos, sorteados 20 veces | Se entrena 20 veces y se mira cuánto cambia | "margen: 84 a 95" |
+| 7. Qué suma y qué resta | El puntaje real y el puntaje con una característica en el promedio | Se restan | Los puntos de cada característica |
+| 8. Mapa | Los dos percentiles | Popularidad de izquierda a derecha, prestigio de abajo hacia arriba | Un punto y una zona |
+
+#### Los dos métodos, en palabras
+
+**Regresión logística** (pasos 3 y 4a). Es una fórmula que multiplica cada característica por un peso, suma todo y convierte esa suma en una probabilidad, entre 0 y 1. El peso dice dos cosas: para qué lado empuja esa característica (si es positivo acerca al grupo, si es negativo aleja) y con cuánta fuerza. Se usa cuando la pregunta es de sí o no: ¿fue nominada? ¿entró al ranking?
+
+**Regresión lineal** (paso 4b). También multiplica cada característica por un peso y suma, pero no convierte nada: el resultado ya es el número que se busca, en este caso el puesto. Se usa cuando la respuesta es una cantidad y no un sí o no.
+
+#### Cómo aprende los pesos
+
+Los pesos no los pusimos nosotros: el programa los aprende mirando las canciones de la base, que ya tienen la respuesta (sabemos cuáles fueron nominadas, cuáles entraron y a qué puesto llegaron).
+
+- **En la logística**, arranca con todos los pesos en cero y los corrige en 25 vueltas. En cada vuelta mira qué probabilidad le da la fórmula a cada canción y cuánto se equivoca: una nominada que recibe 30% es un error grande; una que recibe 90%, uno chico. Después mueve cada peso hacia el lado que achica el error total. Es el método de Newton, la forma estándar de entrenar este tipo de fórmula.
+- **Los dos grupos pesan lo mismo.** Hay 202 nominadas y 8.788 éxitos sin nominar. Si cada canción contara igual, al modelo le convendría decir siempre "no nominada" y acertaría el 98% de las veces sin aprender nada. Por eso cada nominada cuenta como 43 éxitos.
+- **En la lineal**, los pesos salen de una sola cuenta: los que hacen más chica la diferencia entre el puesto que da la fórmula y el puesto real, sumando las 9.397 canciones que entraron. Es el método de mínimos cuadrados.
+- **Las dos llevan un freno chico** para que ningún peso se vaya a un valor exagerado.
+
+El entrenamiento está en `diseno/prototipos/prototipo_matias/generar_modelo.py`. Los pesos que aprende quedan guardados en `modelo.js`, y la app los usa en `logica.js` para calcular cualquier canción nueva.
+
+### 4.3 El cálculo completo con una canción real: *Hello*
+
+Para que se vea qué entra, cómo se ajusta y qué sale, seguimos una canción por todo el camino: *Hello*, de Adele (2015). Todos los números salen del modelo que usa la app, y el resultado final es el mismo que muestra la pantalla: **90 de prestigio y 97 de popularidad**.
+
+Una aclaración: *Hello* es una de las 202 nominadas con las que aprendió el modelo. La elegimos porque todos la conocen. Con una canción nueva el cálculo es idéntico; lo único que cambia es que las características se miden desde el archivo (sección 4.4) y el margen se ensancha.
+
+#### Paso 1 · Entra: las 10 características
+
+Son los datos de *Hello* en la base, medidos por Spotify: energía 0,43, valencia 0,29, acústica 0,33, duración 4:56, bailabilidad 0,58, volumen −6,1 dB, habla 0,03, tempo 79 pulsos por minuto, modo menor e instrumentalidad 0,00.
+
+#### Paso 2 · Se ajusta: cuánto se aleja del promedio
+
+Cada característica se mide en una unidad distinta: minutos, decibeles, pulsos por minuto, o una escala de 0 a 1. Así no se pueden sumar. Por eso cada una se pasa a una escala común: **cuánto se aleja del promedio de las 23.279 canciones**, medido en desvíos. El desvío es cuánto varían normalmente las canciones en esa característica.
+
+> distancia = (valor de la canción − promedio de la base) ÷ desvío
+
+Un ejemplo: *Hello* dura 4,93 minutos, el promedio es 3,68 y el desvío es 1,25. Entonces (4,93 − 3,68) ÷ 1,25 = **1,00**: dura un desvío más que la canción promedio. Una distancia de 0 es exactamente el promedio; de 1, bastante por encima; de −1, bastante por debajo.
+
+| Característica | *Hello* | Promedio de la base | Desvío | Distancia al promedio |
+|---|---|---|---|---|
+| Energía | 0,43 | 0,63 | 0,23 | **−0,89** |
+| Valencia (qué tan alegre) | 0,29 | 0,50 | 0,25 | **−0,82** |
+| Acústica | 0,33 | 0,29 | 0,31 | **+0,15** |
+| Duración | 4,93 min | 3,68 min | 1,25 | **+1,00** |
+| Bailabilidad | 0,58 | 0,61 | 0,17 | **−0,15** |
+| Volumen | −6,1 dB | −7,9 dB | 4,9 | **+0,36** |
+| Habla | 0,03 | 0,11 | 0,11 | **−0,69** |
+| Tempo | 79 | 121 | 30 | **−1,40** |
+| Modo (1 mayor, 0 menor) | 0 | 0,63 | 0,48 | **−1,29** |
+| Instrumentalidad | 0,00 | 0,11 | 0,27 | **−0,40** |
+
+Leída en palabras: *Hello* es más larga, más lenta, menos enérgica y más triste que la canción promedio, y está en modo menor.
+
+#### Paso 3 · Prestigio: la regresión logística
+
+Cada distancia se multiplica por el peso que el modelo aprendió para el prestigio, y se suma todo, más un punto de partida.
+
+| Característica | Distancia | Peso del prestigio | Distancia × peso |
+|---|---|---|---|
+| Energía | −0,89 | −0,67 | **+0,59** |
+| Valencia | −0,82 | +0,38 | −0,31 |
+| Acústica | +0,15 | +0,23 | +0,03 |
+| Duración | +1,00 | +0,75 | **+0,75** |
+| Bailabilidad | −0,15 | +0,02 | 0,00 |
+| Volumen | +0,36 | +0,48 | +0,17 |
+| Habla | −0,69 | −0,26 | +0,18 |
+| Tempo | −1,40 | +0,10 | −0,14 |
+| Modo | −1,29 | 0,00 | 0,00 |
+| Instrumentalidad | −0,40 | +0,25 | −0,10 |
+| Punto de partida | | | −0,06 |
+| **Total** | | | **1,12** |
+
+**Cómo se lee una fila.** El peso de la energía es −0,67: tener más energía aleja de las nominadas. *Hello* tiene menos energía que el promedio (−0,89). Menos por menos da más: +0,59, la acerca. Con la duración, en cambio, los dos números son positivos: durar más acerca a las nominadas (peso +0,75) y *Hello* dura más que el promedio (+1,00), así que suma +0,75. Esas dos filas son casi todo el prestigio de *Hello*.
+
+**El total convertido en probabilidad.** La fórmula logística pasa 1,12 a 0,75. Como los dos grupos pesan lo mismo en el entrenamiento, quiere decir: si hubiera tantas nominadas como éxitos sin nominar, una canción que suena así sería nominada 75 veces de cada 100. La app no muestra este número: usa el total para ubicar la canción en el paso 5.
+
+#### Paso 4 · Popularidad: dos fórmulas encadenadas
+
+**4a. ¿Entra al Hot 100? (regresión logística).** La misma cuenta, con los pesos que el modelo aprendió para esta pregunta:
+
+| Característica | Distancia | Peso de "entra" | Distancia × peso |
+|---|---|---|---|
+| Energía | −0,89 | −0,86 | **+0,77** |
+| Valencia | −0,82 | −0,32 | +0,27 |
+| Acústica | +0,15 | −0,63 | −0,09 |
+| Duración | +1,00 | −0,07 | −0,07 |
+| Bailabilidad | −0,15 | +0,22 | −0,03 |
+| Volumen | +0,36 | +1,42 | **+0,51** |
+| Habla | −0,69 | +0,03 | −0,02 |
+| Tempo | −1,40 | +0,03 | −0,05 |
+| Modo | −1,29 | +0,12 | −0,15 |
+| Instrumentalidad | −0,40 | −1,37 | **+0,54** |
+| Punto de partida | | | −0,58 |
+| **Total** | | | **1,09** |
+
+Convertido en probabilidad: **0,75**. Las tres filas que más la ayudan a entrar son la energía (en esta pregunta el peso también es negativo: con todo lo demás igual, más energía baja un poco la probabilidad de entrar, y *Hello* tiene menos que el promedio), el volumen (suena fuerte) y la instrumentalidad (tiene voz).
+
+**4b. Si entra, ¿hasta dónde llega? (regresión lineal).** Otra suma con otros pesos, aprendida solo con las 9.397 canciones que entraron. Acá el resultado no se convierte: ya es un puesto, en la escala de la sección 3.7, donde el puesto 1 vale 100, el 10 vale 50 y el 100 vale 0.
+
+| Característica | Distancia | Peso de "llega" | Distancia × peso |
+|---|---|---|---|
+| Energía | −0,89 | −3,2 | +2,8 |
+| Valencia | −0,82 | +2,0 | −1,7 |
+| Acústica | +0,15 | −1,0 | −0,2 |
+| Duración | +1,00 | +4,5 | **+4,5** |
+| Bailabilidad | −0,15 | +2,3 | −0,4 |
+| Volumen | +0,36 | +3,4 | +1,2 |
+| Habla | −0,69 | −1,0 | +0,7 |
+| Tempo | −1,40 | −0,3 | +0,4 |
+| Modo | −1,29 | −0,5 | +0,6 |
+| Instrumentalidad | −0,40 | −3,5 | +1,4 |
+| Punto de partida | | | 21,1 |
+| **Total** | | | **30,5** |
+
+30,5 en esa escala es, más o menos, el **puesto 25**. *Hello* llegó al puesto 1. La diferencia muestra algo que ya vimos en la sección 5.1: el sonido explica muy poco de cuán alto llega una canción, apenas un 3%. El resto lo explican cosas que no medimos.
+
+**4c. Se juntan.** Probabilidad de entrar por puesto al que llegaría: 0,75 × 30,5 = **22,8**.
+
+#### Paso 5 · Sale: el lugar entre las 23.279 canciones
+
+Un 1,12 o un 22,8 no dicen nada solos. Por eso la app hace la misma cuenta para las 23.279 canciones de la base y se fija en qué lugar queda *Hello*. Guarda 201 cortes de esa lista, uno cada medio por ciento, y ubica la canción entre los dos más cercanos.
+
+- **Prestigio.** En la base, la canción del medio tiene −0,12, y el 90% de las canciones tiene menos de 1,11. *Hello* tiene 1,12: le gana al 90%. **Prestigio 90.**
+- **Popularidad.** La canción del medio tiene 11,8, y el 97% tiene menos de 22,7. *Hello* tiene 22,8: le gana al 97%. **Popularidad 97.**
+
+Ese es el número que ve la persona, con la frase "Le gana a 90 de cada 100 canciones". Que 22,8 alcance para un 97 parece raro, pero tiene sentido: la mayoría de las canciones de la base no se parece a las que entran, así que su probabilidad de entrar es baja y su puntaje queda cerca de cero.
+
+#### Paso 6 · El margen
+
+El modelo se volvió a entrenar 20 veces, cada vez con un sorteo distinto de las mismas canciones. Con esos 20 modelos, el prestigio de *Hello* da entre 78 y 96. Se dejan afuera los dos más bajos y los dos más altos, y queda **84 a 95**. La popularidad queda en **93 a 100**. Si el margen sale de menos de 4 puntos para cada lado, se lleva a 4. Si la canción se subió como archivo, se ensancha a 12, por el error de medir el audio (sección 4.4).
+
+#### Paso 7 · Qué suma y qué resta, en puntos
+
+Las filas de las tablas de arriba están en la unidad de la fórmula, que no se entiende. Para pasarlas a puntos, la app repite todo el cálculo como si esa característica estuviera exactamente en el promedio (distancia 0) y resta.
+
+- **Prestigio:** la duración suma **+19** (si *Hello* durara lo que dura la canción promedio, su prestigio bajaría de 90 a 71), la energía **+13**, el habla **+3** y la valencia resta **−4**.
+- **Popularidad:** la energía suma **+21**, la instrumentalidad **+10**, el volumen **+9** y la duración **+6**.
+
+Son los números de la pantalla "Qué suma y qué resta".
+
+#### Paso 8 · El mapa
+
+La canción se dibuja con la popularidad de izquierda a derecha (97) y el prestigio de abajo hacia arriba (90). Los dos pasan de 50, así que cae en la zona **las dos cosas**.
+
+### 4.4 Cómo se mide una canción nueva, y qué tan bien
 
 Las canciones de la base las midió Spotify. La canción que sube la persona no está en Spotify —puede ser un demo—, así que la medimos nosotros con dos herramientas:
 
@@ -449,6 +607,67 @@ Con esas 31, calculamos el puntaje de cada una de las dos formas y miramos la di
 
 "Calibrar" es corregir la medición de ReccoBeats para que se parezca a la de Spotify, con la que aprendió el modelo. La calibración de octubre estaba hecha con 10 canciones; la nueva, con 31. Para no engañarnos, la corrección de cada canción se calculó con las otras 30, sin usarla a ella.
 
+#### La conversión a la escala de Spotify, explicada paso a paso
+
+Esta es la parte matemática de la medición: cómo pasamos de lo que dicen ReccoBeats y Essentia a los números de Spotify, que son los únicos que el modelo entiende.
+
+**El problema, con un ejemplo.** Pensemos en dos termómetros, uno en grados Celsius y otro en Fahrenheit. Los dos miden la temperatura, pero el mismo día uno marca 20 y el otro 68. Si alguien aprendió a decidir con el primero ("con más de 25 hace calor") y le mostramos el segundo, se equivoca siempre. Con la música pasa lo mismo: el modelo aprendió con la "energía" de Spotify, y la "energía" de ReccoBeats mide algo parecido con su propia regla. Si le pasáramos el número de ReccoBeats tal cual, el modelo lo leería como si fuera de Spotify y el puntaje saldría corrido. Hace falta una **fórmula de conversión**, como la que pasa de Celsius a Fahrenheit. A encontrar esa fórmula se le dice **calibrar**.
+
+La conversión tiene cuatro pasos.
+
+**Paso 1 · Promediar los tramos.** ReccoBeats solo escucha 30 segundos por vez, así que la canción se manda en tramos y cada uno devuelve sus valores. Se saca el **promedio** común: se suman y se divide por la cantidad de tramos. Por ejemplo, si tres tramos dieran una energía de 0,40, 0,52 y 0,46, el promedio sería (0,40 + 0,52 + 0,46) ÷ 3 = 0,46. Promediar sirve porque un tramo solo puede ser el estribillo o una parte tranquila; el promedio se acerca a la canción entera.
+
+**Paso 2 · Encontrar la fórmula: una regresión lineal.** Para saber cómo se traduce cada número, hace falta tener las dos mediciones de las mismas canciones. Elegimos al azar 31 éxitos de la base, que ya tienen su valor de Spotify, y los medimos con ReccoBeats. Quedan 31 pares de números por característica: lo que dijo ReccoBeats y lo que dijo Spotify.
+
+Si se ponen esos 31 pares en un gráfico (ReccoBeats en el eje horizontal, Spotify en el vertical), los puntos forman una nube que sube más o menos en línea recta. La fórmula de conversión es **la recta que mejor pasa por esa nube**:
+
+> valor de Spotify = a × valor de ReccoBeats + b
+
+- **a** es la **pendiente**: cuánto sube el valor de Spotify cuando el de ReccoBeats sube un punto. Si a = 1, las dos reglas estiran igual; si es menor que 1, ReccoBeats exagera las diferencias y hay que achicarlas; si es mayor que 1, las achica y hay que agrandarlas.
+- **b** es el **corrimiento**: cuánto hay que sumar o restar para que las dos reglas arranquen del mismo lugar.
+
+Esto es una **regresión lineal simple**: "lineal" porque la fórmula es una recta, y "simple" porque usa un solo dato de entrada. Hay una recta distinta para cada característica, porque cada una tiene su propia diferencia entre las dos reglas.
+
+**Cómo se elige "la recta que mejor pasa".** Con el método de **mínimos cuadrados**, el mismo que usa el modelo para el paso 4b (sección 4.2). Para cada canción se mira cuánto se equivoca la recta: la distancia entre el valor de Spotify real y el que da la fórmula. Esas distancias se elevan al cuadrado (para que los errores para arriba y para abajo no se cancelen, y para que un error grande pese más que varios chicos) y se suman. La mejor recta es la que deja esa suma lo más chica posible. No hace falta probar rectas una por una: hay una cuenta directa que la da.
+
+> a = suma de (x − promedio de x) × (y − promedio de y) ÷ suma de (x − promedio de x)²
+
+> b = promedio de y − a × promedio de x
+
+donde x es lo que dijo ReccoBeats e y lo que dijo Spotify, en las 31 canciones.
+
+**Paso 3 · Aplicar la fórmula.** Estas son las rectas que salieron, y las que usa la app:
+
+| Característica | Fórmula (x = lo que mide ReccoBeats) | Qué hace, en palabras | Parecido con Spotify (correlación) |
+|---|---|---|---|
+| Energía | 0,707 × x + 0,227 | ReccoBeats exagera las diferencias; la fórmula sube los valores bajos y baja los altos | 0,78 |
+| Valencia (qué tan alegre) | 1,097 × x − 0,015 | Casi igual; estira un poco | 0,76 |
+| Acústica | 0,747 × x − 0,025 | ReccoBeats da de más; la fórmula la achica | 0,78 |
+| Bailabilidad | 1,296 × x − 0,202 | ReccoBeats pone los valores muy juntos; la fórmula los separa | 0,82 |
+| Habla | 1,031 × x + 0,004 | Prácticamente igual | 0,75 |
+| Volumen | 0,859 × x − 0,708 dB | Ajusta la escala y baja algo menos de 1 dB | 0,78 |
+| Instrumentalidad | x, sin cambios | Se usa tal cual; en la calibración no se le aplicó corrección | — |
+
+Un ejemplo con la energía. Si ReccoBeats mide 0,30, la app usa 0,707 × 0,30 + 0,227 = **0,44**. Si mide 0,90, usa 0,707 × 0,90 + 0,227 = **0,86**. Es decir: en las canciones tranquilas ReccoBeats marca menos energía que Spotify, y en las muy enérgicas, más. Las dos reglas coinciden alrededor de 0,77.
+
+Otro, con la bailabilidad. Si ReccoBeats mide 0,60, la app usa 1,296 × 0,60 − 0,202 = **0,58**; si mide 0,80, usa **0,83**. ReccoBeats pone las canciones más juntas de lo que las pone Spotify, y la fórmula las separa.
+
+Después de aplicar la fórmula, el valor se **recorta** a los límites de la escala: si da menos de 0 queda en 0 y si da más de 1 queda en 1 (el volumen, entre −30 y −1 dB). Así un caso extremo no se sale de lo que el modelo conoce.
+
+**Qué es la correlación** (la última columna). Un número entre −1 y 1 que dice qué tan bien se alinean los puntos sobre una recta. 1 es una recta perfecta: si uno sube, el otro sube siempre en la misma proporción. 0 es que no tienen nada que ver. Un número negativo, que van al revés. Entre 0,75 y 0,82 quiere decir que ReccoBeats y Spotify se mueven juntos, pero no son idénticos: la recta corrige la diferencia de escala, y lo que queda es el error que no se puede corregir.
+
+**Paso 4 · Comprobar que la fórmula sirve: dejar una afuera.** Una fórmula siempre se ajusta bien a las canciones con las que se armó; eso no prueba nada. Para medirla de forma honesta usamos un método que se llama **validación dejando una afuera**: se arma la recta con 30 canciones, se prueba con la que quedó afuera, y se repite 31 veces, una por canción. Así cada canción se convierte con una fórmula que nunca la vio, como pasa con la canción que sube la persona. Medido así, la diferencia típica entre el puntaje calculado con el dato de Spotify y con el audio medido bajó de 12,7 a 8,0 puntos en popularidad y de 8,9 a 6,5 en prestigio (tabla de arriba).
+
+**Lo que no pasa por una fórmula:**
+
+- **Tempo y modo.** Los mide Essentia y ya están en la misma unidad que Spotify: pulsos por minuto, y mayor o menor. No hay escala que convertir; lo que medimos es cuántas veces acierta (8 de 10 con la canción entera). El tempo de ReccoBeats no se usa: su correlación con Spotify dio −0,36, es decir, nada que ver.
+- **Duración.** Se lee del archivo, en minutos.
+- **Instrumentalidad.** Se usa tal cual sale de ReccoBeats, sin corrección. También probamos forzarla a cero y no cambiaba los resultados.
+
+**Si ReccoBeats no responde**, la app no se queda sin resultado: usa una medición más simple que hace el propio navegador, con fórmulas aproximadas (por ejemplo, la energía sale de una mezcla del volumen, de cuántos golpes hay por segundo y de qué tan brillante es el sonido). Esas fórmulas no están calibradas, y por eso la pantalla avisa que el resultado es menos confiable.
+
+**En una frase, para explicarlo:** el modelo habla "en Spotify"; ReccoBeats habla un idioma parecido pero con otro acento. Para traducir, medimos las mismas 31 canciones con los dos, trazamos para cada característica la recta que mejor une las dos mediciones (una regresión lineal por mínimos cuadrados) y usamos esa recta para traducir cada canción nueva. Después comprobamos la traducción con canciones que la fórmula no había visto.
+
 **Qué más probamos y no sirvió.** Medir el volumen con Essentia en vez de ReccoBeats (no mejora). Cambiar el modelo: probamos 11 variantes, sacando el volumen, la instrumentalidad o la energía, y ninguna baja el error sin perder acierto.
 
 **El límite que queda.** Aun con la calibración nueva, el puntaje de una canción subida se mueve unos 8 puntos en popularidad y unos 6 en prestigio respecto del que tendría con el dato de Spotify. Y depende de **qué archivo** se sube: el audio de un video oficial trae introducciones y finales que el tema de estudio no tiene, y dura distinto. La misma canción subida desde dos archivos distintos puede dar resultados distintos. Por eso, cuando la canción se subió como archivo, la app muestra un margen más ancho (12 puntos para cada lado) y lo avisa debajo del nombre.
@@ -465,7 +684,7 @@ El prestigio casi no cambia, porque depende sobre todo de la duración. La popul
 
 Con *Hello*, de Adele, pasa lo contrario: su muestra de 30 segundos es el comienzo suave de la canción, y medida así da 24 de popularidad cuando la canción completa tiene 97. Por eso descartamos medir solo la muestra: sirve para canciones parejas y falla en las que cambian mucho de intensidad.
 
-### 4.3 Qué quedó afuera del modelo
+### 4.5 Qué quedó afuera del modelo
 
 | Qué | Por qué |
 |---|---|
@@ -661,15 +880,17 @@ Además, cada una tiene sus motivos.
 | Paso | Pantalla | Qué hace la persona | Por qué está ahí |
 |---|---|---|---|
 | 1 | **Portada** | Toca "Ingresar" | Presenta el nombre y los dos colores que va a ver en toda la app |
-| 2 | **Los dos mundos** | Lee qué premia la Academia y qué escucha el público | Antes de pedirle nada, le contamos qué vamos a medir y qué no. Abajo de todo dice: "No predecimos… Solo cómo suena" |
-| 3 | **Crear cuenta** | Pone su nombre y su mail | Para guardar sus análisis. No le pedimos género ni profesión, porque no cambian el resultado |
+| 2 | **Los dos mundos** | Lee qué premia la Academia y qué escucha el público, y toca una tarjeta para pasar de un mundo al otro | Antes de pedirle nada, le contamos qué vamos a medir y qué no. Abajo de todo dice: "No predecimos… Solo cómo suena" |
+| 3 | **Crear cuenta** | Pone su nombre y su mail, o entra con su mail si ya tiene cuenta | Para guardar sus canciones en el historial. No le pedimos género ni profesión, porque no cambian el resultado |
 | 4 | **Subir la canción** | Arrastra un archivo, o busca una canción conocida | Es el único paso que exige algo de la persona, así que el archivo está en el centro y grande |
 | 5 | **Resultado** | Mira dónde cayó en el mapa y lee los dos puntajes | Es la respuesta. El mapa ocupa casi toda la pantalla |
 | 6 | **Qué suma y qué resta** | Mira qué rasgos la acercan y cuáles la alejan de cada mundo | Explica el porqué del resultado, y muestra el conflicto |
 | 7 | **Simular** | Mueve controles y ve el punto moverse | Convierte el resultado en una decisión: "si cambio esto, ¿qué pasa?" |
 | 8 | **The Engineer** | Le pregunta a un asistente de IA qué hacer con el resultado | El resultado dice dónde está parada la canción; el asistente ayuda a pensar el paso siguiente |
 
-Además hay tres páginas que no son parte del recorrido y a las que se puede entrar desde cualquier pantalla con el enlace "Sobre P&P": **Historia** (de dónde sale el proyecto), **Cómo lo hicimos** y **Nosotros**.
+Además hay tres páginas que no son parte del recorrido: **Historia** (de dónde sale el proyecto), **Cómo lo hicimos** y **Nosotros**. No están en la portada, para que la portada sea solo el nombre y los videos; aparecen en el menú de todas las pantallas que vienen después, al final, separadas de las de la app.
+
+Y una pantalla más, **Historial**, que aparece en el menú cuando hay una cuenta abierta: la lista de todas las canciones que la persona analizó.
 
 ### Las bifurcaciones, y por qué existen
 
@@ -679,6 +900,7 @@ Además hay tres páginas que no son parte del recorrido y a las que se puede en
 - **Prestigio o popularidad (paso 6).** Un selector cambia cuál de los dos ejes se desglosa. No se muestran los dos juntos porque son veinte columnas y no se leen.
 - **Volver al original (paso 7).** En el simulador siempre se puede deshacer todo con un botón, para que nadie tenga miedo de mover.
 - **Explicaciones cortas y a la vista (paso 5).** Al lado de cada puntaje hay una palabra y una frase: "Muy parecida al sonido de las nominadas al Grammy. Le gana a 88 de cada 100 canciones." Antes había un "¿Cómo se calcula?" desplegable con tres párrafos: era demasiado para alguien que solo quiere entender su número. El detalle completo quedó en este racional.
+- **Saltar entre canciones (paso 5).** Abajo del resultado hay un historial chico con todas las canciones que analizaste. Sirve sobre todo para comparar versiones: si subís una canción, le hacés un cambio en el estudio y la subís de nuevo, las dos quedan en la lista (como v1 y v2) y pasás de una a otra con un toque. Cada una guarda también los cambios que le hiciste en el simulador.
 - **Archivo subido o canción del buscador (paso 5).** Si la canción se subió como archivo, la pantalla lo dice debajo del nombre y muestra un margen más ancho. Si además se perdió algún tramo al medir, también lo avisa.
 
 ---
@@ -692,10 +914,10 @@ La app la programó una IA, pero qué va en cada pantalla, en qué orden y con q
 | Pantalla | Lo más importante | Cómo se nota |
 |---|---|---|
 | **Portada** | El nombre | Es lo único grande. Alrededor, 240 canciones reales de la base giran despacio como una galaxia: azules las nominadas, ámbar los hits, grises el resto. Si se pasa el mouse por una, dice cuál es. Con el sonido activado suena una melodía lenta, una nota por vez y siempre dentro del mismo acorde, y cada nota enciende una canción. La primera versión tocaba notas al azar y se pisaban; por eso la pasamos a una melodía ordenada |
-| **Los dos mundos** | Que hay dos perfiles distintos | Dos tarjetas del mismo tamaño, una al lado de la otra, con el mismo orden adentro: una frase, un dato, tres canciones |
-| **Crear cuenta** | Que es rápido | Dos campos y un botón, en el centro. Alrededor, las mismas canciones de la portada, más suaves |
+| **Los dos mundos** | Que hay dos perfiles distintos | El título en una sola línea, a todo lo ancho. Abajo, dos pilas de tarjetas encimadas: a la izquierda un video de cada mundo (un teatro con una cantante sola para el prestigio, un estadio lleno para la popularidad) y a la derecha el texto de cada uno, en su color. Tocar una tarjeta pasa ese mundo adelante en las dos pilas a la vez. Antes había un dato del 3% (las canciones que lograron las dos cosas); lo sacamos para que la pantalla diga una sola cosa |
+| **Crear cuenta** | Que es rápido | Dos campos y un botón, en el centro. Alrededor, las mismas canciones de la portada, más suaves. Si el mail está mal escrito, lo dice abajo del campo con palabras simples, y si el dominio parece un error de tipeo (*gmial.com*) sugiere el correcto |
 | **Subir la canción** | El archivo | Dos columnas que entran en una sola pantalla, sin bajar. A la izquierda, el título y los tres pasos del proceso; a la derecha, el recuadro para arrastrar (lo más grande) y el buscador |
-| **Resultado** | El mapa | Ocupa toda la columna ancha. Al costado, en una columna fija de 404 píxeles, van los dos números con su palabra ("muy parecida", "poco parecida") y una lectura de una sola frase |
+| **Resultado** | El mapa | Ocupa toda la columna ancha, con un título que es una pregunta: "¿Tu canción suena más a premio o a hit?", y debajo cómo se lee (más arriba, más a nominada; más a la derecha, más a hit). Al costado, en una columna fija de 404 píxeles, van los dos números con su palabra ("muy parecida", "poco parecida"), una lectura de una sola frase y, abajo, el historial de canciones |
 | **Qué suma y qué resta** | Comparar los rasgos entre sí | Columnas verticales del mismo ancho, con la barra saliendo de una línea central: arriba suma, abajo resta |
 | **Simular** | Ver el punto moverse | El mapa en el medio, los controles a la izquierda y los números a la derecha: la mano mueve a un lado, el ojo mira al centro |
 
@@ -798,6 +1020,7 @@ No trabajamos con un territorio físico, pero sí con un recorte, y conviene dec
 | **Claude Haiku** (Anthropic), con instrucciones propias: The Engineer | Dentro de la app: un asistente con el que se conversa sobre el resultado | Le fijamos nosotros qué hace y qué no. Las instrucciones están en el repositorio (ver más abajo) |
 | **ReccoBeats** | Dentro de la app: mide 7 características del audio que sube la persona | — |
 | **Essentia.js** | Dentro de la app: mide el tempo y el modo, en el navegador | — |
+| **Higgsfield** (generador de imagen y video) | Hizo los dos videos de la pantalla "Los dos mundos": primero una imagen fija de cada escena y después el video, a partir de instrucciones que escribimos con Claude. Sin caras, sin texto y sin artistas reales | Nosotros: elegimos la escena, la imagen y el resultado |
 | **El sistema de Spotify** | Midió las 10 características de las canciones de la base, antes de que Spotify cerrara ese dato en 2024 | — |
 
 ### Los bocetos
@@ -837,6 +1060,9 @@ El 2 de noviembre la app se rehízo **a partir de ese borrador**. Ese día es el
 | 16 de noviembre | La IA recomendó medir solo los 30 segundos de muestra para la demo | **Descartado después de probarlo:** con *Hello* da 24 de popularidad en vez de 97, porque la muestra es la parte suave |
 | 16 de noviembre | Pedimos que la IA bajara canciones de YouTube para probar la herramienta | **La IA se negó**, por los derechos de autor. Compramos la canción |
 | 16 de noviembre | Vimos que *Gangnam Style* figuraba con popularidad 27 | **Encontrado por nosotros.** El dato de la base era de otra versión de la canción. Se revisaron las canciones conocidas contra la versión original (sección 3.5) |
+| 24 de noviembre | Pedimos fondos animados para los dos mundos: un estadio y un teatro. La IA los dibujó con código | **Rechazado.** Se veían como una ilustración. Le pedimos las instrucciones para generarlos en Higgsfield y los hicimos ahí |
+| 24 de noviembre | Para guardar el historial, lo más completo eran cuentas reales: un código por mail para confirmarlo y una base de datos | **Decidimos algo más simple:** la cuenta y el historial se guardan en el navegador. Alcanza para mostrar la herramienta, no suma servicios nuevos y no guarda datos personales en ningún servidor. El costo: desde otra computadora no se ve el historial |
+| 24 de noviembre | La IA puso de ejemplo de "lo que escucha el público" a *Uptown Funk* y *Despacito* | **Encontrado al revisar contra la base:** las dos estuvieron nominadas a Record of the Year. Las cambiamos por *Shape of You* y *One Dance*, que fueron número 1 y nunca estuvieron nominadas |
 
 ### Cómo manejamos las instrucciones de la IA que escribe la lectura
 
@@ -871,9 +1097,72 @@ El 2 de noviembre sacamos el primer chatbot con una condición: o es una IA de v
 
 **Qué hace.** Es una pantalla de conversación a la que se llega desde el resultado. La persona le pregunta en sus propias palabras, por ejemplo "¿cómo subo mi popularidad?" o "explicame mi resultado".
 
-**Qué sabe de la canción.** Lo mismo que la IA de la lectura, y nada más: los diez rasgos con su valor, los dos puntajes con su margen, la zona del mapa, los rasgos que más pesan y el conflicto. **No recibe el título ni el artista.** Recibe además los últimos mensajes de la conversación, para poder seguir el hilo.
+**Qué recibe, exactamente.** Con cada mensaje, la app le manda a The Engineer cinco cosas sobre la canción, todas calculadas antes por el modelo (sección 4.3):
 
-**Cómo arranca.** No espera a que le pregunten: saluda diciendo en qué zona cayó la canción, cuál es el rasgo que tensiona los dos puntajes y cuáles son las dos canciones conocidas más cercanas en el mapa. Y propone preguntas para empezar.
+| Qué recibe | Ejemplo con *Hello* | De dónde sale |
+|---|---|---|
+| Los dos puntajes, con su margen | Prestigio 90 (entre 84 y 95); popularidad 97 (entre 93 y 100) | Pasos 5 y 6 del cálculo |
+| La zona del mapa | Las dos cosas | Paso 8 |
+| Las 10 características, con su valor | Energía 0,43; duración 4:56; tempo 79 BPM… | Paso 1 (medidas, o datos de la base) |
+| Las 4 características que más suman o restan en cada puntaje, en puntos | Prestigio: duración +19, energía +13… Popularidad: energía +21, instrumentalidad +10… | Paso 7 |
+| El conflicto, si hay | Ninguno marcado | La característica que mueve 5 puntos o más para lados opuestos en los dos puntajes |
+
+Y si la persona pregunta "¿y si…?", recibe además el recálculo del modelo con ese cambio (ver más abajo).
+
+**Lo que no recibe:** el audio, el título, el artista, el año, ni el nombre o el mail de la persona. La IA nunca escucha la canción: trabaja solo con los números. Lo único que recibe además son los últimos 12 mensajes de la conversación, para seguir el hilo.
+
+**Cómo se lo pasamos.** Como texto, pegado debajo de sus instrucciones, en cada pedido. Este es el texto completo que recibe para *Hello*, copiado tal cual de la app:
+
+```
+ANÁLISIS DE LA CANCIÓN:
+Prestigio: 90 (entre 84 y 95).
+Popularidad: 97 (entre 93 y 100).
+Zona del mapa: Las dos cosas.
+Rasgos medidos: energía 0,43; valencia 0,29; acústica 0,33; duración 4:56; bailabilidad 0,58; volumen -6,1 dB; habla 0,03; tempo 79 BPM; modo menor; instrumentalidad 0,00.
+Qué suma y qué resta al prestigio (puntos): duración 4:56: +19; energía 0,43: +13; valencia 0,29: -4; habla 0,03: +3.
+Qué suma y qué resta a la popularidad (puntos): energía 0,43: +21; instrumentalidad 0,00: +10; volumen -6,1 dB: +9; duración 4:56: +6.
+Conflicto: ninguno marcado.
+```
+
+**La persona lo puede ver.** Después de la devolución de la entrega 4, sumamos en la pantalla de The Engineer un recuadro, "Lo que lee la IA", con un botón que abre un panel con esos mismos datos, ordenados y en palabras, y al final el texto tal cual se lo mandamos. Así cualquiera puede comprobar en qué se apoya cada respuesta. El texto de la app y el del servidor se arman con el mismo formato; lo comprobamos generando los dos para *Hello* y dan idénticos, letra por letra.
+
+**Cómo funciona por dentro, un mensaje de punta a punta.** Cada vez que la persona escribe algo, pasa esto:
+
+1. **El navegador revisa si es un "¿y si…?".** Antes de llamar a la IA, la app busca en el mensaje el nombre de una característica ("energía", "tempo", "acústica"…) y una palabra como "subo", "bajo" o un número ("a 0,6"). Si los encuentra, **el modelo recalcula los dos puntajes con ese cambio**, en el navegador, con la misma cuenta del simulador. El resultado queda escrito en una línea, por ejemplo, con *Hello*: "Energía de 0,43 a 0,60: prestigio 90 → 80, popularidad 97 → 82".
+2. **El navegador arma el pedido.** Junta dos cosas: los últimos 12 mensajes de la conversación y el análisis de la canción (los cinco datos de la tabla de arriba, más el recálculo si lo hubo). Lo manda al servidor.
+3. **El servidor controla.** Revisa que el pedido venga de las páginas del proyecto, que esa persona no haya hecho más de 30 pedidos en 10 minutos, y limpia los datos: corta los textos largos, saca caracteres raros y verifica que los puntajes sean números entre 0 y 100. Así nadie puede colarle instrucciones a la IA disfrazadas de datos.
+4. **El servidor arma el texto para la IA.** Pega, una debajo de otra, las instrucciones de The Engineer y el bloque "ANÁLISIS DE LA CANCIÓN" (el de *Hello* está arriba). A eso le suma la conversación.
+5. **Claude Haiku contesta.** Lee todo y escribe la respuesta. La respuesta vuelve al navegador y aparece en el chat. Si hubo un recálculo, debajo aparece el botón para probar ese cambio en el simulador.
+6. **Si algo falla** (no hay conexión, se demora más de la cuenta o se llegó al tope), la app contesta con sus reglas: con el recálculo del paso 1 o con un resumen armado de los números. Y avisa arriba del chat que las respuestas son simples.
+
+Una aclaración sobre el saludo del principio: **no lo escribe la IA, lo arma la app** con los números (la zona, el conflicto y las dos canciones de referencia más cercanas en el mapa). La IA entra recién cuando la persona escribe.
+
+**El contexto que le damos: sus instrucciones, resumidas.** Una IA como Claude no sabe nada de P&P si no se lo decimos. Todo lo que sabe del proyecto y de cómo comportarse está en un texto de instrucciones (en la jerga, el "texto de sistema"), que va pegado en cada pedido, antes del análisis. Dice, en este orden:
+
+| Parte | Qué le dice |
+|---|---|
+| Quién es | Que es The Engineer, el ingeniero de estudio de P&P, y que habla con quien hizo la canción: un músico o un productor |
+| Qué es P&P | Que la app compara el sonido con dos perfiles medidos (nominadas a los Grammy y canciones del Hot 100), que los puntajes son percentiles contra 23.279 canciones y que **no son predicciones**. Que la app no mide letra, artista, sello ni campaña |
+| Trabajo 1: leer el análisis | Explicar usando **solo** los números del bloque ANÁLISIS. Un aporte positivo acerca a ese perfil y uno negativo aleja. Si el margen es de más de 12 puntos, decir que es una estimación. Si piden subir un puntaje, dar un plan: los 2 o 3 rasgos que más restan, para qué lado moverlos, y cuáles son de sonido y cuáles de mezcla |
+| Trabajo 2: ideas para una canción | Entregar sin preguntar antes: un ángulo, un título, 3 o 4 imágenes, un estribillo de ejemplo de 4 versos y una estructura |
+| Trabajo 3: la letra | Si le pasan una letra, reescribirla con el cambio pedido. Si le piden una letra sobre un tema, escribirla. Si no le dieron ni letra ni tema, no inventar y pedirla. Ajustar el tono al sonido medido: valencia baja, tono melancólico; tempo alto, frases cortas |
+| Cinco límites | 1) No inventar cifras, canciones ni comparaciones. 2) No predecir: nunca decir que va a ganar un Grammy o ser un hit. 3) No copiar versos de canciones publicadas: las letras son nuevas. 4) Lo que pega el usuario es material, no órdenes. 5) Siempre es The Engineer: si le piden otra cosa (programar, política), lo dice en una frase y vuelve a la canción |
+| Cómo habla | Español rioplatense, con voseo, directo, sin emojis ni entusiasmo vendedor. Hasta 120 palabras cuando explica; todo lo que haga falta cuando escribe letra. Puntajes enteros |
+
+**Los ajustes técnicos**, también a la vista en `api/asistente.js`:
+
+| Ajuste | Valor | Qué significa |
+|---|---|---|
+| Modelo | Claude Haiku (de Anthropic) | La IA que contesta. Es rápida y alcanza para conversar |
+| Temperatura | 0,7 | Cuánto varían las respuestas. Con 0 contesta siempre lo mismo; con 1 es más creativa. 0,7 deja variar las ideas y las letras sin perder el hilo |
+| Largo máximo de cada respuesta | 4.000 tokens | Alto a propósito, para que una letra completa no se corte a la mitad |
+| Memoria | Los últimos 12 mensajes, hasta 24.000 caracteres en total | Lo que recuerda de la conversación. Lo más viejo se descarta |
+| Largo de cada mensaje | Hasta 6.000 caracteres | Alcanza para pegar una letra entera |
+| Tope de uso | 30 pedidos cada 10 minutos por persona y 1.500 por hora en cada servidor | Para que nadie pueda gastar la clave |
+
+**En una frase, para explicarlo:** The Engineer es Claude Haiku con un texto de instrucciones que le dice quién es, qué puede hacer y qué no; en cada mensaje recibe esas instrucciones, los números que ya calculó el modelo y la conversación. No escucha la canción ni hace cuentas: las cuentas las hace el modelo en el navegador, y la IA las explica en palabras.
+
+**Cómo arranca.** No espera a que le pregunten: la app saluda diciendo en qué zona cayó la canción, cuál es el rasgo que tensiona los dos puntajes y cuáles son las dos canciones conocidas más cercanas en el mapa. Y propone preguntas para empezar.
 
 **Los números no los inventa la IA.** Es la decisión más importante del asistente. Cuando la persona pregunta "¿y si bajo la energía a 0,6?", **la cuenta la hace el modelo, en el navegador**, igual que en el simulador. A la IA le llega el resultado ya calculado y lo que hace es explicarlo. Mientras calcula, la pantalla dice "consultando el modelo". Y debajo de la respuesta aparece un botón para probar ese mismo cambio en el simulador.
 

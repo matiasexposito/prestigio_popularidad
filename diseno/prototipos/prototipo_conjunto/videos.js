@@ -34,10 +34,11 @@
   const VIDEOS = {
     portada: {
       lista: ['videos/portada.mp4', 'videos/portada-2.mp4', 'videos/portada-3.mp4'],
-      cada: 8, transicion: 1.1, controles: 'centro',
+      // Pasan solos cada 4 s, sin flechas ni contador: 2,82 s quieto + 1,1 s de transición + 0,08 s de cierre = 4 s
+      cada: 2.82, transicion: 1.1, controles: false,
       velo: 0.35, veloColor: '#000', fondo: '#000',
     },
-    bienvenida: { src: '', poster: '', velo: 0.78, veloColor: '#fff', fondo: '#fff' },
+    // "Los dos mundos" no lleva video de fondo: sus dos videos van en tarjetas (entrega.js)
     // inicio:  { src: 'videos/inicio.mp4', velo: 0.6, veloColor: '#fff', fondo: '#fff' },
   };
 

@@ -22,13 +22,17 @@ Esos dos colores son el código de toda la app: **azul es prestigio, ámbar es p
 
 Antes de pedirte nada, te mostramos qué vamos a medir.
 
-Dos tarjetas enfrentadas: lo que premia la Academia —más largo, menos enérgico, más acústico— y lo que escucha el público —más enérgico, más fuerte, más corto—. Cada una con tres canciones de ejemplo que vas a reconocer.
+Dos pilas de tarjetas. A la izquierda, un video de cada mundo: un teatro con una cantante sola para el prestigio y un estadio lleno para la popularidad. A la derecha, el texto: lo que premia la Academia —más largo, menos enérgico, más acústico— y lo que escucha el público —más corto, más fuerte, más enérgico—, cada uno con tres canciones de ejemplo que vas a reconocer.
 
-Abajo, el dato que explica por qué el proyecto existe: **de 23.279 canciones desde el año 2000, solo 609 lograron las dos cosas.** Un 3%.
+**Tocá la tarjeta de atrás** y ese mundo pasa adelante en las dos pilas a la vez. Abajo, en una línea, lo que la herramienta no hace, y el botón para seguir.
 
 ### 3 · Crear cuenta
 
-Dos campos: cómo querés que te llamemos y tu email. Sirve para guardar tus análisis. Alrededor del formulario siguen girando las canciones de la portada, para que la pantalla no quede en blanco.
+Dos campos: cómo querés que te llamemos y tu email. Sirve para guardar tus canciones en el historial. Alrededor del formulario siguen girando las canciones de la portada, para que la pantalla no quede en blanco.
+
+**El email se revisa.** Si le falta la @ o el dominio, la pantalla lo dice abajo del campo. Si el dominio parece mal tipeado (*gmial.com*), te sugiere el correcto. Si ya tenés cuenta, tocás "Entrar" y alcanza con el email.
+
+La cuenta y el historial se guardan **en este navegador**: desde otra computadora no aparecen.
 
 No te pedimos el género ni a qué te dedicás, y está dicho en la pantalla: el análisis mide solo cómo suena la canción, así que esos datos no cambiarían el resultado.
 
@@ -48,13 +52,15 @@ La pantalla principal.
 
 **Los dos puntajes**, cada uno con su margen de error. El margen no es un detalle: con 202 canciones premiadas, el puntaje de prestigio es una estimación y la app lo dice.
 
-**El mapa**, que ocupa la mayor parte de la pantalla. Muestra tu canción entre **100 canciones reales**: 30 nominadas o ganadoras del Grammy (en azul), 40 hits que nunca fueron nominados (en ámbar) y 30 que no entraron al ranking (en gris). Cada una está ubicada según sus dos puntajes. Tu canción es el punto negro. Abajo hay una leyenda con los colores, y cualquier punto se puede tocar para escuchar esa canción.
+**El mapa**, que ocupa la mayor parte de la pantalla, con un título que es una pregunta: *¿Tu canción suena más a premio o a hit?* Muestra tu canción entre **100 canciones reales**: 30 nominadas o ganadoras del Grammy (en azul), 40 hits que nunca fueron nominados (en ámbar) y 30 que no entraron al ranking (en gris). Cada una está ubicada según sus dos puntajes. Tu canción es el punto negro. Abajo hay una leyenda con los colores, y cualquier punto se puede tocar para escuchar esa canción.
 
 **Qué significa cada número.** Al lado de cada puntaje hay una palabra y una frase: "Muy parecida al sonido de las nominadas al Grammy. Le gana a 88 de cada 100 canciones." Nada más. El detalle de cómo se calcula está en el racional.
 
 **El margen.** Cada puntaje dice entre qué valores puede estar. Si la canción la subiste como archivo, el margen es más ancho, porque medir un audio es menos preciso que usar una canción de la base, y la pantalla lo avisa.
 
 **La lectura**, en un recuadro con los dos colores: una o dos oraciones, escritas por una IA, que dicen a qué perfil se parece más tu canción. Debajo, tres etiquetas con los rasgos que más pesan, cada una con el color de su puntaje.
+
+**El historial de canciones**, abajo a la derecha: una lista corta con todas las que analizaste, con sus dos puntajes. Tocás una y pasás a su resultado. Si subiste la misma canción más de una vez, cada una lleva su número de versión (v1, v2…), y cada una guarda los cambios que le hiciste en el simulador.
 
 ### 6 · Qué suma y qué resta
 
@@ -70,6 +76,18 @@ Movés los controles y los dos puntajes se recalculan en vivo con el mismo model
 
 Es la pantalla donde se entiende el proyecto: **no hay una sola dirección que mejore los dos puntajes.** Subir la acústica te acerca al premio y te saca del chart.
 
+### 8 · The Engineer
+
+Un asistente de IA con el que conversás sobre tu resultado: te lo explica, te arma un plan si querés subir un puntaje, te da ideas para una canción o te ayuda con una letra. Los números no los inventa: si preguntás "¿y si bajo la energía?", la cuenta la hace el modelo y la IA solo la explica.
+
+**Lo que lee la IA.** En la columna de la izquierda hay un recuadro con ese nombre. El botón "Ver todo lo que recibe" abre un panel con todo lo que The Engineer sabe de tu canción: tus dos puntajes con su margen, la zona del mapa, las 10 medidas del sonido, las cuatro que más suman o restan en cada puntaje y el conflicto. Al final, el texto tal cual se lo manda la app. También dice lo que no recibe: el audio, el título, el artista ni tus datos. El panel se cierra con la X o con la tecla Escape.
+
+### Historial
+
+La lista completa de las canciones que analizaste, de la más nueva a la más vieja, con sus puntajes y la fecha. Arriba a la derecha, los datos de tu cuenta: cuándo la creaste, cuándo entraste la vez anterior y cuántas veces entraste. Ahí también está el botón para salir de la cuenta.
+
+Se llega desde "Historial", en el menú de arriba de cualquier pantalla, cuando tenés la cuenta abierta.
+
 ---
 
 ## Tres cosas que la app nunca hace
@@ -78,4 +96,4 @@ Es la pantalla donde se entiende el proyecto: **no hay una sola dirección que m
 
 **No inventa lo que no mide.** No mira la letra, ni quién sos, ni cuántos seguidores tenés. Solo cómo suena.
 
-**No conversa.** No hay un chat. Todo lo que la app dice sale de un número que calculó, y está escrito al lado de ese número.
+**No inventa números.** Todo número que aparece sale del modelo, también los que menciona The Engineer. Lo que la IA aporta son palabras e ideas, y la pantalla separa lo que es medido de lo que es una idea.

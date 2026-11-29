@@ -38,6 +38,105 @@
     };
   }
 
+  /* ---------- "Lo que lee la IA": los mismos datos, a la vista de la persona ----------
+     El texto de abajo repite, línea por línea, el formato con el que el servidor se los pasa
+     a la IA (bloqueAnalisis en api/asistente.js). Si se cambia uno, hay que cambiar el otro. */
+
+  const fPts = x => (x > 0 ? '+' : '') + Math.round(x);
+  const listaPts = a => a.map(x => `${x.nombre} ${x.valor}: ${fPts(x.pts)}`).join('; ');
+  function textoParaIA(d) {
+    return ['ANÁLISIS DE LA CANCIÓN:',
+      `Prestigio: ${Math.round(d.pres.v)} (entre ${Math.round(d.pres.lo)} y ${Math.round(d.pres.hi)}).`,
+      `Popularidad: ${Math.round(d.pop.v)} (entre ${Math.round(d.pop.lo)} y ${Math.round(d.pop.hi)}).`,
+      `Zona del mapa: ${d.zona}.`,
+      `Rasgos medidos: ${d.rasgos.map(r => `${r.nombre} ${r.valor}`).join('; ')}.`,
+      `Qué suma y qué resta al prestigio (puntos): ${listaPts(d.aportesPres)}.`,
+      `Qué suma y qué resta a la popularidad (puntos): ${listaPts(d.aportesPop)}.`,
+      d.conflicto
+        ? `Conflicto: ${d.conflicto.nombre} (${d.conflicto.valor}) aporta ${fPts(d.conflicto.ap)} al prestigio y ${fPts(d.conflicto.aq)} a la popularidad.`
+        : 'Conflicto: ninguno marcado.',
+      d.recalculo ? `RECÁLCULO DEL MODELO: ${String(d.recalculo).slice(0, 300)}` : null,
+    ].filter(Boolean).join('\n');
+  }
+
+  let ultimoRecalculo = null;     // el último "¿y si…?" que calculó el modelo y se le mandó a la IA
+  function pintarLoQueLee() {
+    const d = analisisParaIA(ultimoRecalculo);
+    if (!d) return;
+    const may = s => s[0].toUpperCase() + s.slice(1);
+    const pts = x => `<b class="${x.pts > 0 ? 'suma' : x.pts < 0 ? 'resta' : ''}">${fPts(x.pts)}</b>`;
+    const filas = a => a.map(x => `<li><span>${esc(may(x.nombre))} <span class="tenue">· ${esc(x.valor)}</span></span>${pts(x)}</li>`).join('');
+    $('#panel-ia-cuerpo').innerHTML = `
+      <p class="panel-ia-intro">Esto es todo lo que The Engineer sabe de tu canción. Los números los calcula la app con el modelo, antes de cada mensaje; la IA no calcula ninguno, los recibe ya hechos y los explica.</p>
+
+      <section class="panel-ia-bloque">
+        <h4><span class="mono">1</span> Tus dos puntajes y la zona del mapa</h4>
+        <ul class="panel-ia-lista">
+          <li><span>Prestigio <span class="tenue">· margen ${Math.round(d.pres.lo)} a ${Math.round(d.pres.hi)}</span></span><b class="t-azul">${Math.round(d.pres.v)}</b></li>
+          <li><span>Popularidad <span class="tenue">· margen ${Math.round(d.pop.lo)} a ${Math.round(d.pop.hi)}</span></span><b class="t-ambar">${Math.round(d.pop.v)}</b></li>
+          <li><span>Zona del mapa</span><b>${esc(d.zona)}</b></li>
+        </ul>
+      </section>
+
+      <section class="panel-ia-bloque">
+        <h4><span class="mono">2</span> Las 10 medidas del sonido</h4>
+        <ul class="panel-ia-grilla">${d.rasgos.map(r => `<li><span>${esc(may(r.nombre))}</span><b>${esc(r.valor)}</b></li>`).join('')}</ul>
+      </section>
+
+      <section class="panel-ia-bloque">
+        <h4><span class="mono">3</span> Las 4 medidas que más suman o restan en cada puntaje</h4>
+        <div class="panel-ia-dos">
+          <div><div class="panel-ia-sub t-azul">Prestigio</div><ul class="panel-ia-lista">${filas(d.aportesPres)}</ul></div>
+          <div><div class="panel-ia-sub t-ambar">Popularidad</div><ul class="panel-ia-lista">${filas(d.aportesPop)}</ul></div>
+        </div>
+      </section>
+
+      <section class="panel-ia-bloque">
+        <h4><span class="mono">4</span> El conflicto</h4>
+        <p>${d.conflicto
+          ? `${esc(may(d.conflicto.nombre))} (${esc(d.conflicto.valor)}) suma en un puntaje y resta en el otro: ${fPts(d.conflicto.ap)} al prestigio y ${fPts(d.conflicto.aq)} a la popularidad.`
+          : 'Ninguna medida mueve 5 puntos o más para lados opuestos en los dos puntajes, así que no hay un conflicto marcado.'}</p>
+      </section>
+
+      <section class="panel-ia-bloque">
+        <h4><span class="mono">5</span> Si le preguntás "¿y si…?"</h4>
+        <p>Si le preguntás qué pasa al cambiar una medida (por ejemplo, "¿y si bajo la energía a 0,6?"), la cuenta la hace el modelo en tu navegador, igual que en el simulador, y a la IA le llega el resultado ya calculado.</p>
+        ${ultimoRecalculo ? `<p class="panel-ia-recalculo"><span class="tenue">Lo último que calculó el modelo y le mandó:</span> ${esc(ultimoRecalculo)}</p>` : ''}
+      </section>
+
+      <section class="panel-ia-bloque">
+        <h4>Lo que no recibe</h4>
+        <p>El audio, el título, el artista, el año, tu nombre ni tu email. Lo único que recibe además de estos números son tus últimos 12 mensajes de esta conversación, para poder seguir el hilo.</p>
+      </section>
+
+      <details class="panel-ia-texto">
+        <summary>Ver el texto tal cual se lo mandamos</summary>
+        <pre>${esc(textoParaIA(d))}</pre>
+      </details>`;
+  }
+
+  // Abrir y cerrar el panel: transición suave, X para cerrar, y también con Escape
+  const panelIA = $('#panel-ia');
+  let volverFoco = null;
+  function abrirPanelIA() {
+    pintarLoQueLee();
+    volverFoco = document.activeElement;
+    panelIA.hidden = false;
+    void panelIA.offsetWidth;                       // fija el punto de partida de la transición
+    panelIA.classList.add('abierto');
+    $('#cerrar-panel-ia').focus({ preventScroll: true });
+  }
+  function cerrarPanelIA() {
+    if (panelIA.hidden) return;
+    panelIA.classList.remove('abierto');
+    setTimeout(() => { panelIA.hidden = true; }, 320);
+    if (volverFoco) volverFoco.focus({ preventScroll: true });
+  }
+  $('#abrir-panel-ia').addEventListener('click', abrirPanelIA);
+  $('#cerrar-panel-ia').addEventListener('click', cerrarPanelIA);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarPanelIA(); });
+  addEventListener('hashchange', () => { if (!panelIA.hidden) { panelIA.classList.remove('abierto'); panelIA.hidden = true; } });
+
   /* ---------- Reglas de respaldo (si la IA no está) ---------- */
 
   const ALIAS = {
@@ -141,6 +240,7 @@
 
   async function preguntarAlEngineer(recalculo) {
     if (location.protocol === 'file:') { motivoIA = 'archivo_local'; return null; }
+    if (recalculo) ultimoRecalculo = recalculo;     // queda a la vista en "Lo que lee la IA"
     const cuerpo = JSON.stringify({ mensajes: historialIA(), analisis: analisisParaIA(recalculo) });
     let r = await pedirAlEngineer(cuerpo);
     if (!r.texto && /^(api_(429|5\d\d)|error|red|http_5\d\d)$/.test(r.motivo)) r = await pedirAlEngineer(cuerpo);
@@ -213,7 +313,7 @@
     const a = S.analisis;
     $('#titulo-asistente').textContent = `${a.titulo} — ${a.artista}`;
     contexto();
-    if (chatDe !== a) { chat = []; chatDe = a; S.ultimoRasgo = null; }
+    if (chatDe !== a) { chat = []; chatDe = a; S.ultimoRasgo = null; ultimoRecalculo = null; }
     const cont = $('#mensajes');
     cont.innerHTML = '';
     const previos = chat; chat = [];
@@ -230,4 +330,8 @@
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#form-chat').requestSubmit(); }
   });
   $('#form-chat').addEventListener('submit', e => { e.preventDefault(); preguntar($('#pregunta').value); });
+
+  // Si la página se abrió (o se recargó) directo en esta pantalla, app.js ya la activó antes de
+  // que este archivo cargara: se dibuja ahora. Pasa desde que la app retoma la última canción.
+  if ($('[data-ruta="asistente"]').classList.contains('activa') && S.analisis) PP.PINTAR.asistente();
 })();

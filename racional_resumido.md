@@ -62,6 +62,18 @@ El puntaje de popularidad junta las dos respuestas: una canción da alto si suen
 
 Al principio hacíamos una sola cuenta, que les ponía cero a todas las canciones que no entraron. Como la mayoría de las canciones no entra, esa cuenta se gastaba en separar "entró" de "no entró" y casi no distinguía un éxito enorme de uno chico: *Despacito* y *Shape Of You* daban casi lo mismo. Con las dos preguntas separadas, eso se arregló.
 
+**Cómo se calcula, paso a paso.** Lo mostramos con *Hello*, de Adele, que da 90 de prestigio y 97 de popularidad. Todos los números salen del modelo que usa la app.
+
+1. **Entran las 10 características.** *Hello*: energía 0,43, duración 4:56, tempo 79, modo menor, y las demás.
+2. **Se ajustan: cuánto se aleja cada una del promedio.** Cada característica se mide en una unidad distinta (minutos, decibeles, pulsos por minuto), así que no se pueden sumar. Por eso se pasan a una escala común: (valor − promedio de la base) ÷ desvío. *Hello* dura 4,93 minutos, el promedio es 3,68 y el desvío 1,25: da **+1,00**, un desvío más larga que la canción promedio. La energía da −0,89 y el tempo −1,40: es menos enérgica y más lenta que el promedio.
+3. **Prestigio: una regresión logística.** Cada distancia se multiplica por un peso y se suma todo. El peso dice para qué lado empuja una característica y con cuánta fuerza, y el modelo lo aprendió solo, mirando las 202 nominadas y los 8.788 éxitos sin nominar (las nominadas cuentan como 43 éxitos cada una, para que los dos grupos pesen lo mismo). En *Hello* pesan sobre todo dos cosas: la duración (+1,00 × peso +0,75 = **+0,75**) y la energía (−0,89 × peso −0,67 = **+0,59**: tener menos energía la acerca a las nominadas). El total da 1,12.
+4. **Popularidad: dos fórmulas encadenadas.** Una regresión logística da la probabilidad de entrar al Hot 100: 0,75. Una regresión lineal, aprendida solo con las canciones que entraron, da hasta qué puesto llegaría: alrededor del 25 (*Hello* llegó al 1: el sonido explica poco de cuán alto llega una canción). Se multiplican: 0,75 × 30,5 = 22,8.
+5. **Sale el lugar entre las 23.279 canciones.** Un 1,12 o un 22,8 no dicen nada solos, así que la app hace la misma cuenta con toda la base y mira dónde queda la canción. 1,12 le gana al 90% de las canciones: **prestigio 90**. 22,8 le gana al 97%: **popularidad 97**.
+6. **El margen.** Se volvió a entrenar el modelo 20 veces con sorteos distintos de las mismas canciones; sin los dos resultados más altos y los dos más bajos, *Hello* queda entre 84 y 95 de prestigio.
+7. **Qué suma y qué resta.** Se repite la cuenta como si una característica fuera promedio y se resta. Si *Hello* durara lo normal, su prestigio bajaría de 90 a 71: la duración le suma **+19**.
+
+El detalle completo, con la cuenta de las diez características en cada fórmula, está en el racional completo (sección 4.3).
+
 **El número que ve la persona** es un percentil. Un prestigio de 88 quiere decir que la canción se parece más al perfil nominado que 88 de cada 100 canciones de la base. Al lado va el margen de error, que es más ancho en el prestigio porque se aprende de solo 202 canciones.
 
 **El mapa** pone la popularidad de izquierda a derecha y el prestigio de abajo hacia arriba. Cortando cada eje en 50 quedan cuatro zonas: las dos cosas, prestigio sin público, hit puro, y ni una cosa ni la otra. Muestra la canción de la persona entre 100 canciones reales, para que el resultado se entienda por comparación y no como dos números sueltos.
@@ -93,7 +105,7 @@ Solo la fila del sonido es una medición nuestra. Las demás son una estimación
 
 La persona tiene un archivo de audio y quiere saber a qué se parece lo que hizo. No sabe de estadística, así que cada número lleva al lado, en palabras, qué quiere decir.
 
-El recorrido tiene ocho pantallas: la portada, los dos mundos (qué vamos a medir y qué no), crear cuenta, subir la canción, el resultado con el mapa y los dos puntajes, qué suma y qué resta en cada puntaje, un simulador donde se mueve un control y el punto se mueve en el mapa, y The Engineer, un asistente al que se le pregunta qué hacer con el resultado. Quien todavía no tiene su canción puede probar con una conocida. Desde cualquier pantalla se puede entrar a Historia, Cómo lo hicimos y Nosotros.
+El recorrido tiene ocho pantallas: la portada, los dos mundos (qué vamos a medir y qué no), crear cuenta, subir la canción, el resultado con el mapa y los dos puntajes, qué suma y qué resta en cada puntaje, un simulador donde se mueve un control y el punto se mueve en el mapa, y The Engineer, un asistente al que se le pregunta qué hacer con el resultado. Quien todavía no tiene su canción puede probar con una conocida. Cada canción queda guardada en un historial, así se puede subir una versión, cambiar algo en el estudio, subir otra y pasar de una a la otra. Después de la portada, el menú de cada pantalla lleva también a Historia, Cómo lo hicimos y Nosotros.
 
 ## 7. Decisiones de diseño
 
@@ -125,6 +137,8 @@ Dentro de la app hay dos usos de IA, y los dos reciben solo los números de la c
 **La lectura** es una frase que pone el resultado en palabras: a qué perfil se parece más la canción y a cuál menos. Tiene prohibido predecir u opinar de lo que no medimos. Las instrucciones que recibe están en el repositorio, con fecha. Los puntos de cada rasgo no los escribe la IA: los explica la app en la pantalla "Qué suma y qué resta", con una frase por rasgo armada con los números del modelo.
 
 **The Engineer** es un asistente con el que se conversa. Lo armamos con Claude Haiku. El nombre viene del ingeniero de sonido, la persona que en un estudio escucha la canción y dice qué tocar. Explica el resultado, arma un plan si alguien quiere subir un puntaje, y también da ideas para una canción o ayuda con una letra. Lo importante es que los números no los inventa la IA: si alguien pregunta "¿y si bajo la energía?", la cuenta la hace el modelo y la IA solo explica el resultado. La pantalla separa lo que es medido de lo que es una idea. Si la IA no responde, el asistente sigue contestando con reglas simples y lo avisa. Sus instrucciones están en el repositorio, en `api/asistente.js`.
+
+**Qué recibe The Engineer.** Con cada mensaje, la app le pasa, como texto, los números que ya calculó el modelo: los dos puntajes con su margen, la zona del mapa, las 10 características con su valor, las cuatro que más suman o restan en cada puntaje y el conflicto. Si la persona pregunta "¿y si…?", recibe también el recálculo. No recibe el audio, ni el título, ni el artista, ni los datos de la persona: nunca escucha la canción. Para que eso no quede en una promesa, la pantalla tiene un recuadro, "Lo que lee la IA", que abre esos mismos datos ordenados y el texto tal cual se lo mandamos. Para *Hello* empieza así: "Prestigio: 90 (entre 84 y 95). Popularidad: 97 (entre 93 y 100). Zona del mapa: Las dos cosas. Rasgos medidos: energía 0,43; valencia 0,29…".
 
 ---
 

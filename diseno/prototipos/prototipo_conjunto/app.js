@@ -24,15 +24,34 @@
 
   /* ================= Estado ================= */
 
+  function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }
+  function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } }
+
+  /* Las cuentas se guardan en este navegador (decisión del 24/11: no hay servidor de cuentas).
+     pp_cuentas = { "mail@dominio": { nombre, email, creada, ultimoIngreso, ingresoAnterior, ingresos, historial: [...] } }
+     pp_sesion  = el email de la cuenta abierta */
+  const CUENTAS = leer('pp_cuentas') || {};
+  (function migrar() {
+    // La versión anterior guardaba un solo usuario en pp_usuario. Si tenía un email válido, pasa a ser una cuenta.
+    const viejo = leer('pp_usuario');
+    if (!viejo) return;
+    const mail = String(viejo.email || '').trim().toLowerCase();
+    if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail) && !CUENTAS[mail]) {
+      const ahora = new Date().toISOString();
+      CUENTAS[mail] = { nombre: viejo.nombre || 'vos', email: mail, creada: ahora, ultimoIngreso: ahora, ingresoAnterior: null, ingresos: 1, historial: [] };
+      guardar('pp_cuentas', CUENTAS);
+      if (!leer('pp_sesion')) guardar('pp_sesion', mail);
+    }
+    try { localStorage.removeItem('pp_usuario'); } catch { /* nada */ }
+  })();
+  const guardarCuentas = () => guardar('pp_cuentas', CUENTAS);
+
   const S = {
-    usuario: leer('pp_usuario'),
-    analisis: null,     // { titulo, artista, rasgos, fuente }
+    usuario: CUENTAS[leer('pp_sesion')] || null,   // la cuenta abierta
+    analisis: null,     // { id, titulo, artista, rasgos, fuente, ... } — la canción que se está mirando
     sim: null,          // rasgos modificados en el simulador
     eje: 'prestigio',   // cual se muestra en el desglose
   };
-
-  function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }
-  function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } }
 
   /* ================= Navegacion ================= */
 
@@ -43,7 +62,8 @@
     const r = (location.hash || '#portada').slice(1);
     if (!$(`[data-ruta="${r}"]`)) return 'portada';
     if (CON_ANALISIS.includes(r) && !S.analisis) return S.usuario ? 'subir' : 'cuenta';
-    if (r === 'subir' && !S.usuario) return 'cuenta';
+    if ((r === 'subir' || r === 'historial') && !S.usuario) return 'cuenta';
+    if (r === 'cuenta' && S.usuario) return 'subir';      // ya entró: no le volvemos a pedir los datos
     return r;
   }
 
@@ -52,7 +72,15 @@
     if (location.hash.slice(1) !== r) { location.replace('#' + r); return; }
     $$('.pantalla').forEach(p => p.classList.toggle('activa', p.dataset.ruta === r));
     document.body.scrollTop = 0;
+    // "Historial" aparece en el menú solo cuando hay una cuenta abierta
+    $$('.enlace-historial').forEach(a => { a.hidden = !S.usuario; });
     if (PINTAR[r]) PINTAR[r]();
+  }
+
+  // Ir a una pantalla aunque ya estemos en ella (por ejemplo, saltar de canción desde el mini historial)
+  function ir(r) {
+    if (location.hash.slice(1) === r) render();
+    else location.hash = '#' + r;
   }
 
   addEventListener('hashchange', render);
@@ -64,27 +92,248 @@
 
   /* ================= 3 · Crear cuenta ================= */
 
-  $('#form-cuenta').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target;
-    S.usuario = { nombre: f.nombre.value.trim() || 'vos', email: f.email.value.trim() };
-    guardar('pp_usuario', S.usuario);
-    location.hash = '#subir';
+  // Validación del email: que tenga forma de email y, si el dominio parece mal tipeado, sugerir el correcto.
+  const DOMINIOS = ['gmail.com', 'hotmail.com', 'hotmail.com.ar', 'outlook.com', 'yahoo.com', 'yahoo.com.ar',
+                    'icloud.com', 'live.com', 'live.com.ar', 'udesa.edu.ar'];
+  function distancia(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function revisarEmail(valor) {
+    const v = valor.trim().toLowerCase();
+    if (!v) return { error: 'Escribí tu email.' };
+    if (/\s/.test(v)) return { error: 'El email no puede tener espacios.' };
+    if (!/^[^@]+@[^@]+$/.test(v)) return { error: 'Al email le falta la @, o tiene más de una. Por ejemplo: nombre@gmail.com.' };
+    if (!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(v)) return { error: 'Ese email no está completo. Revisá lo que va después de la @, por ejemplo: gmail.com.' };
+    const [usuario, dominio] = v.split('@');
+    if (!DOMINIOS.includes(dominio)) {
+      const cerca = DOMINIOS.find(d => distancia(d, dominio) <= 2);
+      if (cerca) return { email: v, sugerencia: `${usuario}@${cerca}` };
+    }
+    return { email: v };
+  }
+
+  const formCuenta = $('#form-cuenta'), pantallaCuenta = $('[data-ruta="cuenta"]');
+  let sugerenciaVista = '';   // si ya le sugerimos un cambio y lo deja igual, respetamos lo que escribió
+
+  function mostrarError(campo, texto, html) {
+    const p = $(`#error-${campo}`), inp = formCuenta[campo];
+    if (!texto && !html) { p.hidden = true; p.innerHTML = ''; inp.removeAttribute('aria-invalid'); return; }
+    if (html) p.innerHTML = html; else p.textContent = texto;
+    p.hidden = false;
+    inp.setAttribute('aria-invalid', 'true');
+  }
+  ['nombre', 'email'].forEach(c => formCuenta[c].addEventListener('input', () => mostrarError(c)));
+  $('#error-email').addEventListener('click', e => {
+    const b = e.target.closest('[data-usar]');
+    if (!b) return;
+    formCuenta.email.value = b.dataset.usar;
+    mostrarError('email');
+    formCuenta.email.focus();
   });
 
-  $('#entrar-directo').addEventListener('click', e => {
-    if (S.usuario) return;                       // ya tiene cuenta: el enlace va solo
-    e.preventDefault();
-    S.usuario = { nombre: 'vos', email: '' };
-    guardar('pp_usuario', S.usuario);
+  const entrando = () => pantallaCuenta.classList.contains('entrando');
+  function modoCuenta(entrar) {
+    pantallaCuenta.classList.toggle('entrando', entrar);
+    mostrarError('nombre'); mostrarError('email');
+    formCuenta.nombre.required = !entrar;
+    (entrar ? formCuenta.email : formCuenta.nombre).focus({ preventScroll: true });
+  }
+  $('#ir-entrar').addEventListener('click', () => modoCuenta(true));
+  $('#ir-crear').addEventListener('click', () => modoCuenta(false));
+
+  function abrirSesion(cuenta, nueva) {
+    const ahora = new Date().toISOString();
+    if (nueva) { cuenta.creada = ahora; cuenta.ingresos = 0; cuenta.historial = []; }
+    cuenta.ingresoAnterior = cuenta.ultimoIngreso || null;
+    cuenta.ultimoIngreso = ahora;
+    cuenta.ingresos = (cuenta.ingresos || 0) + 1;
+    CUENTAS[cuenta.email] = cuenta;
+    guardarCuentas();
+    guardar('pp_sesion', cuenta.email);
+    S.usuario = cuenta;
+    S.analisis = null; S.sim = null;
+    retomarUltima();
     location.hash = '#subir';
+  }
+
+  formCuenta.addEventListener('submit', e => {
+    e.preventDefault();
+    mostrarError('nombre'); mostrarError('email');
+    const nombre = formCuenta.nombre.value.trim();
+    const r = revisarEmail(formCuenta.email.value);
+    let mal = false;
+    if (!entrando() && !nombre) { mostrarError('nombre', 'Escribí cómo querés que te llamemos.'); mal = true; }
+    if (r.error) { mostrarError('email', r.error); mal = true; }
+    else if (r.sugerencia && sugerenciaVista !== r.email) {
+      sugerenciaVista = r.email;
+      mostrarError('email', null, `¿Quisiste decir <b>${esc(r.sugerencia)}</b>? <button type="button" data-usar="${esc(r.sugerencia)}">Usar este</button>. Si el tuyo está bien, tocá el botón de nuevo.`);
+      mal = true;
+    }
+    if (mal) { formCuenta.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: true }); return; }
+
+    const existe = CUENTAS[r.email];
+    if (entrando()) {
+      if (!existe) {
+        mostrarError('email', null, `No hay ninguna cuenta con ese email en este navegador. <button type="button" id="crear-con-este">Crear una con este email</button>.`);
+        $('#crear-con-este').addEventListener('click', () => { modoCuenta(false); });
+        return;
+      }
+      abrirSesion(existe, false);
+    } else {
+      if (existe) {
+        mostrarError('email', null, `Ya hay una cuenta con ese email. <button type="button" id="entrar-con-este">Entrar con esa cuenta</button>.`);
+        $('#entrar-con-este').addEventListener('click', () => { modoCuenta(true); });
+        return;
+      }
+      abrirSesion({ nombre, email: r.email }, true);
+    }
+    formCuenta.reset();
+    sugerenciaVista = '';
+  });
+
+  PINTAR.cuenta = () => { modoCuenta(entrando()); };
+
+  /* ================= Historial de canciones ================= */
+  // Cada análisis queda guardado en la cuenta: los rasgos medidos (no el audio) y los cambios del simulador.
+  // Así se puede volver a cualquier canción, o saltar entre versiones de la misma, y seguir donde quedó.
+
+  const MAX_HISTORIAL = 200;
+  const historial = () => (S.usuario && S.usuario.historial) || [];
+  const mismaCancion = (x, a) => x.titulo === a.titulo && x.artista === a.artista;
+
+  function agregarAlHistorial(a) {
+    if (!S.usuario) return;
+    const p = PP.puntajesDe(a);
+    const h = S.usuario.historial || (S.usuario.historial = []);
+    // Una canción de la base buscada dos veces no es otra versión: sube al principio en vez de repetirse
+    const repetida = a.fuente === 'dataset' ? h.findIndex(x => x.fuente === 'dataset' && mismaCancion(x, a)) : -1;
+    if (repetida >= 0) {
+      const [x] = h.splice(repetida, 1);
+      x.fecha = new Date().toISOString();
+      h.unshift(x);
+      a.id = x.id;
+      S.sim = x.sim ? { ...x.sim } : null;
+    } else {
+      a.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      h.unshift({ ...a, fecha: new Date().toISOString(), sim: null, pres: Math.round(p.pres.v), pop: Math.round(p.pop.v) });
+      h.length = Math.min(h.length, MAX_HISTORIAL);
+    }
+    S.usuario.actual = a.id;
+    guardarCuentas();
+  }
+
+  function abrirDelHistorial(id) {
+    const x = historial().find(e => e.id === id);
+    if (!x) return;
+    const { fecha, sim, pres, pop, ...a } = x;
+    S.analisis = a;              // un objeto nuevo: The Engineer arranca una charla nueva para esta canción
+    S.sim = sim ? { ...sim } : null;
+    S.usuario.actual = id;
+    guardarCuentas();
+    ir('resultado');
+  }
+
+  // Los cambios del simulador se guardan en la canción que se está mirando
+  let esperaGuardar = null;
+  function guardarSim() {
+    if (!S.usuario || !S.analisis) return;
+    const x = historial().find(e => e.id === S.analisis.id);
+    if (!x) return;
+    x.sim = S.sim ? { ...S.sim } : null;
+    clearTimeout(esperaGuardar);
+    esperaGuardar = setTimeout(guardarCuentas, 300);
+  }
+
+  // Al recargar la página o al entrar, se retoma la última canción que estaba mirando
+  function retomarUltima() {
+    const h = historial();
+    const x = h.find(e => e.id === S.usuario?.actual) || h[0];
+    if (!x) return;
+    const { fecha, sim, pres, pop, ...a } = x;
+    S.analisis = a;
+    S.sim = sim ? { ...sim } : null;
+  }
+  if (S.usuario) retomarUltima();
+
+  const fechaCorta = iso => {
+    const d = new Date(iso), hoy = new Date();
+    const hora = d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    if (d.toDateString() === hoy.toDateString()) return `hoy, ${hora}`;
+    const ayer = new Date(hoy); ayer.setDate(hoy.getDate() - 1);
+    if (d.toDateString() === ayer.toDateString()) return `ayer, ${hora}`;
+    return `${d.toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric', year: 'numeric' })}, ${hora}`;
+  };
+  const fechaLarga = iso => iso ? new Date(iso).toLocaleString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+
+  // Número de versión: cuántas veces se analizó esa misma canción hasta ese momento
+  function versiones() {
+    const h = historial(), n = new Map(), total = new Map();
+    h.forEach(x => { const k = x.titulo + '\u0000' + x.artista; total.set(k, (total.get(k) || 0) + 1); });
+    const v = new Map();
+    h.slice().reverse().forEach(x => { const k = x.titulo + '\u0000' + x.artista; n.set(k, (n.get(k) || 0) + 1); v.set(x.id, total.get(k) > 1 ? n.get(k) : 0); });
+    return v;
+  }
+
+  function itemsHistorial(completo) {
+    const h = historial(), v = versiones(), actual = S.analisis && S.analisis.id;
+    if (!h.length) return `<li class="historial-vacio">Todavía no analizaste ninguna canción. <a href="#subir">Subí una</a> y aparece acá.</li>`;
+    const cabecera = `<li class="historial-titulos" aria-hidden="true"><span>Canción</span><span class="item-historial-cifras"><span class="t-azul">Prestigio</span><span class="t-ambar">Popularidad</span></span>${completo ? '<span></span>' : ''}</li>`;
+    return cabecera + h.map(x => {
+      const ver = v.get(x.id);
+      const quien = x.fuente === 'medido' ? 'tu archivo' : x.artista;
+      return `<li class="item-historial${x.id === actual ? ' actual' : ''}" data-id="${x.id}" tabindex="0" role="button" aria-label="Abrir ${esc(x.titulo)}${ver ? `, versión ${ver}` : ''}">
+        <span class="item-historial-nombre">${esc(x.titulo)}${ver ? `<small>v${ver}</small>` : ''}</span>
+        <span class="item-historial-fecha">${completo ? esc(quien) + ' · ' : ''}${fechaCorta(x.fecha)}${x.sim ? ' · con cambios' : ''}</span>
+        <span class="item-historial-cifras" title="Prestigio y popularidad"><span class="t-azul">${x.pres}</span><span class="t-ambar">${x.pop}</span></span>
+        ${completo ? `<span class="item-historial-ver">${x.id === actual ? 'Abierta' : 'Abrir →'}</span>` : ''}
+      </li>`;
+    }).join('');
+  }
+
+  function escucharLista(ul) {
+    const abrir = li => { if (li && !li.classList.contains('actual')) abrirDelHistorial(li.dataset.id); else if (li) ir('resultado'); };
+    ul.addEventListener('click', e => { if (e.target.closest('a')) return; abrir(e.target.closest('.item-historial')); });
+    ul.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const li = e.target.closest('.item-historial'); if (li) { e.preventDefault(); abrir(li); } } });
+  }
+  escucharLista($('#mini-historial'));
+  escucharLista($('#lista-historial'));
+
+  PINTAR.historial = () => {
+    const u = S.usuario, h = historial();
+    $('#historial-cuenta').innerHTML =
+      `<p><b>${esc(u.nombre)}</b> · ${esc(u.email)}</p>
+       <p>Cuenta creada el ${fechaLarga(u.creada)}</p>
+       <p>Ingreso anterior: ${u.ingresoAnterior ? fechaLarga(u.ingresoAnterior) : 'es tu primer ingreso'}</p>
+       <p>${u.ingresos} ${u.ingresos === 1 ? 'ingreso' : 'ingresos'} · ${h.length} ${h.length === 1 ? 'canción analizada' : 'canciones analizadas'}</p>`;
+    $('#lista-historial').innerHTML = itemsHistorial(true);
+  };
+
+  $('#salir-cuenta').addEventListener('click', () => {
+    guardarCuentas();
+    try { localStorage.removeItem('pp_sesion'); } catch { /* nada */ }
+    S.usuario = null; S.analisis = null; S.sim = null;
+    pantallaCuenta.classList.add('entrando');   // al volver, lo primero es "Entrar", no "Crear cuenta"
+    location.hash = '#cuenta';
   });
 
   /* ================= 4 · Subir o buscar ================= */
 
   PINTAR.subir = () => {
     $('#saludo').textContent = S.usuario ? `Hola, ${S.usuario.nombre.split(' ')[0]}` : 'Hola';
+    // Si ya analizó algo, un atajo para volver a la última canción
+    const h = historial(), u = $('#ultima-cancion');
+    const x = h.find(e => e.id === S.usuario?.actual) || h[0];
+    u.hidden = !x;
+    if (x) u.innerHTML = `Seguir con la última que miraste: <a href="#resultado" data-id="${x.id}">${esc(x.titulo)}</a> · <a href="#historial">ver tu historial</a>`;
   };
+  $('#ultima-cancion').addEventListener('click', e => {
+    const a = e.target.closest('a[data-id]');
+    if (a) { e.preventDefault(); abrirDelHistorial(a.dataset.id); }
+  });
 
   // Las buscables vienen del modelo: [titulo, artista, anio, gano, nominada, ...rasgos]
   function desdeFila(f) {
@@ -160,7 +409,8 @@
   function analizar(a) {
     S.analisis = a;
     S.sim = null;
-    location.hash = '#resultado';
+    agregarAlHistorial(a);       // queda guardada en la cuenta (y le pone su id)
+    ir('resultado');
   }
 
   /* ================= 5 · Resultado ================= */
@@ -218,6 +468,13 @@
     PP.lecturaIA?.(a, p, z, c, { caja: cajaLectura, parrafo: $('#lectura'), pie: $('#lectura-pie') });
 
     mapa($('#mapa-resultado'), { tu: { pop: p.pop.v, pres: p.pres.v }, etiquetas: 'cercanas', animar: MOVIMIENTO });
+
+    // Mini historial: la canción abierta marcada, y la lista se acomoda para que se vea
+    const mini = $('#mini-historial');
+    mini.innerHTML = itemsHistorial(false);
+    // Solo se mueve la lista (no la página): la canción abierta queda arriba, debajo de los títulos
+    const act = mini.querySelector('.actual'), tit = mini.querySelector('.historial-titulos');
+    mini.scrollTop = act ? Math.max(0, act.offsetTop - (tit ? tit.offsetHeight : 0)) : 0;
   };
 
   /* ================= 6 · Desglose: la consola ================= */
@@ -360,6 +617,8 @@
       ctl.querySelector('.control-valor').textContent = valorCorto(k, act[k]);
       ctl.querySelector('.control-delta').textContent = movido ? 'cambiado' : 'original';
     });
+
+    guardarSim();   // los cambios quedan guardados en esta canción del historial
 
     const dp = Math.round(p.pres.v) - Math.round(p0.pres.v);
     const dq = Math.round(p.pop.v) - Math.round(p0.pop.v);
