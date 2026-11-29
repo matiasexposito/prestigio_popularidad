@@ -552,7 +552,7 @@ Las canciones de la base las midió Spotify. La canción que sube la persona no 
 
 Esta parte la investigamos y la construimos en octubre. El problema de fondo era este: el modelo aprendió con las mediciones de Spotify, pero **Spotify cerró ese dato en noviembre de 2024**. Para una canción nueva hacía falta otra forma de conseguir las mismas diez medidas, en la misma escala. Lo resolvimos con dos herramientas, porque ninguna de las dos alcanza sola.
 
-**Primer paso: Essentia.** Lo habitual para analizar audio es una librería llamada librosa, pero funciona en un servidor: habría que mandar el archivo de la persona a una computadora nuestra. Elegimos **Essentia.js**, que hace lo mismo **adentro del navegador**. El archivo no sale de la computadora de quien lo sube, que es lo que la app promete. Para que la página no se trabe mientras analiza, el trabajo corre aparte, en segundo plano. Un tema de cuatro minutos tarda entre cuatro y cinco segundos.
+**Primer paso: Essentia.** Lo habitual para analizar audio es una librería llamada librosa, pero funciona en un servidor: habría que mandar el archivo de la persona a una computadora nuestra. Elegimos **Essentia.js**, que hace lo mismo **adentro del navegador**. Para que la página no se trabe mientras analiza, el trabajo corre aparte, en segundo plano. Un tema de cuatro minutos tarda entre cuatro y cinco segundos.
 
 Con Essentia se miden cuatro cosas:
 

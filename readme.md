@@ -206,8 +206,6 @@ Y dentro de esas 9.903, antes de limpiar: 213 premiadas en las dos categorías g
 | **Groq** (modelo GPT-OSS 120B) | Escribe la lectura del resultado a partir de los números de la canción. No recibe el título ni el artista. Las instrucciones están en [`prompts/lectura_ia.md`](prompts/lectura_ia.md) |
 | **Apple Music** (vista previa pública) | Los 30 segundos que suenan al tocar un punto del mapa |
 
-La app no guarda el archivo que sube el usuario: se mide y se descarta.
-
 **Qué tan bien mide.** El modelo se entrenó con los valores de Spotify. La medición propia se calibra contra esos valores: primero con 10 canciones (octubre) y, desde el 16/11/2026, con 31. Los resultados están más abajo, en "El modelo de la app".
 
 ## Librerías

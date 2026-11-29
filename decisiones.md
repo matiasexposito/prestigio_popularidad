@@ -651,6 +651,8 @@ Cambios sobre la versión conjunta (`prototipo_conjunto/`), después de la devol
 
 **Portada.** Sale "Universidad de San Andrés · 2026" de abajo a la derecha.
 
+**Fuera las frases sobre el archivo.** Se sacan "tu archivo se analiza en tu navegador y se descarta" (pantalla de subir la canción) y las frases parecidas de los documentos. No vamos a prometer eso: lo que se analiza queda en la cuenta, en el historial.
+
 ## 28 de noviembre de 2026 — Explicar la matemática y lo que recibe la IA
 
 La devolución de la entrega 4 marcó dos cosas que no pudimos explicar: los métodos matemáticos (qué entra, cómo se ajusta y qué sale) y qué información recibe la IA que sugiere cambios. Decidimos explicarlas en los dos racionales y, en el caso de la IA, también en la app.

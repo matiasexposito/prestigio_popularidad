@@ -42,7 +42,7 @@ No te pedimos el género ni a qué te dedicás, y está dicho en la pantalla: el
 
 Arrastrás un archivo o elegís una canción que ya analizamos.
 
-Puede ser un demo sin publicar. **Tu archivo no sale de tu computadora**: se analiza en el navegador y se descarta.
+Puede ser un demo sin publicar.
 
 Si en vez de subir algo preferís probar con una canción conocida, el buscador tiene las que ya analizamos. Son todas **del 2000 en adelante**, que es la ventana con la que trabaja la herramienta.
 
