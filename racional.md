@@ -1126,7 +1126,7 @@ Qué suma y qué resta a la popularidad (puntos): energía 0,43: +21; instrument
 Conflicto: ninguno marcado.
 ```
 
-**La persona lo puede ver.** Después de la devolución de la entrega 4, sumamos en la pantalla de The Engineer un recuadro, "Lo que lee la IA", con un botón que abre un panel con esos mismos datos, ordenados y en palabras, y al final el texto tal cual se lo mandamos. Así cualquiera puede comprobar en qué se apoya cada respuesta. El texto de la app y el del servidor se arman con el mismo formato; lo comprobamos generando los dos para *Hello* y dan idénticos, letra por letra.
+**La persona lo puede ver.** Después de la devolución de la entrega 4, sumamos en la pantalla de The Engineer un recuadro, "Lo que lee la IA", con un botón que abre un panel con esos mismos datos, ordenados y en palabras. Así cualquiera puede comprobar en qué se apoya cada respuesta. Al principio el panel mostraba también el texto tal cual se lo mandamos; lo sacamos porque a quien usa la app no le sirve. Ese texto queda en este racional, arriba.
 
 **Cómo funciona por dentro, un mensaje de punta a punta.** Cada vez que la persona escribe algo, pasa esto:
 

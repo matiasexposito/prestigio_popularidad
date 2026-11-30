@@ -39,26 +39,11 @@
   }
 
   /* ---------- "Lo que lee la IA": los mismos datos, a la vista de la persona ----------
-     El texto de abajo repite, línea por línea, el formato con el que el servidor se los pasa
-     a la IA (bloqueAnalisis en api/asistente.js). Si se cambia uno, hay que cambiar el otro. */
+     El panel muestra, ordenados y en palabras, los datos que el servidor le pasa a la IA
+     (bloqueAnalisis en api/asistente.js). El texto tal cual ya no se muestra (30/11/2026):
+     no le sirve a quien usa la app; está en el racional. */
 
   const fPts = x => (x > 0 ? '+' : '') + Math.round(x);
-  const listaPts = a => a.map(x => `${x.nombre} ${x.valor}: ${fPts(x.pts)}`).join('; ');
-  function textoParaIA(d) {
-    return ['ANÁLISIS DE LA CANCIÓN:',
-      `Prestigio: ${Math.round(d.pres.v)} (entre ${Math.round(d.pres.lo)} y ${Math.round(d.pres.hi)}).`,
-      `Popularidad: ${Math.round(d.pop.v)} (entre ${Math.round(d.pop.lo)} y ${Math.round(d.pop.hi)}).`,
-      `Zona del mapa: ${d.zona}.`,
-      `Rasgos medidos: ${d.rasgos.map(r => `${r.nombre} ${r.valor}`).join('; ')}.`,
-      `Qué suma y qué resta al prestigio (puntos): ${listaPts(d.aportesPres)}.`,
-      `Qué suma y qué resta a la popularidad (puntos): ${listaPts(d.aportesPop)}.`,
-      d.conflicto
-        ? `Conflicto: ${d.conflicto.nombre} (${d.conflicto.valor}) aporta ${fPts(d.conflicto.ap)} al prestigio y ${fPts(d.conflicto.aq)} a la popularidad.`
-        : 'Conflicto: ninguno marcado.',
-      d.recalculo ? `RECÁLCULO DEL MODELO: ${String(d.recalculo).slice(0, 300)}` : null,
-    ].filter(Boolean).join('\n');
-  }
-
   let ultimoRecalculo = null;     // el último "¿y si…?" que calculó el modelo y se le mandó a la IA
   function pintarLoQueLee() {
     const d = analisisParaIA(ultimoRecalculo);
@@ -107,12 +92,7 @@
       <section class="panel-ia-bloque">
         <h4>Lo que no recibe</h4>
         <p>El audio, el título, el artista, el año, tu nombre ni tu email. Lo único que recibe además de estos números son tus últimos 12 mensajes de esta conversación, para poder seguir el hilo.</p>
-      </section>
-
-      <details class="panel-ia-texto">
-        <summary>Ver el texto tal cual se lo mandamos</summary>
-        <pre>${esc(textoParaIA(d))}</pre>
-      </details>`;
+      </section>`;
   }
 
   // Abrir y cerrar el panel: transición suave, X para cerrar, y también con Escape

@@ -86,7 +86,7 @@ Es la pantalla donde se entiende el proyecto: **no hay una sola dirección que m
 
 Un asistente de IA con el que conversás sobre tu resultado: te lo explica, te arma un plan si querés subir un puntaje, te da ideas para una canción o te ayuda con una letra. Los números no los inventa: si preguntás "¿y si bajo la energía?", la cuenta la hace el modelo y la IA solo la explica.
 
-**Lo que lee la IA.** En la columna de la izquierda hay un recuadro con ese nombre. El botón "Ver todo lo que recibe" abre un panel con todo lo que The Engineer sabe de tu canción: tus dos puntajes con su margen, la zona del mapa, las 10 medidas del sonido, las cuatro que más suman o restan en cada puntaje y el conflicto. Al final, el texto tal cual se lo manda la app. También dice lo que no recibe: el audio, el título, el artista ni tus datos. El panel se cierra con la X o con la tecla Escape.
+**Lo que lee la IA.** En la columna de la izquierda hay un recuadro con ese nombre. El botón "Ver todo lo que recibe" abre un panel con todo lo que The Engineer sabe de tu canción: tus dos puntajes con su margen, la zona del mapa, las 10 medidas del sonido, las cuatro que más suman o restan en cada puntaje y el conflicto. También dice lo que no recibe: el audio, el título, el artista ni tus datos. El panel se cierra con la X o con la tecla Escape.
 
 ### Historial
 

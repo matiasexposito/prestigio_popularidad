@@ -23,7 +23,7 @@ Junta el trabajo de los tres:
 | Resultado | El mapa con 100 canciones reales, los dos puntajes y el historial de canciones. Arriba, dos menús desplegables: "Menú" (la app) y "El origen" (el proyecto), uno abierto a la vez |
 | Qué suma y qué resta | Una columna por rasgo, la lectura escrita por la IA y un recuadro que explica por qué cada uno suma o resta puntos |
 | Simular | Se mueve un control y el punto se mueve en el mapa |
-| The Engineer | Un asistente de IA para conversar sobre el resultado. El recuadro "Lo que lee la IA" abre un panel con todo lo que recibe, y el texto tal cual se le manda |
+| The Engineer | Un asistente de IA para conversar sobre el resultado. El recuadro "Lo que lee la IA" abre un panel con todo lo que recibe, ordenado y en palabras |
 | Historial | Todas las canciones analizadas con la cuenta, con el mail, la fecha de creación y cuántas canciones hay. Aparece en el menú cuando hay una cuenta abierta |
 | Historia, Cómo lo hicimos, Nosotros | Las páginas sobre el proyecto. Están en el menú de todas las pantallas menos la portada |
 
@@ -37,7 +37,7 @@ Los archivos del modelo, el mapa y la medición son los mismos que los de `../pr
 |---|---|
 | `loco.js` | Las animaciones: pantalla de carga, telón entre pantallas, títulos que suben y letras que se mezclan al pasar el mouse |
 | `videos.js`, `videos.css`, `videos/` | Los videos de fondo de la portada. En `videos/` también están `fondo_prestigio` y `fondo_popularidad` (video e imagen fija), los de "Los dos mundos", hechos con Higgsfield |
-| `engineer.js` | The Engineer, del lado del navegador: arma lo que se le manda a la IA, lo muestra en el panel "Lo que lee la IA" y contesta con reglas simples si la IA no responde. El texto del panel repite el formato de `bloqueAnalisis` en `api/asistente.js`: si se cambia uno, hay que cambiar el otro |
+| `engineer.js` | The Engineer, del lado del navegador: arma lo que se le manda a la IA, lo muestra en el panel "Lo que lee la IA" y contesta con reglas simples si la IA no responde. El panel muestra los mismos datos que arma `bloqueAnalisis` en `api/asistente.js`: si se agrega un dato ahí, hay que sumarlo al panel |
 | `entrega.js`, `entrega.css` | Lo que une las tres versiones: el diseño de las páginas nuevas y los enlaces para ir y volver |
 | `api/lectura.js` | La función del servidor que escribe la lectura. Lee la clave de Groq de una variable de entorno |
 | `api/asistente.js` | La función del servidor de The Engineer: las instrucciones de la IA, arriba de todo. Lee la clave de Claude de una variable de entorno |
