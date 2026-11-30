@@ -8,6 +8,7 @@
 <meta property="og:title" content="Las decisiones de diseño — P&amp;P">
 <meta property="og:description" content="Prestigio &amp; Popularidad: el sonido del éxito comercial y del reconocimiento de los Grammy.">
 <meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='16' r='7' fill='%231b4fd8'/%3E%3Ccircle cx='23' cy='16' r='7' fill='%23b45309'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -20,7 +21,7 @@
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
 .barra{border-bottom:1px solid var(--borde);padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-family:var(--titulo);font-weight:600;font-size:19px;color:var(--tinta);text-decoration:none;letter-spacing:-.01em}
 .barra .sep{width:1px;height:14px;background:var(--borde)}
@@ -41,9 +42,9 @@ ul,ol{margin:0 0 16px;padding-left:22px}
 li{margin:0 0 8px}
 blockquote{margin:0 0 20px;padding:14px 18px;border-left:3px solid var(--ambar);background:#fdf8f1;border-radius:0 var(--radio) var(--radio) 0;color:var(--texto)}
 blockquote p:last-child{margin:0}
-pre{margin:0;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--tinta);background:#faf9f7;white-space:pre}
+pre{overflow-x:auto;margin:0;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--tinta);background:#faf9f7;white-space:pre}
 .tabla-caja{overflow-x:auto;margin:0 0 22px;border:1px solid var(--borde);border-radius:var(--radio)}
-table{border-collapse:collapse;width:100%;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;overflow-wrap:normal}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--borde);vertical-align:top}
 tr:last-child td{border-bottom:0}
 th{font-size:12.5px;color:var(--tenue);font-weight:600;background:#faf9f7}

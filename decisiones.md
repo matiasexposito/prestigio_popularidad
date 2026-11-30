@@ -641,6 +641,21 @@ Además, el menú desplegable abierto quedaba atravesado por la línea de color 
 
 **Fuera el texto tal cual en "Lo que lee la IA".** El panel mostraba al final el texto exacto que recibe la IA. A quien usa la app no le sirve: los mismos datos ya están arriba, ordenados y en palabras. El texto tal cual queda en el racional.
 
+### Revisión general del proyecto
+
+Se volvió a generar el modelo desde los datos: sale idéntico al de la app. Lo que se corrigió:
+
+- **La duración.** Decíamos que la diferencia "pasó de un segundo en los noventa a 43 hoy". En los noventa las nominadas eran un segundo más cortas, y entre los cincuenta y los ochenta ya duraban entre 15 y 26 segundos más. Los textos ahora lo dicen.
+- **La calibración.** Sacamos frases como "ReccoBeats exagera": la pendiente de la recta no alcanza para decirlo. Agregamos que las 31 canciones se midieron con sus 30 segundos de muestra.
+- **Despacito.** El cambio de modelo le subió la popularidad de 42 a 63, pero su prestigio (68) sigue siendo más alto. Los textos ahora lo dicen.
+- **609.** Cuenta las que entraron al ranking y fueron nominadas en cualquier categoría. De las 202 de Record o Song of the Year, son 173.
+- **El ejemplo "¿y si bajo la energía a 0,6?"** con *Hello* era subirla. Queda "¿y si la energía va a 0,6?".
+- **La lectura** (`api/lectura.js`) ahora controla de dónde la llaman y tiene un tope, como The Engineer.
+- **Celular.** Los menús ya no corren la pantalla de costado, todas las pantallas después de la portada tienen menú, y vuelve "Volver al original". El historial muestra los nombres enteros.
+- **Crear cuenta** dice que el email pasa por Resend.
+
+Queda abierto: los datos de las 31 canciones de la calibración no están en el repositorio.
+
 ## 29 de noviembre de 2026 — Menús en dos, resultado más limpio y código por mail
 
 **Menú en dos desplegables.** En las pantallas de la canción el menú tenía once opciones en una fila, y era una de las críticas de la entrega 4. Ahora son dos: **Menú** (inicio, resultado, qué suma y qué resta, simular, The Engineer, otra canción, historial) y **El origen** (historia, cómo lo hicimos, nosotros). Solo puede estar abierto uno, para que no tapen la pantalla. En las pantallas de antes de analizar una canción hay pocas opciones, así que siguen a la vista. En el celular, donde antes no había menú, ahora aparecen los dos.

@@ -485,3 +485,32 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.015em; }
 .caja-lectura #lectura { margin-bottom: 12px; }
 .caja-lectura .porques { padding-top: 12px; border-top: 1px solid var(--ambar-medio); }
 .caja-lectura .porques li { font-size: 13px; line-height: 1.4; }
+
+/* Revisión general (30/11/2026) */
+.ctx-lista b.de-popularidad.suma, .ctx-lista b.de-popularidad.resta { color: var(--ambar); }
+.menu-lista { left: auto; right: 0; }
+@media (max-width: 720px) {
+  /* Los menús se abren a lo ancho de la pantalla, debajo de la barra */
+  .menu-desp { position: static; }
+  .menu-lista, .menu-derecha .menu-lista { left: 16px; right: 16px; min-width: 0; z-index: 2; }
+  .leyenda-cabeza { gap: 10px; }
+  .leyenda-cabeza > span { display: none; }
+  .leyenda-cabeza .menus { margin-left: 0; }
+  .menu-boton { white-space: nowrap; }
+  .barra-marca .enlace-tenue { white-space: nowrap; }
+  /* Simular: "Volver al original" también está en el celular, en un segundo renglón */
+  .pantalla[data-ruta="simulador"] .barra { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; gap: 10px; }
+  .pantalla[data-ruta="simulador"] .barra-menus { width: 100%; justify-content: space-between; }
+  .barra-menus #reiniciar { display: inline-flex; }
+  /* Las pantallas sin desplegables también tienen menú: un renglón que se desliza */
+  .barra:has(.barra-nav:not(.barra-menus)) { height: auto; flex-wrap: wrap; padding-top: 12px; padding-bottom: 10px; gap: 8px; }
+  .barra-nav:not(.barra-menus) { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .barra-nav:not(.barra-menus) > * { flex: none; }
+  .barra-nav:not(.barra-menus) > [hidden], .barra-nav:not(.barra-menus) > .mono { display: none; }
+  /* Historial: el nombre entero y sin la última columna */
+  .historial-completo .item-historial, .historial-completo .historial-titulos { grid-template-columns: minmax(0, 1fr) auto; }
+  .historial-completo .item-historial-ver, .historial-completo .historial-titulos > span:last-child:not(.item-historial-cifras) { display: none; }
+  .historial-completo .item-historial-nombre { white-space: normal; }
+  .historial-completo .item-historial-cifras > .t-azul { width: 58px; }
+  .historial-completo .item-historial-cifras > .t-ambar { width: 78px; }
+}

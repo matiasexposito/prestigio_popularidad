@@ -85,7 +85,7 @@
 
       <section class="panel-ia-bloque">
         <h4><span class="mono">5</span> Si le preguntás "¿y si…?"</h4>
-        <p>Si le preguntás qué pasa al cambiar una medida (por ejemplo, "¿y si bajo la energía a 0,6?"), la cuenta la hace el modelo en tu navegador, igual que en el simulador, y a la IA le llega el resultado ya calculado.</p>
+        <p>Si le preguntás qué pasa al cambiar una medida (por ejemplo, "¿y si la energía va a 0,6?"), la cuenta la hace el modelo en tu navegador, igual que en el simulador, y a la IA le llega el resultado ya calculado.</p>
         ${ultimoRecalculo ? `<p class="panel-ia-recalculo"><span class="tenue">Lo último que calculó el modelo y le mandó:</span> ${esc(ultimoRecalculo)}</p>` : ''}
       </section>
 
@@ -156,7 +156,7 @@
         txt: `Si ${k === 'mode' ? 'cambiás' : nuevo < o[k] ? 'bajás' : 'subís'} ${la(k)} de ${valorCorto(k, o[k])} a ${valorCorto(k, nuevo)}, tu prestigio pasa de ${Math.round(base.pres.v)} a ${Math.round(n.pres.v)} y tu popularidad de ${Math.round(base.pop.v)} a ${Math.round(n.pop.v)}. ${lectura}`,
       };
     }
-    if (/(letra|cancion sobre|idea|escribir|escribi)/.test(t)) return { txt: 'Para escribir ideas o letras necesito la IA, y ahora no está disponible. Probá de nuevo en un momento. Mientras tanto puedo recalcular tus puntajes si me decís qué cambiarías: "¿y si bajo la energía a 0,6?".' };
+    if (/(letra|cancion sobre|idea|escribir|escribi)/.test(t)) return { txt: 'Para escribir ideas o letras necesito la IA, y ahora no está disponible. Probá de nuevo en un momento. Mientras tanto puedo recalcular tus puntajes si me decís qué cambiarías: "¿y si la energía va a 0,6?".' };
     if (/(explica|resultado|significa|que hago|como subo|como mejoro)/.test(t) || !k) {
       const z = zona(p);
       const top = aportes('prestigio', o).concat(aportes('popularidad', o).map(x => ({ ...x, de: 'popularidad' })))
@@ -164,7 +164,7 @@
         .sort((x, y) => Math.abs(y.pts) - Math.abs(x.pts)).slice(0, 2);
       return { txt: `Estás en zona de ${z.nombre.toLowerCase()}: prestigio ${Math.round(p.pres.v)} y popularidad ${Math.round(p.pop.v)}. ${top.length ? 'Lo que más pesa: ' + top.map(x => `${la(x.k)} (${valorCorto(x.k, o[x.k])}) ${x.pts > 0 ? 'suma' : 'resta'} ${Math.abs(Math.round(x.pts))} puntos de ${x.de || 'prestigio'}`).join(' y ') + '.' : ''} Podés preguntarme "¿y si bajo la energía?" y lo recalculo con el modelo.` };
     }
-    return { txt: 'No te entendí del todo. Probá con "¿y si bajo la energía a 0,6?" o "explicame mi resultado".' };
+    return { txt: 'No te entendí del todo. Probá con "¿y si la energía va a 0,6?" o "explicame mi resultado".' };
   }
 
   /* ---------- Mensajes y conversación ---------- */
@@ -286,7 +286,7 @@
     const pesos = [...aportes('prestigio', o).map(x => ({ ...x, de: 'prestigio' })), ...aportes('popularidad', o).map(x => ({ ...x, de: 'popularidad' }))]
       .filter(x => Math.abs(x.pts) >= 1 && !(x.k === 'instrumentalness' && o[x.k] < 0.1))
       .sort((x, y) => Math.abs(y.pts) - Math.abs(x.pts)).slice(0, 4);
-    $('#ctx-pesos').innerHTML = pesos.map(x => `<li><span>${La(x.k)} <span class="tenue">· ${valorCorto(x.k, o[x.k])} · ${x.de}</span></span><b class="${x.pts > 0 ? 'suma' : 'resta'}">${x.pts > 0 ? '+' : '−'}${Math.abs(Math.round(x.pts))}</b></li>`).join('');
+    $('#ctx-pesos').innerHTML = pesos.map(x => `<li><span>${La(x.k)} <span class="tenue">· ${valorCorto(x.k, o[x.k])} · ${x.de}</span></span><b class="${x.pts > 0 ? 'suma' : 'resta'} de-${x.de}">${x.pts > 0 ? '+' : '−'}${Math.abs(Math.round(x.pts))}</b></li>`).join('');
   }
 
   PP.PINTAR.asistente = () => {

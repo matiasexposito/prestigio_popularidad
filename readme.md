@@ -52,7 +52,7 @@ La primera parte se confirma: los dos perfiles existen y son distintos de forma 
 
 Durante cincuenta años los éxitos comerciales fueron más alegres que las premiadas. Esa diferencia se achicó década tras década hasta desaparecer en los 2010, y en los 2020 se dio vuelta. **Lo que se movió fue el público, no la Academia:** el gusto de la Academia se mantuvo casi idéntico, y los hits se volvieron más melancólicos hasta llegar a donde ella ya estaba.
 
-Al mismo tiempo, la diferencia de duración pasó de un segundo en los noventa a **43 segundos** hoy: las premiadas duran casi un minuto más que los hits.
+Al mismo tiempo, las nominadas, que en los noventa duraban casi lo mismo que los éxitos, hoy duran **43 segundos** más (el salto es de los 2020; entre los cincuenta y los ochenta la diferencia ya era de 15 a 26): las premiadas duran casi un minuto más que los hits.
 
 El detalle, con los números por década, está en [`decisiones.md`](decisiones.md) y en [`analisis/nuevos_puntos.md`](analisis/nuevos_puntos.md).
 
@@ -205,7 +205,7 @@ Y dentro de esas 9.903, antes de limpiar: 213 premiadas en las dos categorías g
 | **Essentia.js** | Mide el tempo y el modo, **en el navegador** |
 | **Groq** (modelo GPT-OSS 120B) | Escribe la lectura del resultado a partir de los números de la canción. No recibe el título ni el artista. Las instrucciones están en [`prompts/lectura_ia.md`](prompts/lectura_ia.md) |
 | **Claude Haiku** (Anthropic) | The Engineer, el asistente con el que se conversa sobre el resultado. Recibe los números de la canción, nunca el audio. Las instrucciones están arriba de todo en `diseno/prototipos/prototipo_conjunto/api/asistente.js` |
-| **Resend** | El código de 6 números que llega al mail al crear la cuenta (`api/codigo.js`). Todavía no está configurado: sin dominio propio solo puede mandar al mail de la cuenta de Resend |
+| **Resend** | El código de 6 números que llega al mail al crear la cuenta (`api/codigo.js`). Está configurado. Sin dominio propio, Resend solo puede mandar al mail de la cuenta de Resend |
 | **Apple Music** (vista previa pública) | Los 30 segundos que suenan al tocar un punto del mapa |
 
 **Qué tan bien mide.** El modelo se entrenó con los valores de Spotify. La medición propia se calibra contra esos valores: primero con 10 canciones (octubre) y, desde el 16/11/2026, con 31. Los resultados están más abajo, en "El modelo de la app".

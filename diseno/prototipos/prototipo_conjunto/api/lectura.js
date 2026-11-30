@@ -51,9 +51,31 @@ function texto(d) {
   ].join('\n');
 }
 
+// Que solo la propia página pueda gastar la clave, y con un tope por persona
+// (aproximado: cada instancia del servidor lleva su cuenta). Igual que en asistente.js.
+function origenOk(req) {
+  const o = req.headers.origin || req.headers.referer || '';
+  let h; try { h = new URL(o).hostname; } catch { return false; }
+  const propios = (process.env.ORIGENES_PERMITIDOS || 'pyp-loco.vercel.app,pyp-ashy.vercel.app').split(',').map(s => s.trim()).filter(Boolean);
+  if (process.env.VERCEL_URL) propios.push(process.env.VERCEL_URL);
+  return h === 'localhost' || h === '127.0.0.1' || propios.some(p => h === p);
+}
+const VENTANA_MS = 10 * 60 * 1000, MAX_POR_VENTANA = 40, MAX_POR_HORA = 1500, visitas = new Map();
+let horaIni = Date.now(), pedidosHora = 0;
+function limitado(req) {
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'sin-ip';
+  const ahora = Date.now();
+  const v = (visitas.get(ip) || []).filter(t => ahora - t < VENTANA_MS);
+  v.push(ahora); visitas.set(ip, v);
+  if (visitas.size > 500) visitas.clear();
+  if (ahora - horaIni > 3600000) { horaIni = ahora; pedidosHora = 0; }
+  return ++pedidosHora > MAX_POR_HORA || v.length > MAX_POR_VENTANA;
+}
+
 function valido(d) {
   const num = x => x && typeof x.v === 'number' && typeof x.lo === 'number' && typeof x.hi === 'number';
-  return d && num(d.pres) && num(d.pop) && typeof d.zona === 'string'
+  return d && num(d.pres) && num(d.pop) && typeof d.zona === 'string' && d.zona.length <= 60
+    && JSON.stringify(d).length <= 6000
     && Array.isArray(d.rasgos) && d.rasgos.length <= 12
     && Array.isArray(d.aportesPres) && Array.isArray(d.aportesPop);
 }
@@ -62,8 +84,11 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'metodo' });
 
+  if (!origenOk(req)) return res.status(403).json({ error: 'origen' });
+
   const clave = process.env.GROQ_API_KEY;
   if (!clave) return res.status(200).json({ disponible: false, motivo: 'sin_clave' });
+  if (limitado(req)) return res.status(200).json({ disponible: false, motivo: 'limite' });
 
   let d = req.body;
   if (typeof d === 'string') { try { d = JSON.parse(d); } catch { d = null; } }

@@ -15,5 +15,5 @@ Los cambios de los datasets y del modelo quedan en el historial de git, con su m
 | 16/11/2026 | Segunda limpieza: el modelo pasa de 23.333 a 23.279 canciones (25 con el dato de otra versión, 29 con la misma grabación cargada dos veces) |
 | 24/11/2026 | La app suma la pantalla de los dos mundos con video, la validación del mail, las cuentas y el historial de canciones |
 | 28/11/2026 | The Engineer muestra todo lo que recibe (panel "Lo que lee la IA"). El racional explica el cálculo completo con *Hello* |
-| 29/11/2026 | Menús desplegables, el resultado sin la lectura, Historia con las entregas, y el código por mail al crear la cuenta (falta configurar el envío). El racional explica la conversión de ReccoBeats a Spotify y cómo funciona The Engineer |
-| 30/11/2026 | La lectura y el porqué de cada número, en un solo recuadro |
+| 29/11/2026 | Menús desplegables, el resultado sin la lectura, Historia con las entregas, y el código por mail al crear la cuenta (con Resend). El racional explica la conversión de ReccoBeats a Spotify y cómo funciona The Engineer |
+| 30/11/2026 | La lectura y el porqué de cada número, en un solo recuadro. Revisión general: celular, seguridad de la lectura y textos |

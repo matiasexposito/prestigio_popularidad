@@ -6,12 +6,13 @@
 <meta name="robots" content="noindex">
 <title>P&amp;P — Prestigio &amp; Popularidad · Entrega 1</title>
 <meta name="description" content="Subí una canción y mirá a cuál de dos mundos se parece: el que premia el Grammy o el que triunfa en el Hot 100. Proyecto de la Universidad de San Andrés.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='16' r='7' fill='%231b4fd8'/%3E%3Ccircle cx='23' cy='16' r='7' fill='%23b45309'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="estilos.css?v=20261117c">
 <link rel="stylesheet" href="videos.css?v=e5">
-<link rel="stylesheet" href="entrega.css?v=20261130b">
+<link rel="stylesheet" href="entrega.css?v=20261130c">
 </head>
 <body>
 
@@ -144,7 +145,7 @@
         <p class="centrado chico modo-codigo"><button type="button" class="enlace-boton" id="reenviar-codigo">Reenviar el código</button> · <button type="button" class="enlace-boton" id="cambiar-mail">Cambiar el email</button></p>
       </form>
 
-      <p class="nota-pie">Tu cuenta y tu historial se guardan en este navegador. No te pedimos tu género ni a qué te dedicás. El análisis mide solo cómo suena la canción, así que esos datos no cambiarían el resultado.</p>
+      <p class="nota-pie">Tu cuenta y tu historial se guardan en este navegador. Para mandarte el código usamos un servicio de correo, Resend, que recibe tu email. No te pedimos tu género ni a qué te dedicás. El análisis mide solo cómo suena la canción, así que esos datos no cambiarían el resultado.</p>
     </div>
   </div>
 </section>
@@ -449,7 +450,7 @@
         <article class="tarjeta tarjeta-duo">
           <div class="mundo-rotulo"><span class="punto-duo"></span>Lo que dijeron los datos</div>
           <p class="cita">Los dos perfiles existen y son distintos. Pero los dos mundos <b>se acercaron en el ánimo</b> de las canciones y <b>se alejaron en la duración</b>.</p>
-          <p class="chico tenue">Los hits se volvieron más melancólicos hasta llegar a donde la Academia ya estaba: lo que se movió fue el público, no la Academia. Y la diferencia de duración pasó de un segundo en los noventa a 43 segundos hoy.</p>
+          <p class="chico tenue">Los hits se volvieron más melancólicos hasta llegar a donde la Academia ya estaba: lo que se movió fue el público, no la Academia. Y las nominadas, que en los noventa duraban casi lo mismo que los hits, hoy duran 43 segundos más.</p>
         </article>
       </div>
 
@@ -459,7 +460,7 @@
         <li><time>9–14 sep</time><div><h3>Los primeros bocetos</h3><p>Decidimos que el color codifique una sola cosa: <b class="t-azul">azul es prestigio</b>, <b class="t-ambar">ámbar es popularidad</b>. Descartamos las siluetas de artistas en la portada.</p></div></li>
         <li class="entrega"><time>15 sep</time><div><span class="etiqueta-entrega">Entrega 1</span><h3>Hipótesis y contexto</h3><p>Presentamos las fuentes de datos, a quién le sirve la app, qué va a hacer y los referentes.</p></div></li>
         <li class="entrega"><time>6 oct</time><div><span class="etiqueta-entrega">Entrega 2</span><h3>Prototipo de baja fidelidad</h3><p>El recorrido de la app en pantallas: dónde interviene la IA, qué encontramos en los datos y por qué el diseño responde a la hipótesis.</p></div></li>
-        <li><time>13 oct</time><div><h3>El audio se mide en el navegador</h3><p>Elegimos Essentia.js en lugar de librosa para que tu archivo no salga de tu computadora.</p></div></li>
+        <li><time>13 oct</time><div><h3>El audio se mide en el navegador</h3><p>Elegimos Essentia.js en lugar de librosa: mide el tempo y el modo sin necesidad de un servidor.</p></div></li>
         <li><time>20–26 oct</time><div><h3>Cómo medimos cada eje</h3><p>La popularidad pasa a ser dos preguntas encadenadas: ¿entra al Hot 100? y, si entra, ¿hasta dónde llega? El prestigio se mide solo con Record y Song of the Year. Hallazgo: ganar no suena distinto de estar nominada.</p></div></li>
         <li class="entrega"><time>2 nov</time><div><span class="etiqueta-entrega">Entrega 3</span><h3>La app, online y funcionando</h3><p>Primera versión publicada, con la medición real del audio y el racional. Ese día decidimos el corte: la herramienta trabaja solo con música desde el 2000, y la letra y la comparación por género quedan afuera, con su explicación.</p></div></li>
         <li><time>15 nov</time><div><h3>Limpieza de datos y la primera IA</h3><p>Sacamos las canciones rotas que se podían probar (el modelo pasó de 23.403 a 23.333). La lectura escrita por una IA empieza a funcionar. La letra, las redes y YouTube no entran a la herramienta, pero se explican y se pesan.</p></div></li>
@@ -471,7 +472,7 @@
       <div class="franja-numeros">
         <div><b>23.279</b><span>canciones desde el 2000</span></div>
         <div><b>202</b><span>nominadas a Record o Song of the Year</span></div>
-        <div><b>609</b><span>lograron las dos cosas (3%)</span></div>
+        <div><b>609</b><span>entraron al ranking y fueron nominadas en alguna categoría (3%)</span></div>
         <div><b>10</b><span>rasgos del sonido medidos</span></div>
       </div>
 
@@ -600,7 +601,7 @@
 <script src="analisis_essentia.js?v=20261117c"></script>
 <script src="analisis_reccobeats.js?v=20261117c"></script>
 <script src="app.js?v=20261130a"></script>
-<script src="engineer.js?v=20261130a"></script>
+<script src="engineer.js?v=20261130b"></script>
 <script src="entrega.js?v=20261129a"></script>
 <script>window.LOCO = { titulos: 'h1, h2, .titular, .titular-md, .titulo-pantalla, .splash-logo, .proyecto-titulo', excluir: '[data-sin-loco], .chat *, .ficha *', shuffle: '.boton, .barra-nav a, .enlace-tenue, .selector button, .resultados li, a.logo, .enlace-engineer', marca: 'P&amp;P', bajada: 'Prestigio &amp; Popularidad' };</script>
 <script src="videos.js?v=20261124c"></script>

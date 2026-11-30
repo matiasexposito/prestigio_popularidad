@@ -57,7 +57,9 @@ Buscamos si hoy existe una herramienta que haga esto. Lo que encontramos:
 | Energía (de 0 a 1) | 0,61 | 0,67 | **menos enérgicas** |
 | Volumen | −6,7 dB | −6,2 dB | un poco más suaves |
 
-**La segunda parte se confirma a medias, y en una dirección que no esperábamos.** Los dos mundos **se acercaron en el ánimo y se alejaron en la duración**. Durante cincuenta años los éxitos fueron más alegres que las nominadas; esa diferencia se achicó hasta desaparecer en los 2010 y se dio vuelta en los 2020. Lo que se movió fue el público, no la Academia. Al mismo tiempo, la diferencia de duración pasó de un segundo en los noventa a 43 segundos hoy.
+**La segunda parte se confirma a medias, y en una dirección que no esperábamos.** Los dos mundos **se acercaron en el ánimo y se alejaron en la duración**. Durante cincuenta años los éxitos fueron más alegres que las nominadas; esa diferencia se achicó hasta desaparecer en los 2010 y se dio vuelta en los 2020. Lo que se movió fue el público, no la Academia. Al mismo tiempo, las nominadas, que en los noventa duraban casi lo mismo que los éxitos (un segundo menos), hoy duran 43 segundos más.
+
+**Ese alejamiento no fue parejo.** Entre los cincuenta y los ochenta las nominadas ya duraban entre 15 y 26 segundos más que los éxitos. En los noventa la diferencia desapareció; después volvió a crecer: 8 segundos en los 2000, 13 en los 2010 y 43 en los 2020. Lo nuevo es el salto de los 2020.
 
 ### Qué asumimos y qué no podemos afirmar
 
@@ -82,7 +84,7 @@ Buscamos si hoy existe una herramienta que haga esto. Lo que encontramos:
 | **Premios Grammy** | El prestigio: qué canciones fueron nominadas y cuáles ganaron, de 1959 a 2026, en 14 categorías | Wikipedia, una página por categoría. Lo extrajimos nosotros con un programa propio | Nuestra copia es del 18 de agosto de 2026 | CC BY-SA 4.0 (uso libre con atribución) | Lo armamos nosotros porque ningún archivo público tenía las décadas viejas. Tuvo errores de extracción que corregimos |
 | **Características del sonido** | Las 10 medidas de cómo suena cada canción | Las calculó **Spotify** para su sistema de recomendaciones. Las recopiló Gildas Le Drogoff antes de que Spotify cerrara ese dato en noviembre de 2024 | No se actualiza más | **CC BY-NC 4.0: solo uso no comercial** | Spotify nunca publicó cómo las calcula. Pesa 4,1 GB y no está en el repositorio. Si el proyecto se vendiera, habría que reemplazarla |
 | **ReccoBeats** | Mide 7 características del audio que sube la persona | La empresa ReccoBeats, con un servicio en línea | Servicio en línea | Gratuito | Solo acepta un formato de audio; la app convierte el archivo antes de mandarlo |
-| **Essentia.js** | Mide el tempo y el modo del audio que sube la persona, sin salir de su computadora | Music Technology Group, Universitat Pompeu Fabra | Versión 0.1.3 | AGPL-3.0 (código abierto) | Acierta el tempo exacto en unas 3 de cada 4 canciones (sección 4.4) |
+| **Essentia.js** | Mide el tempo y el modo del audio que sube la persona, en el navegador | Music Technology Group, Universitat Pompeu Fabra | Versión 0.1.3 | AGPL-3.0 (código abierto) | Acierta el tempo exacto en unas 3 de cada 4 canciones (sección 4.4) |
 
 ### 3.2 Cómo se producen los dos rankings que usamos
 
@@ -156,7 +158,7 @@ Medido el 16 de noviembre de 2026.
 | Nominadas solo en categorías de género | 789 | No se usan para el prestigio (sección 3.7); sí para la popularidad |
 | Entraron al Hot 100 | **9.397** | Son el perfil de **popularidad** |
 | No entraron al Hot 100 | **13.882** | Contra ellas se compara la popularidad |
-| Lograron las dos cosas | 609 | Es el 3% del total |
+| Lograron las dos cosas: entraron al Hot 100 y fueron nominadas en alguna categoría | 609 | Es el 3% del total. De las 202 de Record o Song of the Year, 173 |
 
 *(Los grupos se superponen: una canción nominada que además entró al Hot 100 está en dos filas.)*
 
@@ -617,13 +619,13 @@ La conversión tiene cuatro pasos.
 
 **Paso 1 · Promediar los tramos.** ReccoBeats solo escucha 30 segundos por vez, así que la canción se manda en tramos y cada uno devuelve sus valores. Se saca el **promedio** común: se suman y se divide por la cantidad de tramos. Por ejemplo, si tres tramos dieran una energía de 0,40, 0,52 y 0,46, el promedio sería (0,40 + 0,52 + 0,46) ÷ 3 = 0,46. Promediar sirve porque un tramo solo puede ser el estribillo o una parte tranquila; el promedio se acerca a la canción entera.
 
-**Paso 2 · Encontrar la fórmula: una regresión lineal.** Para saber cómo se traduce cada número, hace falta tener las dos mediciones de las mismas canciones. Elegimos al azar 31 éxitos de la base, que ya tienen su valor de Spotify, y los medimos con ReccoBeats. Quedan 31 pares de números por característica: lo que dijo ReccoBeats y lo que dijo Spotify.
+**Paso 2 · Encontrar la fórmula: una regresión lineal.** Para saber cómo se traduce cada número, hace falta tener las dos mediciones de las mismas canciones. Elegimos al azar 38 éxitos de la base, que ya tienen su valor de Spotify, y medimos con ReccoBeats sus 30 segundos de muestra. En 7 la muestra no era la misma grabación y las sacamos. Quedan 31 pares de números por característica: lo que dijo ReccoBeats y lo que dijo Spotify.
 
 Si se ponen esos 31 pares en un gráfico (ReccoBeats en el eje horizontal, Spotify en el vertical), los puntos forman una nube que sube más o menos en línea recta. La fórmula de conversión es **la recta que mejor pasa por esa nube**:
 
 > valor de Spotify = a × valor de ReccoBeats + b
 
-- **a** es la **pendiente**: cuánto sube el valor de Spotify cuando el de ReccoBeats sube un punto. Si a = 1, las dos reglas estiran igual; si es menor que 1, ReccoBeats exagera las diferencias y hay que achicarlas; si es mayor que 1, las achica y hay que agrandarlas.
+- **a** es la **pendiente**: cuánto sube el valor de Spotify cuando el de ReccoBeats sube un punto. Si a es menor que 1, la fórmula achica las diferencias entre canciones; si es mayor que 1, las agranda.
 - **b** es el **corrimiento**: cuánto hay que sumar o restar para que las dos reglas arranquen del mismo lugar.
 
 Esto es una **regresión lineal simple**: "lineal" porque la fórmula es una recta, y "simple" porque usa un solo dato de entrada. Hay una recta distinta para cada característica, porque cada una tiene su propia diferencia entre las dos reglas.
@@ -640,17 +642,19 @@ donde x es lo que dijo ReccoBeats e y lo que dijo Spotify, en las 31 canciones.
 
 | Característica | Fórmula (x = lo que mide ReccoBeats) | Qué hace, en palabras | Parecido con Spotify (correlación) |
 |---|---|---|---|
-| Energía | 0,707 × x + 0,227 | ReccoBeats exagera las diferencias; la fórmula sube los valores bajos y baja los altos | 0,78 |
-| Valencia (qué tan alegre) | 1,097 × x − 0,015 | Casi igual; estira un poco | 0,76 |
-| Acústica | 0,747 × x − 0,025 | ReccoBeats da de más; la fórmula la achica | 0,78 |
-| Bailabilidad | 1,296 × x − 0,202 | ReccoBeats pone los valores muy juntos; la fórmula los separa | 0,82 |
-| Habla | 1,031 × x + 0,004 | Prácticamente igual | 0,75 |
+| Energía | 0,707 × x + 0,227 | La fórmula sube los valores bajos y baja los altos | 0,78 |
+| Valencia (qué tan alegre) | 1,097 × x − 0,015 | Estira un poco las diferencias | 0,76 |
+| Acústica | 0,747 × x − 0,025 | La achica | 0,78 |
+| Bailabilidad | 1,296 × x − 0,202 | Separa los valores | 0,82 |
+| Habla | 1,031 × x + 0,004 | Casi no cambia el número | 0,75 |
 | Volumen | 0,859 × x − 0,708 dB | Ajusta la escala y baja algo menos de 1 dB | 0,78 |
 | Instrumentalidad | x, sin cambios | Se usa tal cual; en la calibración no se le aplicó corrección | — |
 
-Un ejemplo con la energía. Si ReccoBeats mide 0,30, la app usa 0,707 × 0,30 + 0,227 = **0,44**. Si mide 0,90, usa 0,707 × 0,90 + 0,227 = **0,86**. Es decir: en las canciones tranquilas ReccoBeats marca menos energía que Spotify, y en las muy enérgicas, más. Las dos reglas coinciden alrededor de 0,77.
+Un ejemplo con la energía. Si ReccoBeats mide 0,30, la app usa 0,707 × 0,30 + 0,227 = **0,44**. Si mide 0,90, usa 0,707 × 0,90 + 0,227 = **0,86**. La fórmula no cambia nada alrededor de 0,77: por debajo sube el valor y por encima lo baja.
 
-Otro, con la bailabilidad. Si ReccoBeats mide 0,60, la app usa 1,296 × 0,60 − 0,202 = **0,58**; si mide 0,80, usa **0,83**. ReccoBeats pone las canciones más juntas de lo que las pone Spotify, y la fórmula las separa.
+Otro, con la bailabilidad. Si ReccoBeats mide 0,60, la app usa 1,296 × 0,60 − 0,202 = **0,58**; si mide 0,80, usa **0,83**. Dos canciones que estaban a 0,20 de distancia quedan a 0,25.
+
+**Cómo no hay que leer la pendiente.** Que sea menor que 1 no prueba que ReccoBeats exagere. Cuando dos mediciones no coinciden del todo, la recta de mínimos cuadrados siempre sale más acostada: ante la duda, se acerca al promedio. Por eso la pendiente junta dos cosas, la diferencia de escala y la falta de coincidencia. Lo que sí garantiza es que, en esas 31 canciones, ninguna otra recta se equivoca menos.
 
 Después de aplicar la fórmula, el valor se **recorta** a los límites de la escala: si da menos de 0 queda en 0 y si da más de 1 queda en 1 (el volumen, entre −30 y −1 dB). Así un caso extremo no se sale de lo que el modelo conoce.
 
@@ -667,6 +671,8 @@ Después de aplicar la fórmula, el valor se **recorta** a los límites de la es
 **Si ReccoBeats no responde**, la app no se queda sin resultado: usa una medición más simple que hace el propio navegador, con fórmulas aproximadas (por ejemplo, la energía sale de una mezcla del volumen, de cuántos golpes hay por segundo y de qué tan brillante es el sonido). Esas fórmulas no están calibradas, y por eso la pantalla avisa que el resultado es menos confiable.
 
 **En una frase, para explicarlo:** el modelo habla "en Spotify"; ReccoBeats habla un idioma parecido pero con otro acento. Para traducir, medimos las mismas 31 canciones con los dos, trazamos para cada característica la recta que mejor une las dos mediciones (una regresión lineal por mínimos cuadrados) y usamos esa recta para traducir cada canción nueva. Después comprobamos la traducción con canciones que la fórmula no había visto.
+
+**Dos límites de esta calibración.** Son 31 canciones, todas éxitos, y se midieron con sus 30 segundos de muestra, mientras que la app aplica la fórmula al promedio de la canción entera.
 
 **Qué más probamos y no sirvió.** Medir el volumen con Essentia en vez de ReccoBeats (no mejora). Cambiar el modelo: probamos 11 variantes, sacando el volumen, la instrumentalidad o la energía, y ninguna baja el error sin perder acierto.
 
@@ -1049,7 +1055,7 @@ El 2 de noviembre la app se rehízo **a partir de ese borrador**. Ese día es el
 | 2 de noviembre | El chatbot no entendía preguntas con otras palabras. La IA propuso agregarle más reglas | **Rechazado.** Decidimos: o es una IA de verdad, o no va. Lo sacamos |
 | 2 de noviembre | Pedimos los rasgos en columnas verticales, como una consola | **Pedido nuestro**, aceptado tal cual |
 | 2 de noviembre | El texto de las decisiones de diseño sonaba a ensayo escrito por una IA | **Rechazado.** Se reescribió corto, en plural y con nuestras palabras |
-| 3 de noviembre | Notamos que Despacito daba más prestigio que popularidad | **Encontrado por nosotros.** La IA buscó la causa: el eje de popularidad estaba armado con una sola cuenta. Se corrigió |
+| 3 de noviembre | Notamos que Despacito daba más prestigio que popularidad | **Encontrado por nosotros.** La IA buscó la causa: el eje de popularidad estaba armado con una sola cuenta. Se cambió, y *Despacito* pasó de 42 a 63 de popularidad. Su prestigio sigue siendo un poco más alto (68) |
 | 3 de noviembre | La IA dijo que el modelo tenía un error de signo | **Era un error de la IA** al leer una tabla. Lo reconoció y lo corrigió |
 | 3 de noviembre | La pantalla de los dos mundos usaba cifras de toda la historia y ejemplos de antes del 2000 | **Corregido**, verificando cada cifra contra los datos |
 | 10 de noviembre | La IA propuso incluir la letra en una versión chica | **Rechazado por ahora**, por decisión nuestra con los docentes |
@@ -1063,7 +1069,7 @@ El 2 de noviembre la app se rehízo **a partir de ese borrador**. Ese día es el
 | 16 de noviembre | Pedimos que la IA bajara canciones de YouTube para probar la herramienta | **La IA se negó**, por los derechos de autor. Compramos la canción |
 | 16 de noviembre | Vimos que *Gangnam Style* figuraba con popularidad 27 | **Encontrado por nosotros.** El dato de la base era de otra versión de la canción. Se revisaron las canciones conocidas contra la versión original (sección 3.5) |
 | 24 de noviembre | Pedimos fondos animados para los dos mundos: un estadio y un teatro. La IA los dibujó con código | **Rechazado.** Se veían como una ilustración. Le pedimos las instrucciones para generarlos en Higgsfield y los hicimos ahí |
-| 24 de noviembre | Para guardar el historial, lo más completo eran cuentas reales: un código por mail para confirmarlo y una base de datos | **Decidimos algo más simple:** la cuenta y el historial se guardan en el navegador. Alcanza para mostrar la herramienta, no suma servicios nuevos y no guarda datos personales en ningún servidor. El costo: desde otra computadora no se ve el historial |
+| 24 de noviembre | Para guardar el historial, lo más completo eran cuentas reales: un código por mail para confirmarlo y una base de datos | **Decidimos algo más simple:** la cuenta y el historial se guardan en el navegador. Alcanza para mostrar la herramienta, y no hay una base de datos nuestra. El costo: desde otra computadora no se ve el historial. El 29 de noviembre sumamos el código por mail: para mandarlo, el email pasa por Resend, un servicio de correo |
 | 24 de noviembre | La IA puso de ejemplo de "lo que escucha el público" a *Uptown Funk* y *Despacito* | **Encontrado al revisar contra la base:** las dos estuvieron nominadas a Record of the Year. Las cambiamos por *Shape of You* y *One Dance*, que fueron número 1 y nunca estuvieron nominadas |
 
 ### Cómo manejamos las instrucciones de la IA que escribe la lectura
@@ -1166,7 +1172,7 @@ Una aclaración sobre el saludo del principio: **no lo escribe la IA, lo arma la
 
 **Cómo arranca.** No espera a que le pregunten: la app saluda diciendo en qué zona cayó la canción, cuál es el rasgo que tensiona los dos puntajes y cuáles son las dos canciones conocidas más cercanas en el mapa. Y propone preguntas para empezar.
 
-**Los números no los inventa la IA.** Es la decisión más importante del asistente. Cuando la persona pregunta "¿y si bajo la energía a 0,6?", **la cuenta la hace el modelo, en el navegador**, igual que en el simulador. A la IA le llega el resultado ya calculado y lo que hace es explicarlo. Mientras calcula, la pantalla dice "consultando el modelo". Y debajo de la respuesta aparece un botón para probar ese mismo cambio en el simulador.
+**Los números no los inventa la IA.** Es la decisión más importante del asistente. Cuando la persona pregunta "¿y si la energía va a 0,6?", **la cuenta la hace el modelo, en el navegador**, igual que en el simulador. A la IA le llega el resultado ya calculado y lo que hace es explicarlo. Mientras calcula, la pantalla dice "consultando el modelo". Y debajo de la respuesta aparece un botón para probar ese mismo cambio en el simulador.
 
 **Qué pasa si la IA no responde.** El asistente sigue contestando con reglas simples: recalcula los puntajes con el modelo y explica el resultado, sin IA. La pantalla avisa que en ese momento las respuestas son simples.
 

@@ -39,14 +39,16 @@ FORMA:
 
 ```
 Fuente: canción del conjunto de datos.
-Prestigio: 60 (entre 48 y 64).
-Popularidad: 62 (entre 58 y 66).
+Prestigio: 68 (entre 53 y 72).
+Popularidad: 63 (entre 59 y 67).
 Zona del mapa: Las dos cosas.
-Rasgos medidos: energía 0,80; valencia 0,84; acústica 0,20; duración 3:49; bailabilidad 0,66; volumen -4,8 dB; habla 0,15; tempo 178 BPM; modo mayor; instrumentalidad 0,00.
-Qué suma y qué resta al prestigio (puntos): valencia 0,84: +22; energía 0,80: -13; instrumentalidad 0,00: -6; habla 0,15: -4.
-Qué suma y qué resta a la popularidad (puntos): volumen -4,8 dB: +32; energía 0,80: -27; instrumentalidad 0,00: +20; acústica 0,20: +9.
-Conflicto: valencia (0,84) aporta +22 al prestigio y -5 a la popularidad.
+Rasgos medidos: .
+Qué suma y qué resta al prestigio (puntos): .
+Qué suma y qué resta a la popularidad (puntos): .
+Conflicto: ninguno marcado.
 ```
+
+Los rasgos, los puntos y el conflicto llegan vacíos desde el 17/11/2026: la lectura es solo la frase general, así que no puede nombrarlos.
 
 ## Por qué estas reglas
 
@@ -54,7 +56,7 @@ Conflicto: valencia (0,84) aporta +22 al prestigio y -5 a la popularidad.
 - **Regla 2** es la promesa de la app desde la primera pantalla: "no predecimos".
 - **Regla 5** existe porque el prestigio se entrena con 202 canciones y su margen suele ser ancho; la IA tiene que decirlo igual que lo dice la tarjeta.
 - **Reglas 6 y 7** se agregaron el 15/11/2026: en una prueba la IA dijo que un rasgo que restaba 5 puntos de prestigio "tiraba la canción hacia el reconocimiento" (al revés), y presentó como conflicto una diferencia mínima (−5 contra +1).
-- **Máximo 40 palabras, en un solo párrafo.** Empezó en 130 palabras y tres párrafos, pasó a 70 y dos, y quedó en 40: la lectura vive en un recuadro al costado del mapa y tiene que leerse de un vistazo. Los puntos de cada rasgo ya no los escribe la IA: la pantalla muestra debajo los tres rasgos que más pesan, calculados por el modelo.
+- **Máximo 35 palabras, en un solo párrafo.** Empezó en 130 palabras y tres párrafos, pasó a 70 y dos, después a 40 y quedó en 35: la lectura vive en un recuadro de la pantalla "Qué suma y qué resta" y tiene que leerse de un vistazo. Los puntos de cada rasgo no los escribe la IA: el mismo recuadro muestra debajo los tres rasgos que más pesan, calculados por el modelo.
 
 ## Historial
 

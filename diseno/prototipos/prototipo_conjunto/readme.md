@@ -2,13 +2,9 @@
 
 Esta carpeta es la versión final de P&P, la que está en **https://pyp-ashy.vercel.app**.
 
-Es una **copia** de la versión conjunta que armó Diógenes, que está en `../prototipo_matias/entrega-1/`. Él sigue trabajando en la suya; acá se hicieron los cambios del 17 de noviembre (la lectura con la frase sola, la explicación de los puntos, los enlaces para volver a Historia y Nosotros, y la página Nosotros). Cuando termine, hay que juntar las dos.
+Nació como una **copia** de `../prototipo_matias/entrega-1/`. Acá se hicieron los cambios del 17 de noviembre en adelante, que están contados en `decisiones.md`. Queda pendiente juntar las dos carpetas.
 
-Junta el trabajo de los tres:
-
-- **De Matías:** las pantallas de la app, el mapa, el modelo y la medición del audio. Viene de `../prototipo_matias/`.
-- **De Diógenes:** la portada con video, las animaciones entre pantallas, las páginas Historia, Cómo lo hicimos y Nosotros, y The Engineer, el asistente de IA. También la investigación de Essentia y ReccoBeats con la que se mide el audio.
-- **De Tomás:** prototipos y validación.
+Junta en una sola app todo lo que hicimos en las carpetas anteriores: las pantallas, el mapa, el modelo y la medición del audio; la portada con video y las animaciones; las páginas Historia, Cómo lo hicimos y Nosotros; y The Engineer.
 
 **Cómo abrirla en tu computadora:** doble clic en `index.html`. Funciona todo menos la lectura y el asistente con IA, que necesitan el servidor de Vercel; en ese caso la app muestra una lectura fija, el asistente contesta con reglas simples y nada se rompe.
 
@@ -54,9 +50,9 @@ La app usa dos servicios de IA y uno de mail. Las claves se cargan en Vercel com
 
 Si falta alguna, la app no se rompe: muestra una lectura fija, contesta con reglas simples o crea la cuenta sin código.
 
-## En qué se diferencia de la carpeta de Diógenes
+## En qué se diferencia de `prototipo_matias/entrega-1/`
 
-En `index.html`, `app.js`, `lectura.js`, `entrega.js`, `entrega.css`, `videos.js`, `loco.js` y `engineer.js`, que tienen los cambios del 17, el 24, el 28 y el 29 de noviembre; en `api/codigo.js`; en los dos videos nuevos de `videos/`, y en las páginas de documentos, regeneradas con el racional nuevo. Todo lo demás es idéntico.
+En `index.html`, `app.js`, `lectura.js`, `entrega.js`, `entrega.css`, `videos.js`, `loco.js` y `engineer.js`, que tienen los cambios del 17, el 24, el 28, el 29 y el 30 de noviembre; en `api/codigo.js` y `api/lectura.js`; en los dos videos nuevos de `videos/`, y en las páginas de documentos, regeneradas con el racional nuevo. Todo lo demás es idéntico.
 
 ## Cómo se publica
 

@@ -20,7 +20,7 @@ Buscamos si ya existía algo así. Los sellos usan tableros de datos para decidi
 
 Es la hipótesis con la que arrancamos el proyecto, tal como la escribimos.
 
-La primera parte se confirma. Desde el año 2000, las nominadas a Record o Song of the Year duran 21 segundos más que los éxitos que nunca fueron nominados (3:57 contra 3:36), son una vez y media más acústicas y tienen menos energía. La segunda parte se confirma a medias, y en una dirección que no esperábamos: la distancia no se amplió en todo. Los dos mundos se acercaron en el ánimo y se alejaron en la duración. Durante cincuenta años los éxitos fueron más alegres que las nominadas, y en los 2020 eso se dio vuelta. Lo que se movió fue el público, no la Academia. Al mismo tiempo, la diferencia de duración pasó de un segundo en los noventa a 43 segundos hoy.
+La primera parte se confirma. Desde el año 2000, las nominadas a Record o Song of the Year duran 21 segundos más que los éxitos que nunca fueron nominados (3:57 contra 3:36), son una vez y media más acústicas y tienen menos energía. La segunda parte se confirma a medias, y en una dirección que no esperábamos: la distancia no se amplió en todo. Los dos mundos se acercaron en el ánimo y se alejaron en la duración. Durante cincuenta años los éxitos fueron más alegres que las nominadas, y en los 2020 eso se dio vuelta. Lo que se movió fue el público, no la Academia. Al mismo tiempo, las nominadas, que en los noventa duraban casi lo mismo que los éxitos, hoy duran 43 segundos más. No fue parejo: entre los cincuenta y los ochenta ya duraban entre 15 y 26 segundos más; lo nuevo es el salto de los 2020.
 
 Lo que no podemos afirmar:
 
@@ -78,7 +78,7 @@ El detalle completo, con la cuenta de las diez características en cada fórmula
 
 **El mapa** pone la popularidad de izquierda a derecha y el prestigio de abajo hacia arriba. Cortando cada eje en 50 quedan cuatro zonas: las dos cosas, prestigio sin público, hit puro, y ni una cosa ni la otra. Muestra la canción de la persona entre 100 canciones reales, para que el resultado se entienda por comparación y no como dos números sueltos.
 
-**Cómo medimos una canción nueva.** Las canciones de la base las midió Spotify, pero Spotify cerró ese dato en 2024, así que para la canción que sube la persona tuvimos que buscar otra forma. La resolvimos con dos herramientas. **Essentia** mide el tempo y el modo adentro del navegador, sin que el archivo salga de la computadora. **ReccoBeats** es un servicio gratuito que devuelve las mismas características que daba Spotify y en la misma escala: energía, valencia, acústica, bailabilidad, habla, volumen e instrumentalidad. Como ReccoBeats analiza solo 30 segundos por vez, la app corta la canción en tramos de 30 segundos, los mide todos y saca el promedio. Después corrige el resultado para que se parezca al de Spotify, con una corrección que sacamos comparando 31 canciones.
+**Cómo medimos una canción nueva.** Las canciones de la base las midió Spotify, pero Spotify cerró ese dato en 2024, así que para la canción que sube la persona tuvimos que buscar otra forma. La resolvimos con dos herramientas. **Essentia** mide el tempo y el modo adentro del navegador. **ReccoBeats** es un servicio gratuito que devuelve las mismas características que daba Spotify y en la misma escala: energía, valencia, acústica, bailabilidad, habla, volumen e instrumentalidad. Como ReccoBeats analiza solo 30 segundos por vez, la app corta la canción en tramos de 30 segundos, los mide todos y saca el promedio. Después corrige el resultado para que se parezca al de Spotify, con una corrección que sacamos comparando 31 canciones.
 
 **El límite.** Esa medición es parecida a la de Spotify, pero no igual. Por eso un archivo subido muestra un margen más ancho.
 
@@ -126,7 +126,7 @@ La app y los programas de datos los escribió una IA (Claude). Qué se hace, qu�
 
 - La IA aplicó nuestro diseño encima de un prototipo anterior. Lo rechazamos y pedimos rehacer la app desde nuestro borrador.
 - Había un chatbot que no entendía preguntas con otras palabras. Lo sacamos: o es una IA de verdad, o no va. Después lo rehicimos como una IA de verdad, The Engineer.
-- Notamos que Despacito daba más prestigio que popularidad. De ahí salió el cambio a las dos preguntas encadenadas.
+- Notamos que Despacito daba más prestigio que popularidad. De ahí salió el cambio a las dos preguntas encadenadas: su popularidad pasó de 42 a 63 (su prestigio, 68, sigue un poco arriba).
 - Lo más simple para limpiar los datos era borrar todas las canciones sospechosas. Pedimos volver a medir cada una y se sacaron solo las que estaban mal.
 - Pedimos que bajara letras y canciones para probar. Se negó, por los derechos de autor.
 
