@@ -588,14 +588,14 @@ El racional había crecido hasta casi 800 líneas. Tenía todo, pero era demasia
 
 ### Decisión: la versión final es la conjunta
 
-Diógenes armó una versión que junta el trabajo de los tres: la app de Matías (pantallas, mapa, modelo y medición), una portada con video y animaciones entre pantallas, y The Engineer, un asistente de IA. Suma tres páginas: Historia, Cómo lo hicimos y Nosotros. Pasa a ser la versión que se presenta. Usa el mismo modelo y los mismos datos que la versión anterior, sin cambios.
+Armamos una versión que junta el trabajo de los tres: la app (pantallas, mapa, modelo y medición), una portada con video y animaciones entre pantallas, y The Engineer, un asistente de IA. Suma tres páginas: Historia, Cómo lo hicimos y Nosotros. Pasa a ser la versión que se presenta. Usa el mismo modelo y los mismos datos que la versión anterior, sin cambios.
 
 Hay dos carpetas, a propósito:
 
-- `diseno/prototipos/prototipo_matias/entrega-1/` es la de Diógenes. Él sigue trabajando ahí y nadie más la toca.
+- `diseno/prototipos/prototipo_matias/entrega-1/` es la original. Se sigue trabajando ahí aparte y no se toca desde la copia.
 - `diseno/prototipos/prototipo_conjunto/` es una copia de esa, donde se hicieron los cambios de abajo. Es la que está publicada en https://pyp-ashy.vercel.app.
 
-Cuando Diógenes termine, hay que juntar las dos.
+Cuando esté terminada, hay que juntar las dos.
 
 ### Cambios sobre la versión conjunta
 
@@ -615,13 +615,13 @@ La app usa dos servicios de IA, cada uno con su clave, y las dos están cargadas
 
 Verificado el 17/11: en https://pyp-ashy.vercel.app la lectura y el asistente responden con IA. Si falta alguna de las dos claves, la app no se rompe: muestra una lectura fija o contesta con reglas simples, y lo avisa.
 
-### Control: la copia y la carpeta de Diógenes
+### Control: la copia y la carpeta original
 
-Comparamos archivo por archivo la carpeta de Diógenes (`prototipo_matias/entrega-1/`), lo que él tiene publicado en su sitio y la copia publicada (`prototipo_conjunto/`). La carpeta de Diógenes y su sitio son idénticos. La copia se diferencia solo en los cinco archivos donde se hicieron los cambios del 17/11 (`index.html`, `app.js`, `lectura.js`, `entrega.js` y `entrega.css`) y en las páginas de documentos, que están regeneradas con el racional nuevo. El modelo, la medición, el mapa, las animaciones y The Engineer son los mismos.
+Comparamos archivo por archivo la carpeta original (`prototipo_matias/entrega-1/`), lo que está publicado en su sitio y la copia publicada (`prototipo_conjunto/`). La carpeta original y su sitio son idénticos. La copia se diferencia solo en los cinco archivos donde se hicieron los cambios del 17/11 (`index.html`, `app.js`, `lectura.js`, `entrega.js` y `entrega.css`) y en las páginas de documentos, que están regeneradas con el racional nuevo. El modelo, la medición, el mapa, las animaciones y The Engineer son los mismos.
 
 ## 24 de noviembre de 2026 — Los dos mundos con video, cuentas e historial
 
-Cambios sobre la versión conjunta (`prototipo_conjunto/`), después de la devolución de la entrega 4. La carpeta de Diógenes no se tocó.
+Cambios sobre la versión conjunta (`prototipo_conjunto/`), después de la devolución de la entrega 4. La carpeta original no se tocó.
 
 - **Portada.** Salen los enlaces a Historia, Cómo lo hicimos y Nosotros: la portada queda solo con el nombre y los videos. Los videos pasan solos cada 4 segundos, sin flechas ni contador.
 - **Menú.** Historia, Cómo lo hicimos y Nosotros pasan a estar a la vista en el menú de todas las pantallas después de la portada, al final y separadas por una línea de las de la app. "Inicio" va primero. Reemplazan al enlace "Sobre P&P".

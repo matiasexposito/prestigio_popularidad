@@ -1,7 +1,7 @@
 /* =========================================================
    P&P — capa de vista
    Las cuentas viven en logica.js y el mapa en mapa.js, los dos
-   tomados del prototipo de Diogenes. Este archivo solo decide
+   tomados del prototipo de octubre. Este archivo solo decide
    que se muestra y como, siguiendo el diseno que armamos.
    ========================================================= */
 (function () {

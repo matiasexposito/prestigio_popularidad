@@ -1,6 +1,8 @@
 # P&P — Cómo seguimos
 
-Estado al 16 de noviembre de 2026 · Matías
+Estado al 16 de noviembre de 2026
+
+> **Documento histórico.** Es una foto del día anterior a la entrega 4 y quedó como estaba. Lo que pasó después está en [`../../decisiones.md`](../../decisiones.md), y la entrega final en [`../readme.md`](../readme.md).
 
 > Este documento reemplaza la versión del 11/11, que quedó vieja. Esa versión está en el historial de git.
 

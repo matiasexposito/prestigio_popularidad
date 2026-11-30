@@ -311,7 +311,7 @@ input[type="range"]::-moz-range-thumb {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* ---------- Mapa (SVG) — estilos del prototipo de Diogenes,
+/* ---------- Mapa (SVG) — estilos del prototipo de octubre,
    con tu cancion en azul en vez de ambar ---------- */
 .m-eje { stroke: var(--borde-fuerte); stroke-width: 1; }
 .m-guia { stroke: var(--borde-2); stroke-width: 1; stroke-dasharray: 3 4; }

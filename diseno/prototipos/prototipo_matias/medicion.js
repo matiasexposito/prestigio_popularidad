@@ -1,6 +1,6 @@
 /* =========================================================
    P&P — medir una canción en el navegador
-   Tomado tal cual del prototipo de Diogenes: decodifica el
+   Tomado tal cual del prototipo de octubre: decodifica el
    archivo, saca una medición basica propia, y despues pisa lo
    que puede con Essentia.js (tempo y modo) y con ReccoBeats
    (energia, valencia, acustica, bailabilidad, habla, volumen).

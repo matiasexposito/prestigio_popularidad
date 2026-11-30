@@ -1,4 +1,4 @@
-/* Logica del modelo — extraida tal cual del prototipo de Diogenes.
+/* Logica del modelo — extraida tal cual del prototipo de octubre.
    Las cuentas no se tocan: los puntajes, los aportes y el conflicto se
    calculan exactamente igual. Solo cambia como se muestran. */
 (function () {

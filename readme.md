@@ -9,7 +9,7 @@ La idea de fondo es que **esos dos mundos casi nunca coinciden**. De las 26.577 
 ## Integrantes
 
 - Matías Expósito
-- Tomás Kelly — prototipos y validación
+- Tomás Kelly
 - Diógenes Ustariz
 
 Universidad de San Andrés · 2026
@@ -20,7 +20,7 @@ Universidad de San Andrés · 2026
 
 https://pyp-ashy.vercel.app
 
-Se puede subir un audio propio (mp3, wav o m4a) o buscar una canción conocida por nombre. En el mapa, cualquier punto se puede clickear para escuchar esa canción. Es la **versión conjunta**, que reúne el trabajo de los tres. La armó Diógenes en [`diseno/prototipos/prototipo_matias/entrega-1/`](diseno/prototipos/prototipo_matias/entrega-1/), y la que está publicada es una copia con los últimos cambios: [`diseno/prototipos/prototipo_conjunto/`](diseno/prototipos/prototipo_conjunto/).
+Se puede subir un audio propio (mp3, wav o m4a) o buscar una canción conocida por nombre. En el mapa, cualquier punto se puede clickear para escuchar esa canción. Es la **versión conjunta**, que reúne el trabajo de los tres. La armamos en [`diseno/prototipos/prototipo_matias/entrega-1/`](diseno/prototipos/prototipo_matias/entrega-1/), y la que está publicada es una copia con los últimos cambios: [`diseno/prototipos/prototipo_conjunto/`](diseno/prototipos/prototipo_conjunto/).
 
 Junto con la app hay cinco páginas que la explican, pensadas para alguien que no conoce el proyecto:
 
@@ -32,7 +32,7 @@ Junto con la app hay cinco páginas que la explican, pensadas para alguien que n
 | [Las decisiones de diseño](https://pyp-ashy.vercel.app/decisiones_de_diseno) | Qué le pedimos a la IA y por qué |
 | [Cómo impacta la letra](https://pyp-ashy.vercel.app/la_letra) | Qué sabemos de la letra y por qué no entra a la herramienta |
 
-Las versiones anteriores siguen en el repositorio: la app de Matías en [`diseno/prototipos/prototipo_matias/`](diseno/prototipos/prototipo_matias/), sobre la que se armó la conjunta, y el prototipo original de Diógenes en [`diseno/prototipos/prototipo_diogenes/`](diseno/prototipos/prototipo_diogenes/), publicado en https://pyp-green.vercel.app.
+Las versiones anteriores siguen en el repositorio: la app anterior en [`diseno/prototipos/prototipo_matias/`](diseno/prototipos/prototipo_matias/), sobre la que se armó la conjunta, y el prototipo de octubre en [`diseno/prototipos/prototipo_diogenes/`](diseno/prototipos/prototipo_diogenes/), publicado en https://pyp-green.vercel.app.
 
 **Prototipo baja fidelidad:**
 
@@ -314,13 +314,13 @@ prestigio_popularidad/
 │       ├── prototipo_diogenes/ # El prototipo anterior, de octubre. Queda como estaba
 │       ├── prototipo_conjunto/ # LA APP PUBLICADA: la versión final, con el trabajo de los tres
 │       ├── prototipo_matias/   # La versión anterior, sobre la que se armó la conjunta
-│       │   └── entrega-1/      # La versión conjunta original, de Diógenes (prototipo_conjunto es su copia)
+│       │   └── entrega-1/      # La versión conjunta original (prototipo_conjunto nació como su copia)
 │       └── prototipo_tomas/    # Reservada
 ├── prompts/                # Textos de sistema de la IA, versionados
 ├── codigo/                 # Scripts de descarga, cruce, armado y auditoría
 ├── normalizacion/          # Dónde está la normalización por época
 ├── versiones/              # Historia de los cambios en datos y modelo
-├── entregas/               # Qué se entregó en cada fecha (entrega_4/como_seguimos.md: el estado y lo que falta)
+├── entregas/               # Qué se entregó en cada fecha (entrega_final/: la presentación del 1 de diciembre)
 └── app/                    # Dónde vive la app publicada
 ```
 

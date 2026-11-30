@@ -2,7 +2,7 @@
 
 Esta carpeta es la app de P&P tal como está en **https://pyp-ashy.vercel.app**. Es la que se sube a Vercel.
 
-Se rearmó el 2 de noviembre de 2026 desde nuestro borrador de diseño (`diseno/borrador/`). Las cuentas del modelo y la medición del audio vienen del prototipo de Diógenes (`../prototipo_diogenes/`).
+Se rearmó el 2 de noviembre de 2026 desde nuestro borrador de diseño (`diseno/borrador/`). Las cuentas del modelo y la medición del audio vienen del prototipo de octubre (`../prototipo_diogenes/`).
 
 **Cómo abrirla en tu computadora:** doble clic en `index.html`. Funciona todo menos la lectura escrita por la IA, que necesita el servidor de Vercel; en ese caso la app muestra una lectura fija y no se rompe.
 

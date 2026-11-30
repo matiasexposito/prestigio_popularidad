@@ -1,6 +1,6 @@
 # Letra, redes y YouTube: qué usamos, cómo lo evaluamos y cuánto pesa
 
-11 de noviembre de 2026 · Matías
+11 de noviembre de 2026
 
 > **Confirmado por el equipo el 15/11/2026.** La versión definitiva, que suma los pesos para el **prestigio**, está en la sección 5 de [`racional.md`](../racional.md). Este documento queda como el borrador del 11/11, que solo tenía la popularidad. El análisis con las pruebas está en [`redes_y_letra.md`](redes_y_letra.md).
 

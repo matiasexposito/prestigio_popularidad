@@ -1,5 +1,5 @@
 """
-Genera modelo.js para la app (prototipo_matias; nacio en el de Diogenes).
+Genera modelo.js para la app (prototipo_matias; nacio en el prototipo de octubre).
 
 Sigue las decisiones del grupo (ver entregas y decisiones.md):
 

@@ -1,4 +1,4 @@
-/* Escuchar una cancion del mapa — tomado tal cual del prototipo de Diogenes (03/11/2026).
+/* Escuchar una cancion del mapa — tomado tal cual del prototipo de octubre (03/11/2026).
    Cualquier punto del mapa se puede clickear: abre una tarjeta con la cancion, sus dos
    puntajes y una vista previa (Apple Music, o YouTube si hay clave). */
 (function () {

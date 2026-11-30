@@ -1,4 +1,4 @@
-/* Mapa — extraido tal cual del prototipo de Diogenes.
+/* Mapa — extraido tal cual del prototipo de octubre.
    Dibuja el SVG con la nube de canciones, las referencias y tu punto. */
 (function () {
   const { M, valorCorto } = window.PP;
