@@ -12,7 +12,7 @@ Junta en una sola app todo lo que hicimos en las carpetas anteriores: las pantal
 
 | Pantalla | Qué tiene |
 |---|---|
-| Portada | El nombre sobre tres videos que pasan solos cada 4 segundos |
+| Portada | El nombre sobre nueve videos que pasan solos cada 4 segundos |
 | Los dos mundos | Dos pilas de tarjetas: los videos del teatro y del estadio, y qué premia la Academia y qué escucha el público. Tocar una tarjeta pasa ese mundo adelante |
 | Crear cuenta | Nombre y mail, con el mail revisado y un código de 6 números que llega al mail (con Resend). O "Entrar" con el mail, si ya hay cuenta |
 | Subir la canción | Arrastrar un archivo o buscar una de las 760 canciones conocidas |

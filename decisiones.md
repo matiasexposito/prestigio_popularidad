@@ -639,6 +639,8 @@ En "Qué suma y qué resta" la lectura y "Por qué te da este número" eran dos 
 
 Además, el menú desplegable abierto quedaba atravesado por la línea de color de la barra: ahora la tapa. Y en esa pantalla el menú perdía su estilo; se corrigió.
 
+**Portada: nueve videos en vez de tres.** Sumamos seis clips de shows en vivo. Cada video se ve unos 5 segundos, porque entra siempre desde el principio, así que los nuevos son de 6 segundos y pasan de entre 6 y 17 MB a menos de 1,3 MB cada uno. Vinieron en HEVC a 120 cuadros por segundo, que no se reproduce en todos los navegadores: se convirtieron a H.264, 1280×720 y 30 cuadros, sin audio, como los anteriores. Uno de ellos se cortó desde el segundo 5 para sacar el ícono de reproducción de la grabación de pantalla, y a otro se le recortó el borde derecho para que no se vea el logo del canal. Los tres originales (30 s cada uno, 11 MB en total) quedan como estaban.
+
 **Fuera el texto tal cual en "Lo que lee la IA".** El panel mostraba al final el texto exacto que recibe la IA. A quien usa la app no le sirve: los mismos datos ya están arriba, ordenados y en palabras. El texto tal cual queda en el racional.
 
 ### Revisión general del proyecto

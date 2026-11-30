@@ -33,8 +33,16 @@
 
   const VIDEOS = {
     portada: {
-      lista: ['videos/portada.mp4', 'videos/portada-2.mp4', 'videos/portada-3.mp4'],
+      lista: [
+        'videos/portada.mp4', 'videos/portada-2.mp4', 'videos/portada-3.mp4',
+        'videos/portada-4.mp4', 'videos/portada-5.mp4', 'videos/portada-6.mp4',
+        'videos/portada-7.mp4', 'videos/portada-8.mp4', 'videos/portada-9.mp4',
+      ],
       // Pasan solos cada 4 s, sin flechas ni contador: 2,82 s quieto + 1,1 s de transición + 0,08 s de cierre = 4 s
+      // Para sumar un video: cada uno entra siempre desde el segundo 0 y se ve unos 5 s (1,1 entrando + 2,82 quieto +
+      // 1,1 saliendo), así que alcanza con un clip de 6 s. Formato de los demás: H.264, 1280×720, 30 fps, sin audio y con
+      // el índice al principio (ffmpeg: -an -movflags +faststart), 0,5 a 1,3 MB. Sin recortar pesan varias veces más y la
+      // portada tarda en pasar al siguiente. Los clips nuevos van al final de la lista.
       cada: 2.82, transicion: 1.1, controles: false,
       velo: 0.35, veloColor: '#000', fondo: '#000',
     },
