@@ -264,7 +264,8 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.015em; }
 .carta { position: absolute; inset: 0 var(--corre) var(--corre) 0; border-radius: var(--radio); overflow: hidden;
   transition: transform .7s var(--loco-ease), filter .7s var(--loco-ease), box-shadow .7s var(--loco-ease), z-index 0s .35s; }
 .carta.adelante { transform: translate(var(--corre), var(--corre)); z-index: 2; box-shadow: 0 18px 40px -18px rgba(18, 17, 15, .45); }
-.carta.atras { transform: none; z-index: 1; filter: saturate(.7) brightness(.92); cursor: pointer; }
+.carta { cursor: pointer; }
+.carta.atras { transform: none; z-index: 1; filter: saturate(.7) brightness(.92); }
 .carta.atras:hover { transform: translate(calc(var(--corre) * -0.25), calc(var(--corre) * -0.25)); filter: none; }
 
 .carta-video { padding: 0; border: 0; background: #000; cursor: pointer; display: block; }

@@ -31,12 +31,21 @@
     document.querySelectorAll('.cuerpo-scroll').forEach(c => { c.scrollTop = 0; });
   });
   // Los dos mundos: dos pilas de tarjetas (videos a la izquierda, texto a la derecha).
-  // Tocar la tarjeta de atrás de cualquiera de las dos pilas pasa ese mundo adelante en las dos.
+  // Tocar cualquier tarjeta, la de adelante o la de atrás, pasa al otro mundo en las dos pilas.
+  // Además cambian solas cada 10 segundos (si la persona no pidió menos movimiento) y tocar reinicia la cuenta.
   const mundos = document.querySelector('.mundos-cuerpo');
   if (mundos) {
     const cartas = Array.from(mundos.querySelectorAll('.carta'));
     const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const CADA = 10000;
     const abierta = () => mundos.closest('.pantalla').classList.contains('activa');
+    const otro = () => (mundos.dataset.mundo === 'prestigio' ? 'popularidad' : 'prestigio');
+    let reloj = null;
+    const arrancar = () => {
+      clearInterval(reloj); reloj = null;
+      if (QUIETO || document.hidden || !abierta()) return;
+      reloj = setInterval(() => elegir(otro()), CADA);
+    };
     const videos = () => {
       cartas.forEach(c => {
         const v = c.querySelector('video');
@@ -44,28 +53,30 @@
         if (abierta() && !QUIETO && c.classList.contains('adelante')) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
         else v.pause();
       });
+      arrancar();
     };
     const elegir = m => {
       mundos.dataset.mundo = m;
+      const aviso = `Ver el mundo de${m === 'prestigio' ? ' la popularidad' : 'l prestigio'}`;
       cartas.forEach(c => {
         const adelante = c.dataset.mundo === m;
         c.classList.toggle('adelante', adelante);
         c.classList.toggle('atras', !adelante);
-        if (c.tagName === 'BUTTON') c.setAttribute('aria-pressed', String(adelante));
-        else if (adelante) { c.removeAttribute('tabindex'); c.removeAttribute('role'); }
-        else { c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); c.setAttribute('aria-label', `Ver el mundo de${m === 'prestigio' ? ' la popularidad' : 'l prestigio'}`); }
+        c.setAttribute('aria-label', aviso);
+        if (c.tagName !== 'BUTTON') { c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); }
       });
       videos();
     };
     cartas.forEach(c => {
-      c.addEventListener('click', () => { if (c.classList.contains('atras')) elegir(c.dataset.mundo); });
+      c.addEventListener('click', () => elegir(otro()));
       c.addEventListener('keydown', e => {
-        if (c.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ') && c.classList.contains('atras')) { e.preventDefault(); elegir(c.dataset.mundo); }
+        if (c.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); elegir(otro()); }
       });
     });
     elegir(mundos.dataset.mundo || 'popularidad');
     PP.PINTAR.bienvenida = videos;
     addEventListener('hashchange', videos);
+    document.addEventListener('visibilitychange', arrancar);
   }
 
   /* ---------- Menús desplegables (29/11/2026) ----------
