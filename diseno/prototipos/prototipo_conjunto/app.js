@@ -252,8 +252,8 @@
         $('#entrar-con-este').addEventListener('click', () => { modoCuenta(true); });
         return;
       }
-      enviarCodigo(nombre, r.email, false);
-      return;
+      // Sin código por mail (02/12/2026): se entra con nombre y email, para que cualquiera pueda probar la app
+      abrirSesion({ nombre, email: r.email }, true);
     }
     formCuenta.reset();
     sugerenciaVista = '';

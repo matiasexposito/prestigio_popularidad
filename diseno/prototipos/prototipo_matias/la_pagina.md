@@ -32,7 +32,6 @@ Dos campos: cómo querés que te llamemos y tu email. Sirve para guardar tus can
 
 **El email se revisa.** Si le falta la @ o el dominio, la pantalla lo dice abajo del campo. Si el dominio parece mal tipeado (*gmial.com*), te sugiere el correcto. Si ya tenés cuenta, tocás "Entrar" y alcanza con el email.
 
-**Y se verifica.** Al crear la cuenta te llega al mail un código de 6 números, que vence en 10 minutos. Lo escribís y la cuenta queda creada. Si no te llegó, podés pedir otro o cambiar el email.
 
 La cuenta y el historial se guardan **en este navegador**: desde otra computadora no aparecen.
 

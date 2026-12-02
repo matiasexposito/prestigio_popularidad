@@ -633,6 +633,10 @@ Cambios sobre la versión conjunta (`prototipo_conjunto/`), después de la devol
 
 **Por qué las cuentas se guardan en el navegador.** La alternativa era tener cuentas reales, con un código por mail y una base de datos. Elegimos el navegador porque alcanza para mostrar la herramienta, no suma servicios ni guarda datos personales en un servidor. El costo es que desde otra computadora no aparece el historial.
 
+## 2 de diciembre de 2026 — Se saca el código por mail
+
+Los docentes querían entrar a revisar la app con su propio mail, y sin dominio propio Resend solo manda el código al mail de nuestra cuenta. Se sacó el paso del código: se crea la cuenta con nombre y mail, y se entra con el mail, como antes del 29/11. La función `api/codigo.js` queda en el repositorio pero la app no la llama.
+
 ## 30 de noviembre de 2026 — La lectura y el porqué, en un solo recuadro
 
 En "Qué suma y qué resta" la lectura y "Por qué te da este número" eran dos recuadros, y la columna derecha necesitaba scroll. Quedan en uno solo y más corto: la lectura arriba y los tres rasgos que más pesan en una línea cada uno ("Duración 4:56 (promedio 3:41): te acerca a las nominadas"), con los puntos a la izquierda. Se saca la frase que explicaba cómo se compara cada rasgo, que repetía lo que dice la pantalla. Ya no hace falta scroll.

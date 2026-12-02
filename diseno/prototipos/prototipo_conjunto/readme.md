@@ -14,7 +14,7 @@ Junta en una sola app todo lo que hicimos en las carpetas anteriores: las pantal
 |---|---|
 | Portada | El nombre sobre nueve videos que pasan solos cada 4 segundos |
 | Los dos mundos | Dos pilas de tarjetas: los videos del teatro y del estadio, y qué premia la Academia y qué escucha el público. Tocar una tarjeta pasa ese mundo adelante |
-| Crear cuenta | Nombre y mail, con el mail revisado y un código de 6 números que llega al mail (con Resend). O "Entrar" con el mail, si ya hay cuenta |
+| Crear cuenta | Nombre y mail, con el mail revisado. O "Entrar" con el mail, si ya hay cuenta. Sin código por mail desde el 02/12/2026 |
 | Subir la canción | Arrastrar un archivo o buscar una de las 760 canciones conocidas |
 | Resultado | El mapa con 100 canciones reales, los dos puntajes y el historial de canciones. Arriba, dos menús desplegables: "Menú" (la app) y "El origen" (el proyecto), uno abierto a la vez |
 | Qué suma y qué resta | Una columna por rasgo, la lectura escrita por la IA y un recuadro que explica por qué cada uno suma o resta puntos |
@@ -37,7 +37,7 @@ Los archivos del modelo, el mapa y la medición son los mismos que los de `../pr
 | `entrega.js`, `entrega.css` | Lo que une las tres versiones: el diseño de las páginas nuevas y los enlaces para ir y volver |
 | `api/lectura.js` | La función del servidor que escribe la lectura. Lee la clave de Groq de una variable de entorno |
 | `api/asistente.js` | La función del servidor de The Engineer: las instrucciones de la IA, arriba de todo. Lee la clave de Claude de una variable de entorno |
-| `api/codigo.js` | La función del servidor que manda el código de verificación por mail con Resend y lo comprueba. No guarda nada: devuelve una firma con el mail, el código y el vencimiento |
+| `api/codigo.js` | La función del código por mail con Resend. La app no la usa desde el 02/12/2026: se entra con nombre y mail. Queda por si se vuelve a activar |
 | `racional.html` y las demás páginas `.html` | Las páginas de documentos. Se generan en `../prototipo_matias/` con `node armar_documentos.js` y se copian acá |
 
 ## Las claves
@@ -46,7 +46,7 @@ La app usa dos servicios de IA y uno de mail. Las claves se cargan en Vercel com
 
 - `GROQ_API_KEY`, para la lectura del resultado.
 - `ANTHROPIC_API_KEY`, para The Engineer.
-- `RESEND_API_KEY` y `CODIGO_SECRETO` (una frase larga al azar), para el código por mail. Opcional: `MAIL_REMITENTE`, quién manda el mail. Sin dominio propio, Resend solo manda desde `onboarding@resend.dev` y solo al mail de la cuenta de Resend.
+- `RESEND_API_KEY` y `CODIGO_SECRETO`, del código por mail. Ya no se usan desde el 02/12/2026.
 
 Si falta alguna, la app no se rompe: muestra una lectura fija, contesta con reglas simples o crea la cuenta sin código.
 
